@@ -55,3 +55,6 @@ Mock DOM koşusu: create history; copy +20; undo copy; redo copy; delete snap pr
 
 ## V0.25
 T28: XYZ delta, fixed/Snap kilitleri, koordinat sınırı. T29: Z açı, wrap, XY yasak. T30: gerçek WebGL ok/ring hit, sürükleme, pointercancel, tek Undo, kamera sabitliği ve iOS. Mock DOM/matematik: X move; Y move; Z move; undo move; redo move; Z rotation; angle wrap; fixed move blocked; fixed rotation allowed; snap XY blocked; snap Z allowed; XY rotation blocked; XY Z move; coordinate bounds; perspective axis math; rotation plane math; cancel preview; commit one history; undo drag; create hides gizmo; create regression; saved schema. Gerçek tarayıcı/GPU/dokunmatik NOT RUN.
+
+## V0.26
+T31 ± ok ve işaret düğmesi, negatif XYZ, iOS klavye. T32 XZ/YZ 5 pivot, değişmeyen dünya pivotu, undo/redo, fixed/Snap. Simüle kontroller: minus toggle; negative X; minus before typing; sign toggle back; negative Y; negative Z; undo negative; redo negative; XZ pivot 0; XZ pivot 1; XZ pivot 2; XZ pivot 3; XZ pivot 4; YZ pivot 0; YZ pivot 1; YZ pivot 2; YZ pivot 3; YZ pivot 4; pivot rotation; undo pivot origin and rotation; fixed pivot locked; fixed reference rotation; snap pivot locked; snap reference preserved; snap XY lock; snap negative Z; save schema. Gerçek iOS, SVG hit/pointer ve GPU NOT RUN.

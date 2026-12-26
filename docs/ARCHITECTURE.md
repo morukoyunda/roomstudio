@@ -59,3 +59,6 @@ recordHistory draw sırasında JSON snapshot değişikliklerini kaydeder; 40 und
 
 ## V0.25 transform
 SVG overlay projeksiyonla çizilir; dünya ekseninde ray/line en yakın parametre, dönüşte ray/XY düzlemi kesişim açısı. Drag kamera başlangıç parametrelerini sabit tutar, state RAM önizleme, pointerup draw/history, cancel eski alanları geri yükler. 0.1 cm/° drag yuvarlama, sayısal delta ondalık; pivot wallOrigin. Fixed ve Snap kısıtları transformResult ile korunur. GPU ve fiziksel pointer doğrulaması bekliyor.
+
+## V0.26
+pivotLocal düzlem bazlı 4 köşe/merkez; rotation sonrası origin O'=O+Rold·v−Rnew·v. Tek patch ve tek undo. ± ok aynı eksen ray parametresini kullanır; işaret kontrolü mobil klavyeden bağımsız. X/Y tilt desteklenmez.

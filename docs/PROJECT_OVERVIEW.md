@@ -42,3 +42,6 @@ Kullanıcı onaylı kapsam; geriye uyumluluk; geometrik doğruluk; iPhone/iPad t
 
 ## V0.25
 Seçili duvar/yatay yüzey global eksen taşıma, dikey duvar Z dönüşü, sayısal delta ve 3D sürükleme. Kayıt formatı aynı; Snap ve fixed kuralları korunur.
+
+## V0.26
+Negatif Move ve seçilebilir Z dönüş pivotu. Genel 3D tilt yok; dikey duvar ve yatay yüzey geometrisi korunur.

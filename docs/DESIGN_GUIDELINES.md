@@ -45,3 +45,6 @@ Ana Select/Create/Properties satırı korunur; altında 44px Undo/Redo, seçim v
 
 ## V0.25
 Move/Rotate bağlamsal düğmeler; X kırmızı Y yeşil Z mavi, ekran projeksiyonlu oklar ve mavi ring. Delta giriş satırı, Uygula, kapat. Kilitli eksen gizli/disabled; sayısal alternatif. Gerçek cihaz yerleşim kabulü bekliyor.
+
+## V0.26
+Move çift yönlü renkli eksen kolları, −/+ düğmesi; Rotate Z pivot seçicisi (başlangıç/bitiş referans/dış kenar, merkez). Kilitli seçenekler disabled.

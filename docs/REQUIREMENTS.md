@@ -49,3 +49,6 @@ Undo/redo, güvenli import, kalıcı kimlik, P2 ilişkisi, kapı/pencere ve dola
 
 ## V0.25 ek gereksinimler
 RS-GEO-008 (T28): Move global XYZ delta; fixed konum kilitli, Snap XY kilitli. RS-GEO-009 (T29): dikey duvar Z dönüşü referans başlangıcında, XY dönüşü yasak. RS-UI-006 (T30): ekran projeksiyonlu ok/ring, sayısal delta, tek undo ve iptal.
+
+## V0.26
+RS-GEO-010 (T31): negatif XYZ delta ve iki yönlü ok; RS-GEO-011 (T32): Z dönüşünde dört dikey kenar/merkez pivotu sabit kalır, fixed/Snap yalnız referans pivotu.

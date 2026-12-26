@@ -29,3 +29,6 @@ Temel bağlamsal araçlar, oturum Undo/Redo ve değiştirme onayları uygulandı
 
 ## V0.25
 Transform Gizmo ilk uygulama; sonraki öneri dinamik ölçülendirme/Resize. Cihaz kabulü tamamlanmadan kararlı kabul edilmez.
+
+## V0.26
+Kullanıcı geri bildirimiyle transform düzeltmesi, Interactive Dimensions/Resize sonraki kapsama kaldı. X/Y tilt ayrı mimari değerlendirme.

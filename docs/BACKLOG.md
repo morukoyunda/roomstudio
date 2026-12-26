@@ -38,3 +38,6 @@ BL-02 kısmen çözüldü (onay + oturum undo; kalıcı kurtarma yok). BL-06 tem
 
 ## V0.25 güncellemesi
 Move/Rotate gizmo temel uygulama tamamlandı; fiziksel cihaz kabulü açık. Ekrana paralel olmayan/foreshortened eksenlerde sayısal giriş alternatifi. BL-08/BL-09 ve Resize ayrı kapsam.
+
+## V0.26
+Negatif hareket ve seçilebilir dikey pivot eklendi. X/Y ekseninde tilt için düzlem tabanlı veri modeli, Snap ve 2D izdüşüm tasarım kararı gerekli; henüz uygulanmadı. Cihaz kabulü açık.

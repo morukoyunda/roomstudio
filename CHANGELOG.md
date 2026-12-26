@@ -48,3 +48,6 @@ Sürüm / tarih; onaylanan iş ID'leri; Added/Changed/Fixed; migration ve uyumlu
 ## V0.25 — Transform Gizmo
 - Seçili nesnede Move (global XYZ), Rotate (Z, referans başlangıcı pivot). Görünür eksen/ring kolları, sürükleme önizlemesi ve sayısal delta. Sabit konum ve Snap XY kilitleri korunur; XY yüzey döndürülmez. Sürükleme tek Undo, iptal geri döner. Cache v25; kayıt şeması aynı.
 - JS syntax ve 22 mock DOM/matematik kontrolü başarılı; gerçek WebGL/pointer/iOS testi yapılmadı.
+
+## V0.26 — Transform düzeltmeleri
+Move ± eksen okları ve −/+ sayısal işaret kontrolü; Rotate Z etrafında dört dikey kenar veya merkez pivotu. Sabit/Snap nesnelerde yalnız referans pivotu; kayıt şeması aynı. X/Y tilt mevcut model dışında. Cache v26. 27 simüle kontrol başarılı; fiziksel iOS/GPU test edilmedi.
