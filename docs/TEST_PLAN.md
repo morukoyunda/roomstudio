@@ -61,3 +61,6 @@ T31 ± ok ve işaret düğmesi, negatif XYZ, iOS klavye. T32 XZ/YZ 5 pivot, değ
 
 ## V0.27
 T33: varsayılan pozitif, ayrı +/−, önceden işaret, yazılan eksi. T34: dört kenar, seçim öncesi kilit, seçili kenar koordinatı, yeni nesne reset, fixed/Snap. Mock DOM/matematik/SVG markup: default positive; minus explicit; minus idempotent; plus explicit; positive move; minus before entry; negative move; typed negative; wait for edge; no implicit pivot; four selectable edges; no ring until selected; XZ select 0; XZ rotate 0; XZ select 1; XZ rotate 1; XZ select 2; XZ rotate 2; XZ select 3; XZ rotate 3; YZ select 0; YZ rotate 0; YZ select 1; YZ rotate 1; YZ select 2; YZ rotate 2; YZ select 3; YZ rotate 3; ring after selection; selected edge highlight; new object resets edge; fixed edge only; fixed lock; snap edge only; snap preserved; schema preserved. Test ortamında WebGL uygunluk kontrolü yalnız simülasyon için devre dışı bırakıldı. Fiziksel iOS/GPU/gerçek hit NOT RUN.
+
+## V0.28
+V0.27 mock SVG'de hidden attribute kalırken edge markup üretildiği yeniden üretildi. V0.28 mock WebGL/DOM: initial hidden; SVG hidden attribute removed; free wall four edges; yellow paths; selected edge and ring; pivot invariant; fixed edge; close hides; move visible; plan hides; return rotate visible; deselect hides. Gerçek Safari/GPU testi NOT RUN.

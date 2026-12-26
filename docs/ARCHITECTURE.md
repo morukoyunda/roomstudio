@@ -65,3 +65,6 @@ pivotLocal düzlem bazlı 4 köşe/merkez; rotation sonrası origin O'=O+Rold·v
 
 ## V0.27
 SVG edge-hit yolları, dört world-space dikey kenarın projeksiyonu; pivot seçimi -1 ile başlar, nesne değişince sıfırlanır. Seçilen kenar parlak sarı; ring orta yükseklikte aynı Z doğrusu üzerinde. Kenar hit yolu ring üstünde. Sign ayrı idempotent +/− düğmeleri. Rotate WebGL gerektirir; şema değişmez.
+
+## V0.28
+showTransformOverlay SVG hidden attribute ve inline display değerini açıkça senkronize eder; HTMLElement.hidden yansımasına dayanmaz.

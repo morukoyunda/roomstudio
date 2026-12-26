@@ -44,3 +44,6 @@ Negatif hareket ve seçilebilir dikey pivot eklendi. X/Y ekseninde tilt için d�
 
 ## V0.27
 Kullanıcı geri bildirimi: işaret toggle ve pivot dropdown kaldırıldı; doğrudan kenar seçimi eklendi. Fiziksel cihazda yakın/örtüşen kenarlar ve ring hit testi açık; X/Y tilt ayrı kapsam.
+
+## V0.28
+Rotate sarı kenarların görünmeme bildirimi: SVG hidden attribute problemi yeniden üretildi ve düzeltildi. Fiziksel iPhone kabulü açık.

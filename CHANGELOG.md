@@ -54,3 +54,6 @@ Move ± eksen okları ve −/+ sayısal işaret kontrolü; Rotate Z etrafında d
 
 ## V0.27 — Doğrudan kenar seçimi ve işaret kontrolü
 Rotate dropdown kaldırıldı; dört uygun dikey kenar sarı, seçili kenar parlak sarı. Kenar seçilmeden dönüş yok; ring kenarın orta yüksekliğinde. Fixed/Snap yalnız referans kenarı. Move/Rotate ayrı + ve − butonları; varsayılan pozitif, yazılan negatif kabul. Cache v27, şema aynı. 36 simüle kontrol; fiziksel cihaz/GPU test edilmedi.
+
+## V0.28 — SVG görünürlük düzeltmesi
+V0.27 SVG overlay hidden attribute kaldığı için CSS [hidden] display:none uyguluyordu. SVG attribute açıkça kaldırılır/eklenir; display senkron. Sarı kenarlar kalınlaştırıldı, hit alanı 26px. 12 mock WebGL/DOM kontrolü; gerçek cihaz yok. Cache v28.

@@ -51,3 +51,6 @@ Move çift yönlü renkli eksen kolları, −/+ düğmesi; Rotate Z pivot seçic
 
 ## V0.27
 + ve − ayrı düğme, aktif işaret görünür; Rotate dropdown yok, sarı dikey kenar seçimi, parlak sarı aktif kenar ve ring. Kısa Türkçe yönlendirme; seçilene kadar açı ve uygula kapalı.
+
+## V0.28
+Rotate sarı çizgiler 4px, aktif 7px, hit stroke 26px; sabit/Snap kenar açıklaması.
