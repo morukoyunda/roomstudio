@@ -39,3 +39,6 @@ Kullanıcı onaylı kapsam; geriye uyumluluk; geometrik doğruluk; iPhone/iPad t
 
 ## V0.24 güncellemesi
 3D bağlamsal Copy/Delete, oturum Undo/Redo (40 snapshot), model değiştirme onayı. Kayıt şeması değişmedi. Önceki tablodaki V0.23 kısıtları tarihsel baseline'dır; undo/redo artık temel düzeyde vardır. Kalıcı işlem geçmişi yoktur.
+
+## V0.25
+Seçili duvar/yatay yüzey global eksen taşıma, dikey duvar Z dönüşü, sayısal delta ve 3D sürükleme. Kayıt formatı aynı; Snap ve fixed kuralları korunur.

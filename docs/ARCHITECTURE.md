@@ -56,3 +56,6 @@ localStorage anahtarı roomstudio.project, doğrudan düzlem dizileri. JSON expo
 
 ## V0.24 ek mimari
 recordHistory draw sırasında JSON snapshot değişikliklerini kaydeder; 40 undo/redo limiti, input focus süresinde birleştirme, restore sırasında kayıt baskılanır. Geçmiş yalnız RAM'de; reload sonrası yok. Copy dünya origin +20 cm düzlem normali, Snap ayrılmış; validate ve mevcut JSON şeması korunur. Create sırasında inspector inert ve history disabled. Context row 3D seçim durumuna bağlı.
+
+## V0.25 transform
+SVG overlay projeksiyonla çizilir; dünya ekseninde ray/line en yakın parametre, dönüşte ray/XY düzlemi kesişim açısı. Drag kamera başlangıç parametrelerini sabit tutar, state RAM önizleme, pointerup draw/history, cancel eski alanları geri yükler. 0.1 cm/° drag yuvarlama, sayısal delta ondalık; pivot wallOrigin. Fixed ve Snap kısıtları transformResult ile korunur. GPU ve fiziksel pointer doğrulaması bekliyor.

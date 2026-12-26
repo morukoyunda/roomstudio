@@ -35,3 +35,6 @@ Yeni iş: ID, açıklama, kaynak/repro, etki, kabul kriteri, risk ve öncelik. A
 
 ## V0.24 durum güncellemesi
 BL-02 kısmen çözüldü (onay + oturum undo; kalıcı kurtarma yok). BL-06 temel undo/redo uygulandı, gerçek cihaz kabulü bekliyor. BL-19 Create sırasında inspector inert ve hedef koordinatı kontrolü; cihaz testi bekliyor. BL-20 boş alan seçimi kaldırır. Yeni öneriler: bağlama duyarlı Move/Rotate/Resize, dinamik ölçüler; sürükleme gizmo sonraki onaylı kapsam.
+
+## V0.25 güncellemesi
+Move/Rotate gizmo temel uygulama tamamlandı; fiziksel cihaz kabulü açık. Ekrana paralel olmayan/foreshortened eksenlerde sayısal giriş alternatifi. BL-08/BL-09 ve Resize ayrı kapsam.

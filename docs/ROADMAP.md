@@ -26,3 +26,6 @@ GitHub ana kaynak. Küçük kapsamlı değişiklik, test ve doküman senkronizas
 
 ## V0.24 uygulama adımı
 Temel bağlamsal araçlar, oturum Undo/Redo ve değiştirme onayları uygulandı. Shapr3D referanslı sonraki öneri: Move/Rotate gizmo, düzenlenebilir ölçüler, Snap hizalama. Genel CAD çekirdeği kapsam dışı. Sonraki sürümler henüz kesinleştirilmedi.
+
+## V0.25
+Transform Gizmo ilk uygulama; sonraki öneri dinamik ölçülendirme/Resize. Cihaz kabulü tamamlanmadan kararlı kabul edilmez.

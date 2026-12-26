@@ -52,3 +52,6 @@ Onaylı kapsam → kaynak diff → uygun testler ve eski fixture → version/cac
 ## V0.24 ek testler
 T24: 3D seç/boş alan/Create → bağlamsal butonlar, Properties davranışı. T25: oluştur/sil/Snap/clear → undo/redo, yeni edit redo sıfır, 40 limit, giriş birleştirme. T26: Clear/örnek/import iptal ve onay; geçersiz import. T27: Copy, sabit/Snap kaynak ve kapasite; koordinat kontrolü.
 Mock DOM koşusu: create history; copy +20; undo copy; redo copy; delete snap preservation; undo snap delete; clear; undo clear; new edit clears redo; blank deselect; create context; two point create; properties closed; undo create; 300 surfaces; save format. JS syntax başarılı. Fiziksel cihaz, klavye focus birleştirme, import dosya seçici, onay iptali ve GPU testleri NOT RUN.
+
+## V0.25
+T28: XYZ delta, fixed/Snap kilitleri, koordinat sınırı. T29: Z açı, wrap, XY yasak. T30: gerçek WebGL ok/ring hit, sürükleme, pointercancel, tek Undo, kamera sabitliği ve iOS. Mock DOM/matematik: X move; Y move; Z move; undo move; redo move; Z rotation; angle wrap; fixed move blocked; fixed rotation allowed; snap XY blocked; snap Z allowed; XY rotation blocked; XY Z move; coordinate bounds; perspective axis math; rotation plane math; cancel preview; commit one history; undo drag; create hides gizmo; create regression; saved schema. Gerçek tarayıcı/GPU/dokunmatik NOT RUN.

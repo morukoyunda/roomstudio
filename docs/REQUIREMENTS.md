@@ -46,3 +46,6 @@ Undo/redo, güvenli import, kalıcı kimlik, P2 ilişkisi, kapı/pencere ve dola
 | RS-DAT-004 | Oturum içinde en çok 40 geri alma snapshot; redo yeni değişiklikte sıfırlanır | T25 |
 | RS-DAT-005 | Clear/örnek/import mevcut modeli değiştirmeden önce onay alır | T26 |
 | RS-GEO-007 | Copy bağımsız nesne üretir, boyut ve açı aynı, düzlem normalinde +20 cm; limit korunur | T27 |
+
+## V0.25 ek gereksinimler
+RS-GEO-008 (T28): Move global XYZ delta; fixed konum kilitli, Snap XY kilitli. RS-GEO-009 (T29): dikey duvar Z dönüşü referans başlangıcında, XY dönüşü yasak. RS-UI-006 (T30): ekran projeksiyonlu ok/ring, sayısal delta, tek undo ve iptal.

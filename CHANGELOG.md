@@ -44,3 +44,7 @@ Sürüm / tarih; onaylanan iş ID'leri; Added/Changed/Fixed; migration ve uyumlu
 - 3D seçimine göre Copy/Delete; boş alana dokunma seçimi kaldırır. Undo/Redo (oturum içi 40 model snapshot), sayısal giriş oturumu birleştirme; yeni işlem redo'yu temizler.
 - Copy mevcut dünya konumundan düzlem normalinde +20 cm, bağımsız Snap ve fixed=false. Clear/örnek/import için değiştirme onayı. Create sırasında inspector inert; geçmiş işlemleri devre dışı.
 - Kayıt formatı aynı; cache roomstudio-v24. JS syntax ve mock DOM testleri: 16 başarılı kontrol. Fiziksel cihaz/GPU testleri yapılmadı.
+
+## V0.25 — Transform Gizmo
+- Seçili nesnede Move (global XYZ), Rotate (Z, referans başlangıcı pivot). Görünür eksen/ring kolları, sürükleme önizlemesi ve sayısal delta. Sabit konum ve Snap XY kilitleri korunur; XY yüzey döndürülmez. Sürükleme tek Undo, iptal geri döner. Cache v25; kayıt şeması aynı.
+- JS syntax ve 22 mock DOM/matematik kontrolü başarılı; gerçek WebGL/pointer/iOS testi yapılmadı.

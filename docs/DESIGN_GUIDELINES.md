@@ -42,3 +42,6 @@ Her UI önerisi için normal ve tam ekran, iPhone portrait/landscape, iPad, boş
 
 ## V0.24 arayüz eki
 Ana Select/Create/Properties satırı korunur; altında 44px Undo/Redo, seçim varsa Copy/Delete. Nesne etiketi ve sabit/Snap durumu. Create sırasında geçmiş ve nesne işlemleri kapalı. Copy +20 cm bağımsız kopya; Delete onayı. Boş alan gerçek seçimi kaldırır. Mobil yerleşim kabulü bekleniyor.
+
+## V0.25
+Move/Rotate bağlamsal düğmeler; X kırmızı Y yeşil Z mavi, ekran projeksiyonlu oklar ve mavi ring. Delta giriş satırı, Uygula, kapat. Kilitli eksen gizli/disabled; sayısal alternatif. Gerçek cihaz yerleşim kabulü bekliyor.
