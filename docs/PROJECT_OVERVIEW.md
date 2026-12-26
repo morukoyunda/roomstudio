@@ -36,3 +36,6 @@ Kullanıcı onaylı kapsam; geriye uyumluluk; geometrik doğruluk; iPhone/iPad t
 
 ## 6. Doküman indeksi
 [Gereksinimler](REQUIREMENTS.md) · [Mimari](ARCHITECTURE.md) · [Sürüm geçmişi](../CHANGELOG.md) · [Yol haritası](ROADMAP.md) · [Backlog](BACKLOG.md) · [Test planı](TEST_PLAN.md) · [Tasarım](DESIGN_GUIDELINES.md).
+
+## V0.24 güncellemesi
+3D bağlamsal Copy/Delete, oturum Undo/Redo (40 snapshot), model değiştirme onayı. Kayıt şeması değişmedi. Önceki tablodaki V0.23 kısıtları tarihsel baseline'dır; undo/redo artık temel düzeyde vardır. Kalıcı işlem geçmişi yoktur.

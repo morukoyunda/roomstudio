@@ -48,3 +48,7 @@ Bu doküman hazırlanırken uygulama fonksiyon testleri yeniden çalıştırılm
 
 ## 3. Release kontrolü
 Onaylı kapsam → kaynak diff → uygun testler ve eski fixture → version/cache eşleştir → deploy sonucu → canlı tarayıcı smoke → fiziksel kabul → changelog. Hata durumunda veri export et; önceki doğrulanmış commit'e kontrollü geri dönüş (tercihen revert, yeni cache adı), ardından tekrar yayın ve test. Doküman-only commit için çalışma dosyalarının blob SHA eşitliği kontrolü yeterli kapsam doğrulaması; fonksiyonel regresyon iddiası yapılmaz.
+
+## V0.24 ek testler
+T24: 3D seç/boş alan/Create → bağlamsal butonlar, Properties davranışı. T25: oluştur/sil/Snap/clear → undo/redo, yeni edit redo sıfır, 40 limit, giriş birleştirme. T26: Clear/örnek/import iptal ve onay; geçersiz import. T27: Copy, sabit/Snap kaynak ve kapasite; koordinat kontrolü.
+Mock DOM koşusu: create history; copy +20; undo copy; redo copy; delete snap preservation; undo snap delete; clear; undo clear; new edit clears redo; blank deselect; create context; two point create; properties closed; undo create; 300 surfaces; save format. JS syntax başarılı. Fiziksel cihaz, klavye focus birleştirme, import dosya seçici, onay iptali ve GPU testleri NOT RUN.

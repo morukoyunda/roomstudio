@@ -32,3 +32,6 @@ OPEN = kaynak incelemesinde tespit edilen risk veya kullanıcı bildirimi, doğr
 
 ## İş yönetimi
 Yeni iş: ID, açıklama, kaynak/repro, etki, kabul kriteri, risk ve öncelik. APPROVED ancak Selman onayıyla; IN_PROGRESS kod başladığında; DONE test kanıtı ve yayın/kabul durumuyla. Bu dosya GitHub Issues yerine başlangıç kayıt defteridir; issue'lar henüz açılmadı.
+
+## V0.24 durum güncellemesi
+BL-02 kısmen çözüldü (onay + oturum undo; kalıcı kurtarma yok). BL-06 temel undo/redo uygulandı, gerçek cihaz kabulü bekliyor. BL-19 Create sırasında inspector inert ve hedef koordinatı kontrolü; cihaz testi bekliyor. BL-20 boş alan seçimi kaldırır. Yeni öneriler: bağlama duyarlı Move/Rotate/Resize, dinamik ölçüler; sürükleme gizmo sonraki onaylı kapsam.

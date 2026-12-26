@@ -53,3 +53,6 @@ localStorage anahtarı roomstudio.project, doğrudan düzlem dizileri. JSON expo
 
 ## 6. Önerilen mimari evrim (uygulanmadı)
 Önce test fixture ve schemaVersion + migration; stable IDs; command/undo store; geometry ve Snap saf modülleri; render ve UI adaptörleri; dirty flags / geometri cache; sürüm etiketleri ve test otomasyonu. Tek dosyayı riskli büyük refactor yerine küçük geriye uyumlu adımlarla ayır. Harici CAD motoruna geçiş gerekliliği henüz kanıtlanmadı.
+
+## V0.24 ek mimari
+recordHistory draw sırasında JSON snapshot değişikliklerini kaydeder; 40 undo/redo limiti, input focus süresinde birleştirme, restore sırasında kayıt baskılanır. Geçmiş yalnız RAM'de; reload sonrası yok. Copy dünya origin +20 cm düzlem normali, Snap ayrılmış; validate ve mevcut JSON şeması korunur. Create sırasında inspector inert ve history disabled. Context row 3D seçim durumuna bağlı.

@@ -38,3 +38,11 @@ Geometrik otomasyon testlerinde koordinat toleransı önerisi 1e-6 cm (double he
 
 ## 3. Gelecek kapsamı
 Undo/redo, güvenli import, kalıcı kimlik, P2 ilişkisi, kapı/pencere ve dolaplar henüz gereksinim baseline'ına dahil değildir; BACKLOG.md önerileridir.
+
+## V0.24 ek gereksinimler
+| ID | Kabul kriteri | Test |
+|---|---|---|
+| RS-UI-005 | 3D seçiminde Copy/Delete görünür, boş alanda gizlenir; Properties yalnız komutla açılır | T24 |
+| RS-DAT-004 | Oturum içinde en çok 40 geri alma snapshot; redo yeni değişiklikte sıfırlanır | T25 |
+| RS-DAT-005 | Clear/örnek/import mevcut modeli değiştirmeden önce onay alır | T26 |
+| RS-GEO-007 | Copy bağımsız nesne üretir, boyut ve açı aynı, düzlem normalinde +20 cm; limit korunur | T27 |

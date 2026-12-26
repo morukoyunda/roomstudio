@@ -23,3 +23,6 @@ Kullanıcının 28 Aralık 09:00 değerlendirmesi için seçenekler: (A) mobil t
 
 ## Sürüm yönetimi
 GitHub ana kaynak. Küçük kapsamlı değişiklik, test ve doküman senkronizasyonu. Öneri: ileride feature branch + PR + sürüm etiketi; şu anda uygulanmış süreç olarak varsayılmaz. Yayın başarılı olmadan canlı diye bildirme. Doküman-only commit uygulama sürümünü değiştirmez.
+
+## V0.24 uygulama adımı
+Temel bağlamsal araçlar, oturum Undo/Redo ve değiştirme onayları uygulandı. Shapr3D referanslı sonraki öneri: Move/Rotate gizmo, düzenlenebilir ölçüler, Snap hizalama. Genel CAD çekirdeği kapsam dışı. Sonraki sürümler henüz kesinleştirilmedi.

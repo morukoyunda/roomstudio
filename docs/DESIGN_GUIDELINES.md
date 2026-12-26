@@ -39,3 +39,6 @@ cm ve derece açık gösterilmeli. W/H/D/T, X/Y/Z, A° tutarlı; A° düzlem ref
 
 ## 6. Değişiklik değerlendirmesi
 Her UI önerisi için normal ve tam ekran, iPhone portrait/landscape, iPad, boş/yoğun model mockup veya gerçek ekran; dokunma sayısı, okunabilirlik, geri dönüş, erişilebilirlik. Tasarım önerisi uygulamaya eklenmiş özellik olarak sunulmaz. Kabul T10–T15/T21 ile kaydedilir.
+
+## V0.24 arayüz eki
+Ana Select/Create/Properties satırı korunur; altında 44px Undo/Redo, seçim varsa Copy/Delete. Nesne etiketi ve sabit/Snap durumu. Create sırasında geçmiş ve nesne işlemleri kapalı. Copy +20 cm bağımsız kopya; Delete onayı. Boş alan gerçek seçimi kaldırır. Mobil yerleşim kabulü bekleniyor.

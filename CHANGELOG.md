@@ -39,3 +39,8 @@ Sekiz başlangıç teknik dokümanı; uygulama kaynakları, manifest, ikonlar ve
 
 ## Yeni kayıt şablonu
 Sürüm / tarih; onaylanan iş ID'leri; Added/Changed/Fixed; migration ve uyumluluk; test ID ve kanıt; commit/cache; Pages sonucu; cihaz kabulü; bilinen kısıt; rollback referansı.
+
+## V0.24 — Bağlama duyarlı işlemler
+- 3D seçimine göre Copy/Delete; boş alana dokunma seçimi kaldırır. Undo/Redo (oturum içi 40 model snapshot), sayısal giriş oturumu birleştirme; yeni işlem redo'yu temizler.
+- Copy mevcut dünya konumundan düzlem normalinde +20 cm, bağımsız Snap ve fixed=false. Clear/örnek/import için değiştirme onayı. Create sırasında inspector inert; geçmiş işlemleri devre dışı.
+- Kayıt formatı aynı; cache roomstudio-v24. JS syntax ve mock DOM testleri: 16 başarılı kontrol. Fiziksel cihaz/GPU testleri yapılmadı.
