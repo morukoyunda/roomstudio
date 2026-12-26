@@ -1,0 +1,41 @@
+# RoomStudio — Arayüz tasarım standartları
+
+**Doküman revizyonu:** 1.0 · 27 Aralık 2026  
+**Referans uygulama:** V0.23 · `568d6a589f1b3944dcadeaee32528607000b8986`  
+**Durum:** Başlangıç teknik kaydı. Koddan doğrulanan davranış, geçmiş test kaydı ve öneri birbirinden ayrılır.
+
+## 1. Tasarım ilkeleri
+Mobil öncelikli, koyu CAD çalışma ortamı; beyaz teknik pafta. Birincil iş akışı viewport odaklı, ikincil sayısal inspector korunur. Sade, tutarlı, ölçü kontrollü; kullanıcı onayı olmadan yeni etkileşim davranışı eklenmez.
+
+## 2. Mevcut görsel token'lar
+| Token | Değer |
+|---|---|
+| Background | #0a1019 |
+| Panel | #111d2a |
+| Surface | #172536 |
+| Border | #2a3b4f |
+| Text | #e5edf5 |
+| Muted | #8ea4ba |
+| Accent | #6eaff2 |
+| Active | #244f76 |
+| X/Y/Z | #f2858b / #65d4ac / #78b8ff |
+| 2D paper/ink | #ffffff / #203344 |
+| Create preview | #eab85a |
+
+Sistem fontu -apple-system/BlinkMacSystemFont/Segoe UI; temel 14px. Sayı girişleri çoğunlukla 16px (iOS klavye zoom azaltma amacı). Toolbar min-height 44px; 760px mobil breakpoint. Renk tek başına durum göstergesi olmasın: ikon, başlık, aktif border ve metin birlikte.
+
+## 3. Yerleşim ve davranış
+- Viewport üstünde Select, Create, Properties; 3D/2D sekmeleri ayrı. V0.23 toolbar normal akışta viewport üstünde; ekran kaydırılırken sabit alt bar değildir. Tam ekran workspace flex düzeninde toolbar sabit bölüm olarak kalır.
+- Duvara tek/çift dokunma seçim; mavi vurgu. Properties yalnız butonla açılır; açıkken seçime göre güncellenir, tekrar buton veya × ile kapanır. Boş alan paneli kapatır.
+- Create üst görünüm; P1/P2, gerçek W ve X'e göre açı, H/T; nokta sıfırlama ve iptal; oluşturunca 3D. Uç adayları yeşil, seçilen noktalar sarı. P1 kalıcı Snap ile P2 konumsal yakalama arasındaki fark ileride metinle görünür yapılmalı.
+- Inspector: düzlem rengi, adet, katlanabilir satırlar, ölçü özeti, ayrı silme ikonu. Silme onayı. Orijin kilidi ve Snap kilitleri açık belirtilir.
+- 2D pafta: yüksek kontrast, cm birimi, gerçek uzunluk, referans ölçüleri, seçili eleman ve legend. Yoğun paftada okunabilirlik test edilmeli.
+
+## 4. Mobil kabul hedefleri (öneri)
+44×44 CSS px dokunma hedefi yeni ana kontrollerde; mevcut küçük ikon/stepper'lar ayrıca değerlendirilmeli. Safe area, portrait/landscape, klavye açılması, panel scroll ve ekranın kesilmemesi. Properties mobilde alt sheet alternatifi ancak onayla; mevcut sağ panel korunur. Ekran okuyucu isimleri ve focus-visible; kontrast WCAG AA hedefi, henüz ölçülmedi. Renk/ikon görseli tek başına başarı kanıtı değildir.
+
+## 5. Sayısal ve güvenli etkileşim
+cm ve derece açık gösterilmeli. W/H/D/T, X/Y/Z, A° tutarlı; A° düzlem referansına göre, Create theta global X'e göre. İç hesaplar gösterim yuvarlamasından bağımsız. Geçersiz girişte açıklayıcı hata hedefi; şu an çoğu giriş sessiz reddedilir. Yıkıcı eylemler onay/undo hedefi; Clear/example mevcut risk.
+
+## 6. Değişiklik değerlendirmesi
+Her UI önerisi için normal ve tam ekran, iPhone portrait/landscape, iPad, boş/yoğun model mockup veya gerçek ekran; dokunma sayısı, okunabilirlik, geri dönüş, erişilebilirlik. Tasarım önerisi uygulamaya eklenmiş özellik olarak sunulmaz. Kabul T10–T15/T21 ile kaydedilir.

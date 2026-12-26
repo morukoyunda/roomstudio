@@ -1,0 +1,25 @@
+# RoomStudio — Geliştirme yol haritası
+
+**Doküman revizyonu:** 1.0 · 27 Aralık 2026  
+**Referans uygulama:** V0.23 · `568d6a589f1b3944dcadeaee32528607000b8986`  
+**Durum:** Başlangıç teknik kaydı. Koddan doğrulanan davranış, geçmiş test kaydı ve öneri birbirinden ayrılır.
+
+## Yön ve durum
+V0.23 prototip baseline. Aşağıdaki sıra öneridir; kullanıcı onayı alınmadan kod değişmez. Sürüm numarası, takvim veya teslim taahhüdü değildir.
+
+| Faz | Amaç | Önerilen işler | Çıkış ölçütü |
+|---|---|---|---|
+| A — Stabilizasyon | Veri ve mobil güvenilirlik | BL-01–06: cihaz kabulü, güvenli temizleme, import, test fixture, PWA update, undo | Kritik veri kaybı senaryoları kapalı; fiziksel cihaz test kaydı |
+| B — Modelleme ergonomisi | Daha az dokunuş, kontrollü hassasiyet | BL-07–10: Create navigasyonu, Snap geri bildirimi, kalıcı ID, kalınlık referansı | İki nokta ve ölçülü düzenleme uçtan uca kabul |
+| C — Ölçek ve sürdürülebilirlik | Modüler, ölçülen performans | BL-11–13: cache/dirty flags, modül ayrımı, 2D yoğunluk | 300 yüzey benchmark ve regresyon; hedefler kullanıcıyla netleşmiş |
+| D — İç mekân elemanları | Oda geometrisinden tasarıma | BL-14–16: kapı/pencere, mobilya, parametrik mutfak | Bağımlı eleman davranışı, kayıt uyumu, 2D/3D tutarlılığı |
+| E — Çıktı ve gelişmiş kullanım | Paylaşım ve imalat öncesi iletişim | BL-17–18: PDF/SVG/DXF fizibilitesi, malzeme/ölçü listesi | Çıktı ölçü doğruluğu ve kullanım kapsamı doğrulanmış |
+
+## Öncelik ilkesi
+P0 veri kaybı ve temel kullanım; P1 sık kullanım/geometri; P2 performans ve ölçek; P3 yeni kapsam. Birden çok faz paralel tartışılabilir fakat geometri/şema değişiklikleri koordineli uygulanmalı. Önce hata ve veri güvenliği, sonra karmaşık nesneler.
+
+## V0.24 karar kapısı
+Kullanıcının 28 Aralık 09:00 değerlendirmesi için seçenekler: (A) mobil toolbar/Properties kabulü + kritik veri güvenliği, (B) Create/Snap ergonomisi, (C) altyapı/undo. Öneri A, ardından B. Kesin içerik henüz onaylı değil.
+
+## Sürüm yönetimi
+GitHub ana kaynak. Küçük kapsamlı değişiklik, test ve doküman senkronizasyonu. Öneri: ileride feature branch + PR + sürüm etiketi; şu anda uygulanmış süreç olarak varsayılmaz. Yayın başarılı olmadan canlı diye bildirme. Doküman-only commit uygulama sürümünü değiştirmez.

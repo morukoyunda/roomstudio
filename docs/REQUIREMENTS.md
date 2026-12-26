@@ -1,0 +1,40 @@
+# RoomStudio — Gereksinimler
+
+**Doküman revizyonu:** 1.0 · 27 Aralık 2026  
+**Referans uygulama:** V0.23 · `568d6a589f1b3944dcadeaee32528607000b8986`  
+**Durum:** Başlangıç teknik kaydı. Koddan doğrulanan davranış, geçmiş test kaydı ve öneri birbirinden ayrılır.
+
+## 1. İzlenebilirlik
+Aşağıdaki gereksinimler V0.23 davranışı ve onaylı proje kurallarından türetilmiştir. Durum K = kodda mevcut, D = kabul/doğrulama gerekli; K/D kodun varlığını, gerçek cihazda kabul edildiğini değil belirtir. Test ID'leri TEST_PLAN.md ile eşleşir. Ölçüler cm, açılar derece.
+
+| ID | Gereksinim ve kabul kriteri | Durum | Test |
+|---|---|---|---|
+| RS-GEO-001 | YZ, XZ, XY ayrı 0–100 yüzey; 101. yüzey eklenmemeli; toplam 300 | K/D | T01 |
+| RS-GEO-002 | İki farklı XY noktasından dikey duvar; L=hypot(dx,dy), referans uçları verilen noktalarla örtüşmeli | K/D | T02 |
+| RS-GEO-003 | Dikey yüzeyler Z etrafında -180…180° dönmeli; XY dönüşü 0 | K/D | T03 |
+| RS-GEO-004 | Boyutlar 1…100000 cm; koordinatlar ±100000 cm; geçersiz giriş reddedilmeli | K/D | T04 |
+| RS-GEO-005 | Parametrik ilk yüzey orijine sabit; Create ilk yüzeyi serbest; silme sonrası kalan yüzey konumu korunmalı | K/D | T05 |
+| RS-GEO-006 | Bir yüzeyi onayla sil; diğer geometri korunmalı; bağımlı Snap ayrılmalı veya doğru indekse taşınmalı | K/D | T06 |
+| RS-SNP-001 | Başlangıç noktası başka YZ/XZ referans ucuna bağlanabilmeli; hedef hareketini XY'de izlemeli | K/D | T07 |
+| RS-SNP-002 | Öz bağlantı/döngü engellenmeli; ayırma dünya XY konumunu korumalı | K/D | T08 |
+| RS-SNP-003 | Create uç yakınlığında 20 CSS px eşiğiyle en yakın aday seçilmeli; yalnız P1 kalıcı bağ | K/D | T09 |
+| RS-UI-001 | Select/Create/Properties, viewport üzerinde normal ve tam ekran modunda erişilebilir olmalı | K/D | T10 |
+| RS-UI-002 | Duvara dokunma yalnız seçim yapmalı; Properties butonu açmalı/kapatmalı; açık panel yeni seçime güncellenmeli | K/D | T11 |
+| RS-UI-003 | Parametrik paneller ayrı açılıp kapanmalı; kapatma geometriyi değiştirmemeli | K/D | T12 |
+| RS-UI-004 | Create P1/P2, H/T düzenlenebilir; iptal/sıfırla model değiştirmemeli; oluşturunca 3D ve panel kapalı | K/D | T13 |
+| RS-VIS-001 | WebGL görünüm model ve seçimi göstermeli; orbit, pinch zoom, pan, sığdır ve XYZ gizmo çalışmalı | K/D | T14 |
+| RS-VIS-002 | Teknik 2D pafta gerçek duvar boylarını ve referans ölçülerini göstermeli; aynı aralıklar tekrarlanmamalı | K/D | T15 |
+| RS-VIS-003 | WebGL yoksa 2D kullanılabilir olmalı | K/D | T16 |
+| RS-DAT-001 | Model düzenleme localStorage ile otomatik kaydedilmeli ve yeniden açılınca geri yüklenmeli | K/D | T17 |
+| RS-DAT-002 | cm/planes JSON dışa/içe aktarımı geometriyi ve Snap'i korumalı; eski rotation/snap/fixed eksiklikleri normalize edilmeli | K/D | T18 |
+| RS-DAT-003 | Geçersiz JSON içe aktarımı mevcut modeli değiştirmemeli | K/D | T19 |
+| RS-PWA-001 | Standalone manifest, offline cache ve yeni cache sürümü; güncellenince eski cache temizlenmeli | K/D | T20 |
+| RS-MOB-001 | iPhone/iPad dikey/yatay, Safari ve Home Screen PWA'da kontroller kullanılabilir olmalı | D | T21 |
+| RS-PER-001 | 300 yüzeyde işlev ve etkileşim kabulü ölçülmeli; başlangıç hedefi p95 frame ≤33 ms, ürün sahibi onayı bekliyor | D | T22 |
+| RS-REL-001 | Uygulama sürümü/cache uyumlu; yayın başarılı; değişiklik ve test kaydı mevcut; rollback mümkün | K/D | T23 |
+
+## 2. Kabul politikası
+Geometrik otomasyon testlerinde koordinat toleransı önerisi 1e-6 cm (double hesap); ekrandaki sayısal yuvarlama bundan ayrıdır. Kullanıcı kabulü fiziksel cihazda gerekir. Performans hedefi onaylanmış garanti değildir. Geriye uyumluluk için eski proje fixture'ları oluşturulmalıdır. Yeni gereksinimler kullanıcı onayıyla ID alır; silinen ID tekrar kullanılmaz.
+
+## 3. Gelecek kapsamı
+Undo/redo, güvenli import, kalıcı kimlik, P2 ilişkisi, kapı/pencere ve dolaplar henüz gereksinim baseline'ına dahil değildir; BACKLOG.md önerileridir.

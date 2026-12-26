@@ -1,0 +1,55 @@
+# RoomStudio — Yazılım mimarisi
+
+**Doküman revizyonu:** 1.0 · 27 Aralık 2026  
+**Referans uygulama:** V0.23 · `568d6a589f1b3944dcadeaee32528607000b8986`  
+**Durum:** Başlangıç teknik kaydı. Koddan doğrulanan davranış, geçmiş test kaydı ve öneri birbirinden ayrılır.
+
+## 1. Mevcut yapı
+Framework ve build zinciri olmayan statik PWA. HTML, CSS ve JavaScript index.html içinde; sw.js service worker; manifest.webmanifest standalone ve scope/start_url './'; PNG/SVG ikonlar; .nojekyll. Sunucu veritabanı veya kullanıcı hesabı yok. Kaynak blobları: index.html 3cfd38421a493ac1e267dc2d0c842b4fb7904d2c, sw.js 989e60734b0f21bcdbc6d124c43e3aafc424240c.
+
+```mermaid
+flowchart LR
+ UI[Inspector / Properties / Create] --> S[state.planes concept: YZ XZ XY]
+ S --> G[wallOrigin / boxes]
+ G --> R[WebGL renderScene]
+ G --> P[drawTopPlan SVG image]
+ G --> C[drawCreate / endpoint candidates]
+ S --> L[localStorage / JSON export]
+ J[JSON import] --> V[validate] --> S
+ SW[Service worker] --> UI
+```
+Not: JS state doğrudan düzlem dizileridir; planes dışa aktarma zarfındaki anahtardır.
+
+## 2. Veri modeli
+```json
+{"unit":"cm","planes":{"YZ":[],"XZ":[{"offset":200,"start":100,"base":0,"length":250,"height":280,"thickness":10,"rotation":36.86989764584402,"snap":null,"fixed":false}],"XY":[]}}
+```
+Her düzlem 100 kayıt; indeks geçici kimliktir. fixed yalnız ilk kayıt için anlamlıdır; eski kayıtlar ilk yüzeyi sabit kabul eder. Eski rotation/snap/fixed eksikliği validate ile normalize edilir; sürümlü şema alanı yok.
+
+| Alan | YZ | XZ | XY |
+|---|---|---|---|
+| origin | offset,start,base | start,offset,base | start,base,offset |
+| yerel boyut X,Y,Z | T,L,H | L,T,H | L,D,T |
+| uzunluk yönü (a=rotation) | (-sin a, cos a,0) | (cos a,sin a,0) | +X |
+
+Z yukarı; pozitif açı +Z etrafında. Köşe dönüşümü x=oX+u cos a-v sin a, y=oY+u sin a+v cos a, z=oZ+t. boxes() sekiz köşe, AABB lo/hi ve yerel boyutlar üretir. P1/P2 duvarın referans kenarıdır; merkez çizgisi değildir. Kalınlık yerel pozitif eksene uzar (XZ +Y, YZ +X); yön/kategori değişimi kalınlık tarafını etkileyebilir.
+
+## 3. Create ve Snap
+finishCreate: dx,dy, L=hypot; theta=atan2(dy,dx); |dx|≥|dy| XZ, aksi YZ; dolu düzlemde diğerine geçer. rotation XZ theta, YZ theta−90°, normalize [-180,180). fixed=false. H/T varsayılan 280/10. Serbest dokunma 1 cm'ye yuvarlanır; manuel giriş ondalık destekler; uç yakalama en yakın aday için 20 CSS px.
+snap={p,i,end}, end 0/1. wallOrigin özyinelemeli hedef uç XY hesabı; bağlı duvarın Z'si kendi base alanından. depends ve validate döngüyü kontrol eder. P2 yakalansa bile yalnız P1 ilişkisi kaydedilir. removeWalls önce doğrudan bağımlıların konumunu hesaplayıp bağını ayırır, ardından kalan indeksleri eşler; ilk silinirse yeni ilk fixed=false.
+Risk: indeks temelli ilişkiler, uzun Snap zinciri, Create sırasında dış inspector üzerinden hedefin silinmesi; kalıcı ID ve işlem sınırı önerilir.
+
+## 4. Görüntüleme ve etkileşim
+- renderScene(): WebGL 1, özel shader, depth test, üçgen/çizgi batch, dinamik vertex buffer; DPR en çok 2. Kamera scene bounds üzerinden fit; pointer orbit, pinch/pan, wheel; requestAnimationFrame ile etkileşim.
+- pick(): kamera ray'i yerel prizma koordinatına dönüşür, slab kesişiminde en yakın nesne seçilir.
+- drawTopPlan(): köşelerin XY izdüşümü, beyaz SVG veri URI'si img içinde; 1000×720 taban pafta genişletilir; aralıklar altı ondalık anahtarla tekilleştirilir, ölçü şeritleri; açılı uzunluk etiketi paralel. Çakışmasızlık tüm yoğun modeller için ispatlanmış değil.
+- drawCreate(): ayrı 800×560 SVG, fit transform, koordinat dönüşümü, P1/P2 önizleme.
+- controls(): üç kolon inspector; WeakSet ile açılan yüzeyler; yalnız açık alanlar oluşturulur.
+- refreshProperties(): seçili nesne için global XYZ ve parametreler; Snap durumunda XY girişleri kilitli; fixed ise tüm konum kilitli.
+- draw(): localStorage yazımı, boxes, aktif 2D/Create güncellemesi, WebGL ve istatistik. state ile DOM doğrudan bağlı; undo/redo yok.
+
+## 5. Veri ve PWA
+localStorage anahtarı roomstudio.project, doğrudan düzlem dizileri. JSON export unit/planes zarfı; validate sayısal alanları ve limitleri kontrol eder. Import başarısızsa alert. Başlangıç yükleme hatası ve storage yazma hatası sessiz yakalanır; veri kaybı riski. Clear/example geri alma veya onay olmadan modeli değiştirir. Service worker roomstudio-v23; install precache, skipWaiting; activate eski roomstudio-* cache temizliği, clients.claim; aynı origin GET network-first, navigation no-store, offline cache fallback. updateViaCache none, controllerchange reload. Offline ve güncelleme yarışı gerçek cihazda test edilmeli.
+
+## 6. Önerilen mimari evrim (uygulanmadı)
+Önce test fixture ve schemaVersion + migration; stable IDs; command/undo store; geometry ve Snap saf modülleri; render ve UI adaptörleri; dirty flags / geometri cache; sürüm etiketleri ve test otomasyonu. Tek dosyayı riskli büyük refactor yerine küçük geriye uyumlu adımlarla ayır. Harici CAD motoruna geçiş gerekliliği henüz kanıtlanmadı.

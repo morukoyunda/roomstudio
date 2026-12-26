@@ -1,0 +1,41 @@
+# RoomStudio — Sürüm geçmişi
+
+**Doküman revizyonu:** 1.0 · 27 Aralık 2026  
+**Referans uygulama:** V0.23 · `568d6a589f1b3944dcadeaee32528607000b8986`  
+**Durum:** Başlangıç teknik kaydı. Koddan doğrulanan davranış, geçmiş test kaydı ve öneri birbirinden ayrılır.
+
+## Kayıt yöntemi
+Git commit mesajları ve mevcut konuşma geçmişi temel alınmıştır. Commit bulunması test veya cihaz kabulü anlamına gelmez. İlk sürümlerin ayrıntıları tahmin edilmemiştir. Aşağıdaki kısa SHA'lar kaynak commit'leridir.
+
+| Sürüm | Değişiklik | Kaynak commit |
+|---|---|---|
+| V0.23 | Viewport üstünde ikonlu toolbar; Properties erişilebilirliği ve tam ekran düzeni | 0bd0f3da / 568d6a58 |
+| V0.22 | Properties yalnız toolbar komutuyla açılır; Create sonrası otomatik açılmaz | 8ac20246 / 805240dd |
+| V0.21 | Çift dokunuşla Properties, sabit alt toolbar (sonradan değiştirildi) | 832c55e2 / 8df29084 |
+| V0.20 | 3D Properties ve iki noktadan Create | 1c9296a7 / 6cc59515 |
+| V0.19 | 100/düzlem; açılır paneller; yalnız açık alanları üretme | 8202557b / e77a9e1f |
+| V0.18 | Tek yüzey silme; geometri ve Snap indeks koruma | ad3e439b / af42a3c5 |
+| V0.17 | Açılı duvar kısayolu; navigation HTTP cache bypass | 51f5b6d3 / a7af0eaa |
+| V0.16 | Açılı geometri ve kalıcı uç Snap | 60c5175e / 350c0435 |
+| V0.15 | Kalınlık ve referans ofset alanları | 7a585917 / e38894e8 |
+| V0.14 | Üç kolon kompakt inspector, adet steppers | ec993764 / 17422a5a |
+| V0.13 | İki görünüm sekmesi ve tekil referans ölçüleri | 0594d49b / c16c0de8 |
+| V0.12 | Tekil canlı plan ölçüleri, ayrı ölçü şeritleri | 109b2e85 / c624401d |
+| V0.11 | Teknik plan için ayrı HTML image viewport | 27ff187d / db64a39e |
+| V0.10 | Mobil SVG hidden düzeltme girişimi ve ölçüler | 0a371465 / 368d5c7d |
+| V0.9 | Beyaz teknik çizim 2D Plan'da | c09aaf1d / 37ac479b |
+| V0.8 | Creator geri getirildi, ayrı üst plan | 1835f0e8 / 7d1f6088 |
+| V0.7 | Kamera ile senkron XYZ gizmo, üç sekme | 11cf7869 / 6cd38a24 |
+| V0.6 dönemi | iOS Home Screen ikon düzeltmesi, versiyonlu PNG | afddd65e |
+| V0.5 | WebGL perspektif, orbit/pinch/pan, CAD inspector | dcfd37e5 / 5e4e5284 |
+| V0.4 | Koyu arayüz, dokunmatik orbit; birden fazla aynı mesajlı commit | 577e80ed, 3e486fc8, e73b6199, 3278b54e |
+| İlk PWA | index, manifest, icon, sw, .nojekyll; ilk repo | 3a6a8016, d8211acf, 47d5960f, 005b4d14, d34baeda, 4d4590e7 |
+
+## V0.23 doğrulama kaydı
+Pages workflow (head 568d6a58) completed/success. V0.23 önceki sohbet kaydı JS syntax başarılı; iPhone görsel testi yapılmadı. V0.18–V0.22 geçmişte mock DOM/JS fonksiyon testleri raporlandı; gerçek GPU/dokunma testi veya CI kanıtı değildir. V0.9–V0.10 mobil 2D görünmeme sorunu geçmiş konuşmada bildirildi; V0.11 yaklaşım değişti. Kullanıcı V0.22 toolbar görünürlüğü problemi bildirdi; V0.23 düzeni revize edildi, kullanıcı kabulü bekliyor.
+
+## Dokümantasyon revizyonu 1.0
+Sekiz başlangıç teknik dokümanı; uygulama kaynakları, manifest, ikonlar ve cache sürümü değişmez. V0.23 referansında kalır.
+
+## Yeni kayıt şablonu
+Sürüm / tarih; onaylanan iş ID'leri; Added/Changed/Fixed; migration ve uyumluluk; test ID ve kanıt; commit/cache; Pages sonucu; cihaz kabulü; bilinen kısıt; rollback referansı.

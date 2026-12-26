@@ -1,0 +1,38 @@
+# RoomStudio — Proje tanımı
+
+**Doküman revizyonu:** 1.0 · 27 Aralık 2026  
+**Referans uygulama:** V0.23 · `568d6a589f1b3944dcadeaee32528607000b8986`  
+**Durum:** Başlangıç teknik kaydı. Koddan doğrulanan davranış, geçmiş test kaydı ve öneri birbirinden ayrılır.
+
+## 1. Amaç ve kapsam
+RoomStudio, mobil öncelikli, parametrik üç boyutlu iç mekân geometrisi oluşturma ve teknik üst görünüş üretme uygulamasıdır. Hedef, ölçü kontrollü tasarım ile kolay görsel modellemeyi birleştirmektir. V0.23 bir prototiptir; üretim seviyesinde CAD, yapısal analiz veya imalat doğrulaması değildir.
+
+- Ürün sahibi ve kabul yetkilisi: Selman.
+- Kaynak kodu: https://github.com/morukoyunda/roomstudio
+- Canlı uygulama: https://morukoyunda.github.io/roomstudio/
+- Dağıtım: GitHub Pages, main/root; kurulabilir PWA.
+- Referans yayın: V0.23 cache commit'i için Pages workflow sonucu success.
+
+## 2. Mevcut kabiliyet
+| Alan | V0.23 |
+|---|---|
+| Geometri | YZ/XZ dikey, XY yatay dikdörtgen prizmalar; her grupta 100, toplam 300 |
+| Parametrik düzenleme | Uzunluk, yükseklik/derinlik, kalınlık, konum, dikey duvar açısı |
+| Görsel düzenleme | 3D seçimi; Select/Create/Properties araç çubuğu; sağ özellik paneli |
+| Create | XY üst görünümünde iki nokta, manuel koordinat, H/T, uç yakalama |
+| Snap | Dikey duvar başlangıcı başka dikey duvar başlangıcına/bitişine bağlı; P2 kalıcı bağlantı değil |
+| 3D/2D | WebGL perspektif, orbit/pan/zoom, SVG teknik pafta ve ölçüler |
+| Veri | Cihazda localStorage; JSON dışa/içe aktarma |
+| Yönetim | Tek yüzey silme, adet ayarı, açılır paneller, örnek oda, temizle |
+
+## 3. Kullanıcı akışı
+Create → P1/P2 → H/T → oluştur → 3D seç → Properties → sayısal düzenle → 2D kontrol → JSON kaydet. Alternatif: düzlem bazlı parametrik panel. İlk parametrik yüzey orijine sabit; Create ile oluşturulan ilk yüzey serbesttir.
+
+## 4. Kapsam dışı / henüz yok
+Kapı/pencere boşlukları, mobilya/dolap, malzeme kütüphanesi, boolean katı işlemleri, çoklu kat, ortak çalışma, cloud sync, undo/redo, PDF/DXF/STEP dışa aktarma yok. 300 yüzey bir yazılım sınırıdır; fiziksel cihaz performans garantisi değildir.
+
+## 5. Yönetim ve başarı
+Kullanıcı onaylı kapsam; geriye uyumluluk; geometrik doğruluk; iPhone/iPad testleri; veri kaybını önleme. Her uygulama değişikliğinde sürüm/cache, test kanıtı ve yayın sonucu kaydedilir. Yalnız doküman değişikliğinde uygulama sürümü artırılmaz. GitHub ana kaynak; ChatGPT proje kopyaları manuel senkronize edilir.
+
+## 6. Doküman indeksi
+[Gereksinimler](REQUIREMENTS.md) · [Mimari](ARCHITECTURE.md) · [Sürüm geçmişi](../CHANGELOG.md) · [Yol haritası](ROADMAP.md) · [Backlog](BACKLOG.md) · [Test planı](TEST_PLAN.md) · [Tasarım](DESIGN_GUIDELINES.md).

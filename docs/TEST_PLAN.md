@@ -1,0 +1,50 @@
+# RoomStudio — Test ve doğrulama planı
+
+**Doküman revizyonu:** 1.0 · 27 Aralık 2026  
+**Referans uygulama:** V0.23 · `568d6a589f1b3944dcadeaee32528607000b8986`  
+**Durum:** Başlangıç teknik kaydı. Koddan doğrulanan davranış, geçmiş test kaydı ve öneri birbirinden ayrılır.
+
+## 1. Strateji
+Saf geometri/validasyon, mock DOM fonksiyon testleri, gerçek tarayıcı entegrasyonu, fiziksel iPhone/iPad kabulü ve Pages/PWA dağıtımı ayrı katmanlar. Test raporu: sürüm/commit, tarih, ortam/cihaz/OS, adımlar, beklenen/gerçek, PASS/FAIL/BLOCKED, kanıt. Çalıştırılmamış test NOT RUN. Geometrik hesap toleransı öneri 1e-6 cm; görsel ölçü yuvarlaması ayrı.
+
+| ID | Gereksinim | Adım / fixture | Beklenen |
+|---|---|---|---|
+| T01 | GEO-001 | Her düzlem 100, 101 dene, export/import | 300; limit uygulanır, tüm kayıtlar geri gelir |
+| T02 | GEO-002 | P1(100,200), P2(300,350), H280,T10; ters ve negatif yönler de | L250, theta36.86989765°, referans uçları doğru; YZ için theta−90° |
+| T03 | GEO-003 | XZ ve YZ 0,45,90,-90,180°, XY | 8 köşe ve gerçek boylar; XY dönüşü sıfır |
+| T04 | GEO-004 | 0, negatif, NaN, 100001, ondalık ve sınır | Geçersiz değer model değiştirmez; sınırlar korunur |
+| T05 | GEO-005 | İlk parametrik duvar, ilk Create, ilk duvarı sil, yeniden yükle | Orijin kuralı doğru; kalan koordinatlar aynı |
+| T06 | GEO-006 | 5 duvar; üçüncüyü sil; farklı düzlem ve transitif bağ; son/adet azalt | Kalan tüm köşeler aynı, indeks doğru, hedefi silinen bağ ayrılır |
+| T07 | SNP-001 | A bitişine B başlangıcı bağla; A uzat/döndür, B base değiştir | B XY hedefi izler; B Z bağımsız |
+| T08 | SNP-002 | A→B→C; C→A dene; serbest yap | Döngü yok; dünya konumu korunur |
+| T09 | SNP-003 | 20 CSS px eşiği içi/dışı; P1 ve P2 uç | En yakın uygun uç; P1 snap, P2 yalnız nokta |
+| T10 | UI-001 | 3D/2D/Create, normal/tam ekran, mobil yatay/dikey | Üç toolbar butonu ulaşılabilir, kesilmez |
+| T11 | UI-002 | Tek/çift tap; Properties; başka duvar; tekrar buton; boş alan | Dokunma kapalı paneli açmaz, açık panel güncellenir; boş alan kapatır |
+| T12 | UI-003 | 100 yüzey, 2 panel aç/kapat, sil | Yalnız açık alanlar üretilir; geometri aynı |
+| T13 | UI-004 | Nokta/manuel giriş, sıfırla, iptal, oluştur; aynı nokta | İptal değişiklik yok; geçerli model 3D'de, Properties kapalı |
+| T14 | VIS-001 | Orbit, pinch, pan, wheel, pick, gizmo, reset | Kamera kararlı; doğru nesne seçilir |
+| T15 | VIS-002 | Dikdörtgen 540×250, açılı duvar, yatay yüzey, yoğun model | Gerçek uzunluk, tekil aralık, okunabilir pafta; boş plan görünür |
+| T16 | VIS-003 | WebGL kapalı/başlatma hatası | 2D ve model düzenleme çalışır |
+| T17 | DAT-001 | Düzenle, reload, PWA kapat/aç; quota ve bozuk storage | Model geri gelir; hata/bozuk veri senaryosu ayrıca değerlendirilir |
+| T18 | DAT-002 | Export/import, eski eksik alanlar, snap index99 | Aynı geometri ve ilişkiler; eski kayıt normalize |
+| T19 | DAT-003 | Hatalı JSON, unit, fazla yüzey, sonsuz sayı, döngü | Geçersiz import mevcut state'i bozmaz; düzeltme davranışı belgelenir |
+| T20 | PWA-001 | İlk online, offline aç, güncelle, eski cache, controllerchange | Offline shell, doğru sürüm, model korunur |
+| T21 | MOB-001 | Gerçek iPhone/iPad Safari ve standalone, portrait/landscape | Dokunma, klavye, safe area, panel scroll, full screen kullanılabilir |
+| T22 | PER-001 | 10/100/300 yüzey, 0/50/200 Snap; 30 sn orbit ve 2D | FPS/frame p50/p95, render/2D süresi, bellek ve crash ölç; p95≤33ms öneri, kabul onayı bekliyor |
+| T23 | REL-001 | index version, sw cache, GitHub workflow, canlı açılış, rollback | Sürüm uyumu, workflow success, smoke test; geri dönüş referansı |
+
+## 2. Baseline kanıtları
+| Sürüm | Geçmişte raporlanan test | Sınır |
+|---|---|---|
+| V0.18 | Orta/ilk silme, Snap remap, köşe korunumu, validate | JS mock DOM, gerçek tarayıcı değil |
+| V0.19 | 300 kayıt, 100 sınırı, index99 Snap, collapse, silme, plan | JS mock DOM; 86 ms raporlanan tüm test süresi GPU benchmark değil |
+| V0.20 | 2 nokta, exact endpoints, Snap, Properties, kayıt, plan | JS mock DOM |
+| V0.21 | Tek/çift dokunuş handler, zaman/mesafe, görünüm | Simülasyon, fiziksel dokunma değil; davranış değişti |
+| V0.22 | Seçim-only, Properties toggle, Create kapalı, açık panel seçimi | JS mock DOM |
+| V0.23 | JS syntax, toolbar/panel markup | Cihaz yerleşimi NOT RUN |
+| V0.23 | Pages workflow head 568d6a58 completed/success | Dağıtım sonucu; canlı tarayıcı smoke değil |
+
+Bu doküman hazırlanırken uygulama fonksiyon testleri yeniden çalıştırılmadı; kaynak ve workflow incelendi. Yukarıdaki T01–T23 kapsamlı kabul planı yeni koşu olarak NOT RUN. Repo içinde kalıcı test harness mevcut değil.
+
+## 3. Release kontrolü
+Onaylı kapsam → kaynak diff → uygun testler ve eski fixture → version/cache eşleştir → deploy sonucu → canlı tarayıcı smoke → fiziksel kabul → changelog. Hata durumunda veri export et; önceki doğrulanmış commit'e kontrollü geri dönüş (tercihen revert, yeni cache adı), ardından tekrar yayın ve test. Doküman-only commit için çalışma dosyalarının blob SHA eşitliği kontrolü yeterli kapsam doğrulaması; fonksiyonel regresyon iddiası yapılmaz.
