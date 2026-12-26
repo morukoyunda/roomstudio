@@ -48,3 +48,6 @@ Move/Rotate bağlamsal düğmeler; X kırmızı Y yeşil Z mavi, ekran projeksiy
 
 ## V0.26
 Move çift yönlü renkli eksen kolları, −/+ düğmesi; Rotate Z pivot seçicisi (başlangıç/bitiş referans/dış kenar, merkez). Kilitli seçenekler disabled.
+
+## V0.27
++ ve − ayrı düğme, aktif işaret görünür; Rotate dropdown yok, sarı dikey kenar seçimi, parlak sarı aktif kenar ve ring. Kısa Türkçe yönlendirme; seçilene kadar açı ve uygula kapalı.

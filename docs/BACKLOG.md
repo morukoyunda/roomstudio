@@ -41,3 +41,6 @@ Move/Rotate gizmo temel uygulama tamamlandı; fiziksel cihaz kabulü açık. Ekr
 
 ## V0.26
 Negatif hareket ve seçilebilir dikey pivot eklendi. X/Y ekseninde tilt için düzlem tabanlı veri modeli, Snap ve 2D izdüşüm tasarım kararı gerekli; henüz uygulanmadı. Cihaz kabulü açık.
+
+## V0.27
+Kullanıcı geri bildirimi: işaret toggle ve pivot dropdown kaldırıldı; doğrudan kenar seçimi eklendi. Fiziksel cihazda yakın/örtüşen kenarlar ve ring hit testi açık; X/Y tilt ayrı kapsam.

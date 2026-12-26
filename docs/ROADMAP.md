@@ -32,3 +32,6 @@ Transform Gizmo ilk uygulama; sonraki öneri dinamik ölçülendirme/Resize. Cih
 
 ## V0.26
 Kullanıcı geri bildirimiyle transform düzeltmesi, Interactive Dimensions/Resize sonraki kapsama kaldı. X/Y tilt ayrı mimari değerlendirme.
+
+## V0.27
+Transform ergonomisi geri bildirimle revize edildi; Interactive Dimensions/Resize sonraki kapsam. Fiziksel kabul bekleniyor.

@@ -62,3 +62,6 @@ SVG overlay projeksiyonla çizilir; dünya ekseninde ray/line en yakın parametr
 
 ## V0.26
 pivotLocal düzlem bazlı 4 köşe/merkez; rotation sonrası origin O'=O+Rold·v−Rnew·v. Tek patch ve tek undo. ± ok aynı eksen ray parametresini kullanır; işaret kontrolü mobil klavyeden bağımsız. X/Y tilt desteklenmez.
+
+## V0.27
+SVG edge-hit yolları, dört world-space dikey kenarın projeksiyonu; pivot seçimi -1 ile başlar, nesne değişince sıfırlanır. Seçilen kenar parlak sarı; ring orta yükseklikte aynı Z doğrusu üzerinde. Kenar hit yolu ring üstünde. Sign ayrı idempotent +/− düğmeleri. Rotate WebGL gerektirir; şema değişmez.

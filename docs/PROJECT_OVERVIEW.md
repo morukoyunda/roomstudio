@@ -45,3 +45,6 @@ Seçili duvar/yatay yüzey global eksen taşıma, dikey duvar Z dönüşü, say�
 
 ## V0.26
 Negatif Move ve seçilebilir Z dönüş pivotu. Genel 3D tilt yok; dikey duvar ve yatay yüzey geometrisi korunur.
+
+## V0.27
+Move işaret kontrolü sadeleştirildi, Rotate doğrudan dikey kenar seçimiyle çalışır. Dönüş Z doğrusu etrafında, şema aynı.

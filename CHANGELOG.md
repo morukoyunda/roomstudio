@@ -51,3 +51,6 @@ Sürüm / tarih; onaylanan iş ID'leri; Added/Changed/Fixed; migration ve uyumlu
 
 ## V0.26 — Transform düzeltmeleri
 Move ± eksen okları ve −/+ sayısal işaret kontrolü; Rotate Z etrafında dört dikey kenar veya merkez pivotu. Sabit/Snap nesnelerde yalnız referans pivotu; kayıt şeması aynı. X/Y tilt mevcut model dışında. Cache v26. 27 simüle kontrol başarılı; fiziksel iOS/GPU test edilmedi.
+
+## V0.27 — Doğrudan kenar seçimi ve işaret kontrolü
+Rotate dropdown kaldırıldı; dört uygun dikey kenar sarı, seçili kenar parlak sarı. Kenar seçilmeden dönüş yok; ring kenarın orta yüksekliğinde. Fixed/Snap yalnız referans kenarı. Move/Rotate ayrı + ve − butonları; varsayılan pozitif, yazılan negatif kabul. Cache v27, şema aynı. 36 simüle kontrol; fiziksel cihaz/GPU test edilmedi.

@@ -52,3 +52,6 @@ RS-GEO-008 (T28): Move global XYZ delta; fixed konum kilitli, Snap XY kilitli. R
 
 ## V0.26
 RS-GEO-010 (T31): negatif XYZ delta ve iki yönlü ok; RS-GEO-011 (T32): Z dönüşünde dört dikey kenar/merkez pivotu sabit kalır, fixed/Snap yalnız referans pivotu.
+
+## V0.27
+RS-UI-007 (T33): bağımsız +/−, varsayılan pozitif, negatif giriş. RS-UI-008 (T34): Rotate uygun dikey kenarları sarı gösterir, doğrudan seçim, seçilene kadar dönüş kapalı, ring seçilen kenar üzerinde. Önceki merkez seçimi ve dropdown kullanıcı talebiyle kaldırıldı.
