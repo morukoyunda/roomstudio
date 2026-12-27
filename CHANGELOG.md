@@ -81,3 +81,6 @@ Geçici yatay/dikey snap (10px yakalama/16px bırakma), mavi çizgi ve giriş fl
 
 ## V0.35 — Welcome & Guided Experience
 Açılış tanıtımı, slogan, Atla/Tasarlamaya başla, Bir daha gösterme tercihi, başlangıçta Tanıtım ile yeniden açma. Discover başlangıç, sihirbazın dört adımı, 3D, 2D ve Create bağlamlarında; izole SVG örnek animasyonları, otomatik ilerleme, geri/ileri, duraklat/oynat/kapat, ilk kullanım işareti. Model ve undo/redo değişmez. Cache v35. 51 mock kontrol başarılı; gerçek iPhone ve animasyon görsel kabulü yapılmadı. Onarım adaylarının nitelik sıralaması ayrı kapsam.
+
+## V0.36 — Warm Brand Identity
+Onaylı izometrik cartoon oda görselinin 480×320 WebP kopyası (8,310 bayt), krem/petrol/amber açılış, Hayal et. Şekillendir. Yaşa. sloganı, üç bilgi ikonu, gerçek CTA ve atlama tercihi. Marka paleti başlangıç, sihirbaz, rehber ve çalışma alanı kontrollerine uygulandı; teknik çizim ve WebGL renkleri korunur. PWA cache v36, hero offline. 19 statik/mock kontrol; fiziksel cihaz ve tarayıcı görsel kabulü yapılmadı. Mobilya görseli marka illüstrasyonudur; mobilya ekleme henüz yok.

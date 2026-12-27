@@ -89,3 +89,6 @@ orthogonalCandidate komşu koordinatlarını ekran piksel toleransıyla yakalar,
 
 ## V0.35
 intro/discover ayrı overlay, GUIDE lessons ve guideArt salt örnek SVG, requestAnimationFrame yalnız açık/oynayan rehberde; stopGuide iptal. Ayrı localStorage tercih anahtarları; gerçek state/editPoly/history yazılmaz. Inert arka plan korunur, reduced motion tercihi otomatik oynatmayı kapatır.
+
+## V0.36
+Onboarding hero roomstudio-hero-v36.webp (onaylı görselin optimize kopyası). UI CSS override/renk tokenları; model, guide, history ve JSON şeması değişmez. PWA manifest tema/arka plan krem, hero precache. Teknik canvas render renkleri korunur.

@@ -68,3 +68,6 @@ Snap, silme ve alternatif onarım uygulandı. Genel çokgen boolean/çakışma �
 
 ## V0.35
 Karşılama ve bağlamsal animasyonlu Discover eklendi. Açık: gerçek cihaz UX kabulü, onarım alternatiflerini oda geometrisine uygunluk açısından filtreleme ve sıralama, kalıcı sketch, gelecekte mobilya rehberi.
+
+## V0.36
+Yeni sıcak marka dili UI'ya uygulandı. Açık: gerçek cihaz görsel ve kontrast kabulü, daha yüksek çözünürlükte hero gerekirse, uygulama ikonu uyarlaması ayrı kapsam, onarım adaylarının mimari filtrelenmesi, kalıcı sketch.

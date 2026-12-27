@@ -78,3 +78,6 @@ Açık mavi snap, 10/16px hysteresis, bağlama göre Sil, çoklu çözümlerde �
 
 ## V0.35
 Learning by Watching, Designing by Doing. Hayalindeki yaşam alanını tasarla; mevcut gerçek yetenekler tanıtılır. Atla, Bir daha gösterme, Tanıtım ile yeniden aç. Discover her mevcut ekranda; kısa bağlamsal animasyon, duraklat/geri/ileri/kapat. İlk kullanım işareti zorunlu gösterim yerine. Örnek model ayrı.
+
+## V0.36 — Warm identity
+Onaylı cartoon minyatür oda, petrol #356B6B, adaçayı #89BFA8, amber #E99A42, krem #FCF0DF, terracotta #C78960, koyu petrol #263D40. Slogan: Hayal et. Şekillendir. Yaşa. Arayüzde rafine tipografi, doğal renkler, sade kontroller, minimum 44px ana mobil hedefler. Teknik canvas ayrı kontrast, mavi snap ve sarı noktalar korunur. Hero tanıtım illüstrasyonu; mobilya desteği vaadi değil.

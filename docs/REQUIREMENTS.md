@@ -79,3 +79,6 @@ RS-UX-009: geçici yatay/dikey snap ve görsel geri bildirim. RS-UX-010: nokta/�
 
 ## V0.35
 RS-UX-011: her açılışta atlanabilir tanıtım, bir daha gösterme ve manuel yeniden açma. RS-UX-012: bağlama özel Discover, otomatik gösterim, duraklatma ve geçiş, kapatma; gerçek model/draft/history değişmez. İlk kullanımda Discover işareti, zorunlu otomatik rehber yok.
+
+## V0.36
+RS-UX-013: sıcak marka paleti, onaylı illüstrasyon, slogan ve üç bilgi satırı; mobil/dikey/yatay düzen; atla ve tekrar gösterme kontrolü korunur. Teknik çizim semantik renkleri ve model davranışı değişmez.

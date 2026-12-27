@@ -59,3 +59,6 @@ Akıllı snap ve geometri onarım seçenekleri. Fiziksel kabul, kalıcı sketch 
 
 ## V0.35
 Welcome & Guided Experience uygulandı. Sonraki kullanıcı onayıyla onarım seçeneklerinin oda mantığına göre iyileştirilmesi, kalıcı sketch ve sade çalışma alanı. Kapı/pencere/mobilya henüz yok.
+
+## V0.36
+Warm Brand Identity; sonraki adım gerçek cihaz görsel kabulü ve geometrik onarım seçeneklerinin mimari açıdan iyileştirilmesi. Kalıcı sketch, kapı/pencere ve mobilya ayrı geliştirmeler.
