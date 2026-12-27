@@ -62,3 +62,6 @@ V0.31 özellik listesi yerine ortak nokta düzenleme. Açık: fiziksel kabul, ka
 
 ## V0.33
 Scroll kilidi, tam ekran sketch ve welcome startup uygulandı; fiziksel iPhone/Safari kabulü açık. Pinch zoom/pan ayrı kapsam.
+
+## V0.34
+Snap, silme ve alternatif onarım uygulandı. Genel çokgen boolean/çakışma çözümü ve fiziksel kabul açık.

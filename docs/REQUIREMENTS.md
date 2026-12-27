@@ -73,3 +73,6 @@ RS-UX-006 revize: eklenen detayların tüm ortak noktaları sürükleme veya say
 
 ## V0.33
 RS-UX-008: adım 3 sabit ekran, plan sürüklemesi sayfayı kaydırmaz, araç ve onay erişilebilir, plan mevcut alana sığar. RS-UX-004 revize: her açılış welcome, kayıtlı proje devam düğmesiyle açılır; veri korunur.
+
+## V0.34
+RS-UX-009: geçici yatay/dikey snap ve görsel geri bildirim. RS-UX-010: nokta/çizgi silme, geçerli kapalı sınır, çoklu çözümde önizleme ve iptal. Keyfi kesişim temizleme kapsam dışı.

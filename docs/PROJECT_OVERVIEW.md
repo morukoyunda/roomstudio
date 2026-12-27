@@ -66,3 +66,6 @@ Dynamic Sketch Editor: kapalı oda sınırının ortak noktaları, gerçek zaman
 
 ## V0.33
 Dynamic Sketch tam ekran, scroll kilidi ve gerçek ekran alanına fit. Uygulama açılışı her zaman welcome; mevcut kayıt devam seçeneği. Geometri şeması aynı.
+
+## V0.34
+Dynamic Sketch akıllı hizalama ve kapalı sınır onarımı; tek güvenli aday otomatik, çoklu aday seçimli. Sihirbaz kapsamı.

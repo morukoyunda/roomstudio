@@ -53,3 +53,6 @@ Kullanıcı onayıyla Dynamic Sketch Editor temel yaklaşım. Sonraki öneri fiz
 
 ## V0.33
 Mobil ergonomi geri bildirimiyle tam ekran sketch ve başlangıç ekranı. Fiziksel kabul sonrası kalıcı sketch ve sade çalışma alanı.
+
+## V0.34
+Akıllı snap ve geometri onarım seçenekleri. Fiziksel kabul, kalıcı sketch ve sade çalışma alanı sonraki kapsam.

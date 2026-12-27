@@ -83,3 +83,6 @@ editPoly tek kaynak kapalı CCW sketch; komşu kenarlar ortak vertex. Feature re
 
 ## V0.33
 setSketchFullscreen root/body scroll lock, fixed 100dvh grid, ayrı scroll edilebilir araç paneli. previewRoom gerçek SVG rect ölçüsüyle viewBox ve fit hesaplar; drag başlangıç rect/projection sabit. ResizeObserver ve resize refit. Touchstart/move nonpassive guard. Başlangıç her yüklemede welcome, state değişmez.
+
+## V0.34
+orthogonalCandidate komşu koordinatlarını ekran piksel toleransıyla yakalar, hysteresis; movedSketch yerel overlap cleanup ve checkedSketch doğrulaması. edgeRepairOptions geçerli adayları üretir; çoklu aday repairDialog ile atomik seçim. Geometri ve kayıt şeması aynı.

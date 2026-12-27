@@ -79,3 +79,6 @@ Mock DOM/geometri/pointer koordinat kontrolleri: initial rectangle; shared verte
 
 ## V0.33
 Mock DOM/pointer: welcome startup with saved room; saved room retained; continue opens workspace; full screen and scroll lock; drawer initially closed; responsive canvas dimensions; room fit uses actual canvas; drag accurate screen mapping; drag projection stable; single undo; point numeric panel accessible; drawer closes; undo retained; redo retained; nonpassive touch guard; touch scroll prevented; exit unlocks; scroll restored; cancel unlocks. Gerçek iOS Safari/PWA scroll, klavye, yatay/dikey layout ve GPU NOT RUN.
+
+## V0.34
+Mock DOM/geometri: two axis snap; horizontal snap; vertical snap; hysteresis hold; hysteresis release; notch generated; point delete accessible; point deleted; point undo; edge delete accessible; ambiguous repair popup; popup non destructive; cancel preserves; chosen repair; repair undo; overlap cleanup; rectangle parallel repair alternatives; minimum polygon guard; drag snap highlight; drag ends. Gerçek iOS animasyon, dokunma ve WebGL NOT RUN.

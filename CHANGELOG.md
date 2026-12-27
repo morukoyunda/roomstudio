@@ -75,3 +75,6 @@ V0.31 feature replay yaklaşımı kullanıcı tercihiyle yerine ortak köşeli k
 
 ## V0.33 — Full-screen Sketch & Welcome
 Her açılışta başlangıç ekranı; kayıtlı proje korunur ve devam düğmesiyle açılır. Sihirbaz adım 3 sabit viewport, gövde/root scroll kilidi, nonpassive touch guard, gerçek canvas boyutuna fit, sabit drag projeksiyonu, kompakt araç çubuğu ve açılır ölçü/işlem paneli. Yatay ekran düzeni. Cache v33. 19 mock kontrol; fiziksel Safari/iPhone test edilmedi.
+
+## V0.34 — Smart Snap & Repair
+Geçici yatay/dikey snap (10px yakalama/16px bırakma), mavi çizgi ve giriş flaşı; sabit Sil butonu. Nokta silmede komşular bağlanır; çizgi silmede uzatma, doğrudan köprü ve uç kaldırma adayları doğrulanır; çoklu seçeneklerde önizleme penceresi. Yerel sıfır uzunluk ve geri izleyen çakışma temizlenir; diğer kesişimler reddedilir. Cache v34. 20 mock kontrol; fiziksel cihaz yok.

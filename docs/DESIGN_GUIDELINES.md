@@ -72,3 +72,6 @@ Sarı köşeler doğrudan sürüklenebilir; aktif nokta belirgin. Nokta sayısal
 
 ## V0.33
 Tam ekran sketch: sabit başlık, kompakt Geri al/Yinele/Nokta/Araçlar/Sığdır, geniş merkezi plan, alt Geri/Planı onayla. Ölçü ve şekil araçları isteğe bağlı drawer. Yatay ekranda yan araç alanı. Welcome her açılışta.
+
+## V0.34
+Açık mavi snap, 10/16px hysteresis, bağlama göre Sil, çoklu çözümlerde önizleme ve alan; kullanıcı seçer veya vazgeçer.
