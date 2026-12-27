@@ -84,3 +84,5 @@ Açılış tanıtımı, slogan, Atla/Tasarlamaya başla, Bir daha gösterme terc
 
 ## V0.36 — Warm Brand Identity
 Onaylı izometrik cartoon oda görselinin 480×320 WebP kopyası (8,310 bayt), krem/petrol/amber açılış, Hayal et. Şekillendir. Yaşa. sloganı, üç bilgi ikonu, gerçek CTA ve atlama tercihi. Marka paleti başlangıç, sihirbaz, rehber ve çalışma alanı kontrollerine uygulandı; teknik çizim ve WebGL renkleri korunur. PWA cache v36, hero offline. 19 statik/mock kontrol; fiziksel cihaz ve tarayıcı görsel kabulü yapılmadı. Mobilya görseli marka illüstrasyonudur; mobilya ekleme henüz yok.
+
+## V0.37 — Sketch Palette & Selection: seçili kenar ayrı üst katmanda amber vurgulu; görünmez hit path ayrıldı. Petrol/adaçayı plan, krem ölçüler, amber noktalar, açık mavi Snap korunur. Onarım ve Discover örnekleri uyumlu. Cache v37. 13 simüle kontrol; fiziksel Safari testi yok.

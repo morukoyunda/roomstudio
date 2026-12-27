@@ -62,3 +62,5 @@ Welcome & Guided Experience uygulandı. Sonraki kullanıcı onayıyla onarım se
 
 ## V0.36
 Warm Brand Identity; sonraki adım gerçek cihaz görsel kabulü ve geometrik onarım seçeneklerinin mimari açıdan iyileştirilmesi. Kalıcı sketch, kapı/pencere ve mobilya ayrı geliştirmeler.
+
+## V0.37: görsel iyileştirme; mimari onarım filtreleme sonraki kapsam.

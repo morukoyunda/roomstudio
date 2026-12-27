@@ -92,3 +92,5 @@ intro/discover ayrı overlay, GUIDE lessons ve guideArt salt örnek SVG, request
 
 ## V0.36
 Onboarding hero roomstudio-hero-v36.webp (onaylı görselin optimize kopyası). UI CSS override/renk tokenları; model, guide, history ve JSON şeması değişmez. PWA manifest tema/arka plan krem, hero precache. Teknik canvas render renkleri korunur.
+
+## V0.37: previewRoom normal kenar, vurgu, görünmez dokunma ve köşe katmanlarını ayırır. Geometri/JSON aynı.
