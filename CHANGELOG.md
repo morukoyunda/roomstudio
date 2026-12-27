@@ -88,3 +88,6 @@ Onaylı izometrik cartoon oda görselinin 480×320 WebP kopyası (8,310 bayt), k
 ## V0.37 — Sketch Palette & Selection: seçili kenar ayrı üst katmanda amber vurgulu; görünmez hit path ayrıldı. Petrol/adaçayı plan, krem ölçüler, amber noktalar, açık mavi Snap korunur. Onarım ve Discover örnekleri uyumlu. Cache v37. 13 simüle kontrol; fiziksel Safari testi yok.
 
 ## V0.38 — Simplified Workspace: 3D petrol canvas, cream walls, sage floor, amber selection; 2D technical sheet cream/green/amber; Create colors aligned. Legacy inspector hidden (DOM/engine retained). Project menu exposes save/load/example/clear and floor add. Turkish main tools and property labels. Cache v38. 12 simulated checks; actual GPU/Safari not tested.
+
+## V0.39 — Home copy cleanup
+Başlangıç ekranındaki gereksiz açıklama kaldırıldı; marka sloganı ve tüm araçlar korundu. Cache v39. Statik kontrol başarılı; cihaz testi yapılmadı.
