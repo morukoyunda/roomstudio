@@ -88,3 +88,5 @@ Onaylı cartoon minyatür oda, petrol #356B6B, adaçayı #89BFA8, amber #E99A42,
 
 ## V0.39
 Başlangıçta marka sloganı ve eylem kartları yeterli; tekrarlayan açıklama kaldırıldı.
+
+## V0.40: persistent CTA footer, scrollable wizard content, stable full-screen sketch, compact landscape. Update only on explicit action; no automatic reload.

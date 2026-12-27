@@ -79,3 +79,5 @@ RoomStudio sıcak, yaratıcı ve kullanıcı odaklı marka görünümüne geçti
 ## V0.37: marka paleti plan ve rehber örneklerine genişletildi, kenar seçimi üst katmanda.
 
 ## V0.38: simplified single workspace, hidden technical inspector, coherent model render colors. Existing JSON preserved.
+
+## V0.40 compatibility milestone: viewport, CTA access, update reliability and fallback; current model schema maintained.

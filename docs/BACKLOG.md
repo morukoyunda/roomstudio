@@ -75,3 +75,5 @@ Yeni sıcak marka dili UI'ya uygulandı. Açık: gerçek cihaz görsel ve kontra
 ## V0.37: plan paleti/seçim uygulandı; fiziksel kabul açık.
 
 ## V0.38: hidden legacy controls, warm render palette. Physical acceptance, persistent sketch, architecture repair filtering open.
+
+## V0.40: compatibility hardening; physical test matrix iOS Safari/PWA, Android Chrome, in-app browsers, small/landscape, keyboard, updates/offline pending. No modeling feature changes.

@@ -86,3 +86,5 @@ RS-UX-013: sıcak marka paleti, onaylı illüstrasyon, slogan ve üç bilgi sat�
 ## V0.37: seçili kenar belirgin amber, snap ayrı açık mavi, çizim alanı marka paletiyle uyumlu.
 
 ## V0.38: technical plane panel invisible; main workspace tools and project menu accessible; 2D/3D/Create brand colors. Legacy count controls not exposed; floor add via menu.
+
+## V0.40: reachable wizard footer, responsive visual viewport, no forced update during design, pointer/touch and 2D fallback. Physical iOS/Android acceptance pending.

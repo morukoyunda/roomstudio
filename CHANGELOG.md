@@ -91,3 +91,5 @@ Onaylı izometrik cartoon oda görselinin 480×320 WebP kopyası (8,310 bayt), k
 
 ## V0.39 — Home copy cleanup
 Başlangıç ekranındaki gereksiz açıklama kaldırıldı; marka sloganı ve tüm araçlar korundu. Cache v39. Statik kontrol başarılı; cihaz testi yapılmadı.
+
+## V0.40 — Compatibility: persistent wizard footer, VisualViewport sizing, pointer/touch fallback, WebGL fallback to 2D, explicit update notice instead of automatic reload, fresh SW install/network-first navigation. No new modeling features. 52 static/mock checks; physical browser testing pending.

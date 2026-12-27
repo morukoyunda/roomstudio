@@ -66,3 +66,5 @@ Warm Brand Identity; sonraki adım gerçek cihaz görsel kabulü ve geometrik on
 ## V0.37: görsel iyileştirme; mimari onarım filtreleme sonraki kapsam.
 
 ## V0.38: workspace simplification, brand palette complete for model views; next user acceptance.
+
+## V0.40: compatibility release; real-device acceptance before next modeling feature.
