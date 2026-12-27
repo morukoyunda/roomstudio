@@ -76,3 +76,6 @@ Mock DOM/geometri: add recess; feature marker; add independent out; restore para
 
 ## V0.32
 Mock DOM/geometri/pointer koordinat kontrolleri: initial rectangle; shared vertex only; point commit; updated area; crossing rejected atomically; undo vertex; redo vertex; insert midpoint; collinear point simplification for mesh; move inserted point; remove point; recess points; recess vertex exists; recess vertex independently editable; undo recess vertex; pointer coordinate conversion; drag single undo; pointer cancellation; commit edited room; exact floor after sketch; save roundtrip. Fiziksel iPhone/Safari pointer capture, gerçek SVG hit ve WebGL NOT RUN.
+
+## V0.33
+Mock DOM/pointer: welcome startup with saved room; saved room retained; continue opens workspace; full screen and scroll lock; drawer initially closed; responsive canvas dimensions; room fit uses actual canvas; drag accurate screen mapping; drag projection stable; single undo; point numeric panel accessible; drawer closes; undo retained; redo retained; nonpassive touch guard; touch scroll prevented; exit unlocks; scroll restored; cancel unlocks. Gerçek iOS Safari/PWA scroll, klavye, yatay/dikey layout ve GPU NOT RUN.

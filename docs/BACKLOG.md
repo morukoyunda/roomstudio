@@ -59,3 +59,6 @@ Eklenen girinti/çıkıntı vb. tekrar düzenleme ve silme uygulandı. Sihirbaz 
 
 ## V0.32
 V0.31 özellik listesi yerine ortak nokta düzenleme. Açık: fiziksel kabul, kalıcı oda sınırı ve tekrar açma, görsel ölçü düzenleme, eksen hizalama, pinch/pan, serbest kolon.
+
+## V0.33
+Scroll kilidi, tam ekran sketch ve welcome startup uygulandı; fiziksel iPhone/Safari kabulü açık. Pinch zoom/pan ayrı kapsam.

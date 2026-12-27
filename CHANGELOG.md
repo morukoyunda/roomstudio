@@ -72,3 +72,6 @@ Sihirbazda her eklenen değişiklik ayrı parametreli kayıt; plan üzerindeki s
 
 ## V0.32 — Dynamic Sketch Editor
 V0.31 feature replay yaklaşımı kullanıcı tercihiyle yerine ortak köşeli kapalı sınır getirildi. Her nokta sürüklenebilir ve sayısal XY konumla düzenlenebilir; komşu duvarlar ve alan anlık değişir. Nokta ekle/sil, taslak undo/redo, geçersiz geometri reddi, sürüklemede sabit projeksiyon, tek undo. Girinti/çıkıntı/açılı köşe araçları nokta üretir; sonrasında tüm noktalar serbest. Sihirbaz sonrası model bağımsız prizmalar; kalıcı sketch henüz yok. Cache v32. 21 simüle kontrol; fiziksel cihaz yok.
+
+## V0.33 — Full-screen Sketch & Welcome
+Her açılışta başlangıç ekranı; kayıtlı proje korunur ve devam düğmesiyle açılır. Sihirbaz adım 3 sabit viewport, gövde/root scroll kilidi, nonpassive touch guard, gerçek canvas boyutuna fit, sabit drag projeksiyonu, kompakt araç çubuğu ve açılır ölçü/işlem paneli. Yatay ekran düzeni. Cache v33. 19 mock kontrol; fiziksel Safari/iPhone test edilmedi.

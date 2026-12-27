@@ -69,3 +69,6 @@ Sarı kalem işareti ve öğe düğmeleriyle mevcut değişiklik seçimi. Ölç�
 
 ## V0.32
 Sarı köşeler doğrudan sürüklenebilir; aktif nokta belirgin. Nokta sayısal konumu ve bağlı iki duvar uzunluğu; duvara nokta ekleme, nokta kaldırma, undo/redo. Hızlı şekil araçları kalır, özellik kalemleri kaldırılır. Sürüklemede plan ölçeği sabit.
+
+## V0.33
+Tam ekran sketch: sabit başlık, kompakt Geri al/Yinele/Nokta/Araçlar/Sığdır, geniş merkezi plan, alt Geri/Planı onayla. Ölçü ve şekil araçları isteğe bağlı drawer. Yatay ekranda yan araç alanı. Welcome her açılışta.

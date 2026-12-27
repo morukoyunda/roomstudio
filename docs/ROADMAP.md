@@ -50,3 +50,6 @@ Smart Editing kullanıcı geri bildirimiyle eklendi; doğrudan sürükleme ve ka
 
 ## V0.32
 Kullanıcı onayıyla Dynamic Sketch Editor temel yaklaşım. Sonraki öneri fiziksel kabul ve doğrudan ölçü/hizalama, kalıcı sketch ve sade çalışma alanı. V0.28 arşivi korunur.
+
+## V0.33
+Mobil ergonomi geri bildirimiyle tam ekran sketch ve başlangıç ekranı. Fiziksel kabul sonrası kalıcı sketch ve sade çalışma alanı.

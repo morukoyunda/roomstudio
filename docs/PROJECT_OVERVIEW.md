@@ -63,3 +63,6 @@ Sihirbaz içinde eklenen şekil detayları parametrik olarak yeniden düzenleneb
 
 ## V0.32
 Dynamic Sketch Editor: kapalı oda sınırının ortak noktaları, gerçek zamanlı geometri ve alan, hassas konum, nokta ekle/sil. V0.31 feature replay artık tarihsel. Sihirbaz sonrası kalıcı parametrik oda henüz desteklenmez.
+
+## V0.33
+Dynamic Sketch tam ekran, scroll kilidi ve gerçek ekran alanına fit. Uygulama açılışı her zaman welcome; mevcut kayıt devam seçeneği. Geometri şeması aynı.

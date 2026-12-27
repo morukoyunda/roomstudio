@@ -80,3 +80,6 @@ editFeatures sıralı parametre kayıtları ve geometrik host anchor; replayFeat
 
 ## V0.32
 editPoly tek kaynak kapalı CCW sketch; komşu kenarlar ortak vertex. Feature replay kaldırıldı. checkedSketch sınırı ve sadeleştirilmiş mesh'i doğrular, collinear edit noktaları taslakta saklanır, mesh için sadeleştirilir. Pointer capture kök SVG, sabit dönüşüm, 0.1 cm adım, tek undo; iptal snapshot. Taslak history max60; onay mevcut prizma JSON şeması.
+
+## V0.33
+setSketchFullscreen root/body scroll lock, fixed 100dvh grid, ayrı scroll edilebilir araç paneli. previewRoom gerçek SVG rect ölçüsüyle viewBox ve fit hesaplar; drag başlangıç rect/projection sabit. ResizeObserver ve resize refit. Touchstart/move nonpassive guard. Başlangıç her yüklemede welcome, state değişmez.

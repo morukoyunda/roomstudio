@@ -70,3 +70,6 @@ RS-UX-006: eklenen öğe seçilebilir, ölçü ve konumu değiştirilebilir, tek
 
 ## V0.32
 RS-UX-006 revize: eklenen detayların tüm ortak noktaları sürükleme veya sayısal konumla düzenlenebilir, bağlı kenarlar ve alan anlık değişir. RS-UX-007: nokta ekle/sil, taslak undo/redo, geçersiz sınırı reddet. Sihirbaz kapsamı; onay sonrası kalıcı sketch henüz yok.
+
+## V0.33
+RS-UX-008: adım 3 sabit ekran, plan sürüklemesi sayfayı kaydırmaz, araç ve onay erişilebilir, plan mevcut alana sığar. RS-UX-004 revize: her açılış welcome, kayıtlı proje devam düğmesiyle açılır; veri korunur.
