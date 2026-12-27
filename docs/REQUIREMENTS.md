@@ -76,3 +76,6 @@ RS-UX-008: adım 3 sabit ekran, plan sürüklemesi sayfayı kaydırmaz, araç ve
 
 ## V0.34
 RS-UX-009: geçici yatay/dikey snap ve görsel geri bildirim. RS-UX-010: nokta/çizgi silme, geçerli kapalı sınır, çoklu çözümde önizleme ve iptal. Keyfi kesişim temizleme kapsam dışı.
+
+## V0.35
+RS-UX-011: her açılışta atlanabilir tanıtım, bir daha gösterme ve manuel yeniden açma. RS-UX-012: bağlama özel Discover, otomatik gösterim, duraklatma ve geçiş, kapatma; gerçek model/draft/history değişmez. İlk kullanımda Discover işareti, zorunlu otomatik rehber yok.

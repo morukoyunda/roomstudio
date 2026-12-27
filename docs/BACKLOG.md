@@ -65,3 +65,6 @@ Scroll kilidi, tam ekran sketch ve welcome startup uygulandı; fiziksel iPhone/S
 
 ## V0.34
 Snap, silme ve alternatif onarım uygulandı. Genel çokgen boolean/çakışma çözümü ve fiziksel kabul açık.
+
+## V0.35
+Karşılama ve bağlamsal animasyonlu Discover eklendi. Açık: gerçek cihaz UX kabulü, onarım alternatiflerini oda geometrisine uygunluk açısından filtreleme ve sıralama, kalıcı sketch, gelecekte mobilya rehberi.

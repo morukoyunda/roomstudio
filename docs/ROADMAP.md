@@ -56,3 +56,6 @@ Mobil ergonomi geri bildirimiyle tam ekran sketch ve başlangıç ekranı. Fizik
 
 ## V0.34
 Akıllı snap ve geometri onarım seçenekleri. Fiziksel kabul, kalıcı sketch ve sade çalışma alanı sonraki kapsam.
+
+## V0.35
+Welcome & Guided Experience uygulandı. Sonraki kullanıcı onayıyla onarım seçeneklerinin oda mantığına göre iyileştirilmesi, kalıcı sketch ve sade çalışma alanı. Kapı/pencere/mobilya henüz yok.

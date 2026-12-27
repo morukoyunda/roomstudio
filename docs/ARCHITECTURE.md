@@ -86,3 +86,6 @@ setSketchFullscreen root/body scroll lock, fixed 100dvh grid, ayrı scroll edile
 
 ## V0.34
 orthogonalCandidate komşu koordinatlarını ekran piksel toleransıyla yakalar, hysteresis; movedSketch yerel overlap cleanup ve checkedSketch doğrulaması. edgeRepairOptions geçerli adayları üretir; çoklu aday repairDialog ile atomik seçim. Geometri ve kayıt şeması aynı.
+
+## V0.35
+intro/discover ayrı overlay, GUIDE lessons ve guideArt salt örnek SVG, requestAnimationFrame yalnız açık/oynayan rehberde; stopGuide iptal. Ayrı localStorage tercih anahtarları; gerçek state/editPoly/history yazılmaz. Inert arka plan korunur, reduced motion tercihi otomatik oynatmayı kapatır.

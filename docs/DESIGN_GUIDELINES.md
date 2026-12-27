@@ -75,3 +75,6 @@ Tam ekran sketch: sabit başlık, kompakt Geri al/Yinele/Nokta/Araçlar/Sığdı
 
 ## V0.34
 Açık mavi snap, 10/16px hysteresis, bağlama göre Sil, çoklu çözümlerde önizleme ve alan; kullanıcı seçer veya vazgeçer.
+
+## V0.35
+Learning by Watching, Designing by Doing. Hayalindeki yaşam alanını tasarla; mevcut gerçek yetenekler tanıtılır. Atla, Bir daha gösterme, Tanıtım ile yeniden aç. Discover her mevcut ekranda; kısa bağlamsal animasyon, duraklat/geri/ileri/kapat. İlk kullanım işareti zorunlu gösterim yerine. Örnek model ayrı.

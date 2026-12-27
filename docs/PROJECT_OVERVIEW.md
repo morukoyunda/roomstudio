@@ -69,3 +69,6 @@ Dynamic Sketch tam ekran, scroll kilidi ve gerçek ekran alanına fit. Uygulama 
 
 ## V0.34
 Dynamic Sketch akıllı hizalama ve kapalı sınır onarımı; tek güvenli aday otomatik, çoklu aday seçimli. Sihirbaz kapsamı.
+
+## V0.35
+Welcome & Guided Experience: tanıtım ve her mevcut aşamada bağlama özel animasyonlu Discover. Teknik bilgi gerektirmeyen deneyim; yalnız mevcut yetenekler, modelden izole örnekler. Kayıt şeması aynı.

@@ -78,3 +78,6 @@ Her açılışta başlangıç ekranı; kayıtlı proje korunur ve devam düğmes
 
 ## V0.34 — Smart Snap & Repair
 Geçici yatay/dikey snap (10px yakalama/16px bırakma), mavi çizgi ve giriş flaşı; sabit Sil butonu. Nokta silmede komşular bağlanır; çizgi silmede uzatma, doğrudan köprü ve uç kaldırma adayları doğrulanır; çoklu seçeneklerde önizleme penceresi. Yerel sıfır uzunluk ve geri izleyen çakışma temizlenir; diğer kesişimler reddedilir. Cache v34. 20 mock kontrol; fiziksel cihaz yok.
+
+## V0.35 — Welcome & Guided Experience
+Açılış tanıtımı, slogan, Atla/Tasarlamaya başla, Bir daha gösterme tercihi, başlangıçta Tanıtım ile yeniden açma. Discover başlangıç, sihirbazın dört adımı, 3D, 2D ve Create bağlamlarında; izole SVG örnek animasyonları, otomatik ilerleme, geri/ileri, duraklat/oynat/kapat, ilk kullanım işareti. Model ve undo/redo değişmez. Cache v35. 51 mock kontrol başarılı; gerçek iPhone ve animasyon görsel kabulü yapılmadı. Onarım adaylarının nitelik sıralaması ayrı kapsam.
