@@ -68,3 +68,6 @@ SVG edge-hit yolları, dört world-space dikey kenarın projeksiyonu; pivot seç
 
 ## V0.28
 showTransformOverlay SVG hidden attribute ve inline display değerini açıkça senkronize eder; HTMLElement.hidden yansımasına dayanmaz.
+
+## V0.29
+Wizard draft state dışında tutulur. roomSpec doğrular, roomPolygon CCW dik eksenli iç sınır, roomModel duvarları dış tarafa eksen hizalı YZ/XZ prizmaları, zemini ayrı XY dikdörtgen parçalara böler. Zemin üstü z=0; kalınlık T. Yatay duvarlar dışbükey köşeleri kapatır, düşey duvarlar içbükey köşede kısalır; sabit ve Snap yok. Model validate ile mevcut şemaya aktarılır; tek snapshot değişikliği. Başlangıçta boş model welcome; kayıtlı model workspace. Kapı/pencere ve çokgen tek parça zemin henüz desteklenmez.

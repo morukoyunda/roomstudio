@@ -58,3 +58,6 @@ RS-UI-007 (T33): bağımsız +/−, varsayılan pozitif, negatif giriş. RS-UI-0
 
 ## Ürün vizyonu kabul ilkeleri
 RS-UX-001: teknik bilgisi olmayan kullanıcı şekil ve ölçü seçerek yardım almadan oda oluşturabilmeli (gelecek V0.29, test edilmedi). RS-UX-002: teknik detaylar varsayılan akışı engellememeli; ileri araçlara erişim korunmalı. RS-UX-003: eski projeler ve gerçek ölçüler yeni akışta korunmalı; değiştirme onayı, geri alma ve dışa aktarma regresyonları geçmeli. Ayrıntılı kabul testleri uygulama aşamasında tanımlanır.
+
+## V0.29 gereksinim detayı
+RS-UX-001 / T35: boş projede başlangıç ekranı, şekil→ölçü→önizleme→oda; iptal mevcut modeli değiştirmez. RS-UX-003 / T36: mevcut projeyi onaysız değiştirmez; tek undo ile eski model. RS-GEO-012 / T37: dikdörtgen/L/U iç ölçüler, dış kalınlık, zemin alanı; tavan yüksekliği gerçek duvar H. RS-UX-004 / T38: kayıtlı proje otomatik açılır ve başlangıca dönüş mümkündür. Fiziksel kullanıcı kabulü bekleniyor.

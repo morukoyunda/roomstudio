@@ -47,3 +47,6 @@ Kullanıcı geri bildirimi: işaret toggle ve pivot dropdown kaldırıldı; doğ
 
 ## V0.28
 Rotate sarı kenarların görünmeme bildirimi: SVG hidden attribute problemi yeniden üretildi ve düzeltildi. Fiziksel iPhone kabulü açık.
+
+## V0.29
+Oda sihirbazı ilk aşama uygulandı. Açık işler: fiziksel kullanıcı testi, Basic/Advanced sadeleştirme, özel oda şekli, hazır şablonlar, kapı/pencere, tek semantik zemin ve ölçü düzenleme. L/U içe aktarma ve yoğun 2D görünüm cihazda doğrulanmalı.

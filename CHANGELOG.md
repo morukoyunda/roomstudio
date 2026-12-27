@@ -60,3 +60,6 @@ V0.27 SVG overlay hidden attribute kaldığı için CSS [hidden] display:none uy
 
 ## Milestone — V0.28 Pre-redesign (27 Aralık 2026)
 Teknik prototipten geniş kitleye yönelik sade iç mekân tasarımına geçiş onaylandı. Arşiv dalı baseline/v0.28-pre-redesign, commit dc865bd77c07e3e04e32c4822a50bb6bf24bd680. Bu commit için Pages workflow completed/success doğrulandı; fiziksel cihaz kabulü henüz kayıtlı değil. Dokümantasyon güncellemesi uygulama kodunu/cache'i değiştirmez. V0.29 ilk ürün dönüşümü adımı olarak oda sihirbazı hedeflenir.
+
+## V0.29 — Room Creation Wizard / Phase II
+Yeni boş başlangıç ekranı: yeni oda, mevcut projeye devam, JSON aç, serbest tasarım. Üç adım: dikdörtgen/L/U şekli, iç ölçüler/H/T ve girinti, plan önizleme/onay. Otomatik dış duvarlar ve iç zemini temsil eden XY dikdörtgen parçaları; mevcut şema, undo/redo ve değiştirme onayı korunur. Kapı/pencere, özel şekil sihirbazı, hazır şablon ve Basic/Advanced ayrımı henüz yok. V0.28 arşivi değişmedi. Cache v29. 48 mock DOM/geometri kontrolü başarılı; fiziksel cihaz testi yapılmadı.

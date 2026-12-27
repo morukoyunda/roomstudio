@@ -57,3 +57,6 @@ Rotate sarı çizgiler 4px, aktif 7px, hit stroke 26px; sabit/Snap kenar açıkl
 
 ## Yeni UX ilkesi — kullanıcı odaklı dönüşüm
 Varsayılan deneyim: sade dil ve nesne odaklı görevler; XYZ, pivot, düzlem isimleri gelişmiş araçlarda kalır. Oda sihirbazı görsel şekil seçimi ve gerçek iç ölçülerle başlar; hazır şablon, proje açma, serbest tasarım ve mevcut projeye devam akışları düşünülür. Kapı/pencere ancak gerçek geometri özelliği hazır olduğunda sunulur. Yeni arayüz eski kayıtları sessizce değiştirmemeli; değiştirme onayı ve Undo korunmalı. Öncelik mobil kullanılabilirlik. Uygulama ayrıntıları geliştirmede doğrulanır.
+
+## V0.29
+Sade karşılama ekranı ve üç adım, görsel şekil kartları, cm iç ölçüler, alan önizleme, 44px kontroller, Türkçe kullanıcı odaklı dil. Mevcut çalışma alanı korunur; Başlangıç düğmesi. Gerçek olmayan kapı/pencere seçenekleri gösterilmez. Mobil fiziksel kabul bekliyor.

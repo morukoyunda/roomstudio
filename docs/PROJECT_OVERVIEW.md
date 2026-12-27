@@ -51,3 +51,6 @@ Move işaret kontrolü sadeleştirildi, Rotate doğrudan dikey kenar seçimiyle 
 
 ## Ürün dönüm noktası — 27 Aralık 2026
 Onaylı hedef kitle: herkes, öncelik teknik bilgisi olmayan kullanıcılar. V0.28 yeniden tasarım öncesi mühendislik baseline'ıdır. Yeni vizyon: teknik bilgi gerektirmeden yaşam alanını gerçek ölçülerle oluşturma, düzenleme ve görselleştirme; mühendislik hassasiyeti arka planda korunur. Nesne odaklı iş akışı; temel mod varsayılan, gelişmiş araçlar isteğe bağlı, aynı geometri ve veri altyapısı. İlk adım V0.29 oda oluşturma sihirbazı. Kapı/pencere/mobilya gelecek kapsamıdır; henüz uygulanmadı.
+
+## V0.29
+Phase II başlangıcı: boş projede sade karşılama, üç adım oda sihirbazı, dikdörtgen/L/U oda, iç ölçü ve alan, mevcut çalışma alanına geçiş. Mevcut kayıtla açılış doğrudan çalışma alanı; Başlangıç ile sihirbaz erişimi. Yeni model mevcut JSON düzlem yapısını kullanır. Kapı/pencere/mobilya ve Basic/Advanced ayrımı henüz yok.
