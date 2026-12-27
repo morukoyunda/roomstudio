@@ -77,3 +77,5 @@ Welcome & Guided Experience: tanıtım ve her mevcut aşamada bağlama özel ani
 RoomStudio sıcak, yaratıcı ve kullanıcı odaklı marka görünümüne geçti; onaylı minyatür oda illüstrasyonu ve yeni slogan. UI teması değişti, teknik geometri motoru ve mevcut kayıtlar korunur.
 
 ## V0.37: marka paleti plan ve rehber örneklerine genişletildi, kenar seçimi üst katmanda.
+
+## V0.38: simplified single workspace, hidden technical inspector, coherent model render colors. Existing JSON preserved.

@@ -90,3 +90,5 @@ Simüle DOM/rehber: first launch intro; home behind intro; intro illustration; s
 Statik/mock kontroller: approved image linked; approved slogan; old slogan removed; cache and offline hero; PWA theme; three feature layout; all model and guide JS unchanged; unique ids; startup intro; existing project preserved; intro CTA and preference; reopen intro; skip; Discover; guide isolation; sketch retained; sketch edit; undo; cancel preserved project. Görsel kabul, gerçek iPhone/Safari, PWA offline ve GPU NOT RUN.
 
 ## V0.37: sage floor; no selection; edge selected; explicit amber edge; highlight after all walls; touch hit retained; delete selection retained; switch selected edge; selection geometry unchanged; snap still cyan; undo drag; repair palette; guide palette. Mock DOM; gerçek Safari SVG görsel kabulü NOT RUN.
+
+## V0.38 mock DOM/WebGL: WebGL background; WebGL batches; amber selected mesh; 2D theme; view no model mutation; project menu opens; floor accessible; menu closes; floor undo; Create palette; create wall retained; schema compatible. Real GPU, iPhone and download/import UI not tested.

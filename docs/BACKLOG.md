@@ -73,3 +73,5 @@ Karşılama ve bağlamsal animasyonlu Discover eklendi. Açık: gerçek cihaz UX
 Yeni sıcak marka dili UI'ya uygulandı. Açık: gerçek cihaz görsel ve kontrast kabulü, daha yüksek çözünürlükte hero gerekirse, uygulama ikonu uyarlaması ayrı kapsam, onarım adaylarının mimari filtrelenmesi, kalıcı sketch.
 
 ## V0.37: plan paleti/seçim uygulandı; fiziksel kabul açık.
+
+## V0.38: hidden legacy controls, warm render palette. Physical acceptance, persistent sketch, architecture repair filtering open.

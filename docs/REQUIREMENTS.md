@@ -84,3 +84,5 @@ RS-UX-011: her açılışta atlanabilir tanıtım, bir daha gösterme ve manuel 
 RS-UX-013: sıcak marka paleti, onaylı illüstrasyon, slogan ve üç bilgi satırı; mobil/dikey/yatay düzen; atla ve tekrar gösterme kontrolü korunur. Teknik çizim semantik renkleri ve model davranışı değişmez.
 
 ## V0.37: seçili kenar belirgin amber, snap ayrı açık mavi, çizim alanı marka paletiyle uyumlu.
+
+## V0.38: technical plane panel invisible; main workspace tools and project menu accessible; 2D/3D/Create brand colors. Legacy count controls not exposed; floor add via menu.

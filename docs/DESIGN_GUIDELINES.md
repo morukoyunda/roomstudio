@@ -83,3 +83,5 @@ Learning by Watching, Designing by Doing. Hayalindeki yaşam alanını tasarla; 
 Onaylı cartoon minyatür oda, petrol #356B6B, adaçayı #89BFA8, amber #E99A42, krem #FCF0DF, terracotta #C78960, koyu petrol #263D40. Slogan: Hayal et. Şekillendir. Yaşa. Arayüzde rafine tipografi, doğal renkler, sade kontroller, minimum 44px ana mobil hedefler. Teknik canvas ayrı kontrast, mavi snap ve sarı noktalar korunur. Hero tanıtım illüstrasyonu; mobilya desteği vaadi değil.
 
 ## V0.37: plan zemini #527E70, sınır #C3DEC8, seçim #FFBF69, snap #64D9FF, arka plan #263D40. Vurgu katmanı tüm normal kenarlardan sonra çizilir; hit path ve köşeler etkileşimi korur.
+
+## V0.38: cream walls, sage floor, amber selection, petrol canvas; cream technical sheet, dark petrol text. Main tools Turkish; no visible legacy plane panel.
