@@ -63,3 +63,6 @@ Sade karşılama ekranı ve üç adım, görsel şekil kartları, cm iç ölçü
 
 ## V0.30
 Plan üzerinde duvar çizgisi ve sarı köşe noktaları; seçili eleman sarı. Dört işlem kartı, cm giriş, canlı kesikli önizleme; açık taslak onaylanmadan sonraki adım yok. Vazgeç, geri al, şablona dön. Kolon yalnız duvara bitişik. Teknik terim yok.
+
+## V0.31
+Sarı kalem işareti ve öğe düğmeleriyle mevcut değişiklik seçimi. Ölçüler yeniden açılır; Kaydet/Sil/Vazgeç. Yeni öğelerden bağımsız düzenleme; bağlı işlemler hata açıklaması.

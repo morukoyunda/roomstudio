@@ -66,3 +66,6 @@ Yeni boş başlangıç ekranı: yeni oda, mevcut projeye devam, JSON aç, serbes
 
 ## V0.30 — Smart Room Editor
 Oda sihirbazında 4. adım öncesi plan düzenleme: duvar/köşe seçimi, girinti/çıkıntı/duvara bitişik kolon, açılı dışbükey köşe; ölçü, konum, canlı önizleme, taslak undo ve sıfırla. Kesin çokgen alanı, dışa miterli duvarlar ve trapez zemin prizması; isteğe bağlı footprint alanı, eski JSON'lar okunur. V0.29 ve önceki okuyucular yeni footprint'i anlamaz (geri uyumluluk tek yönlü). Serbest kolon ve sürükleyerek boyutlandırma henüz yok. Cache v30. 41 simüle test başarılı; gerçek cihaz/GPU yok.
+
+## V0.31 — Smart Editing
+Sihirbazda her eklenen değişiklik ayrı parametreli kayıt; plan üzerindeki sarı kalem ve öğe düğmesi ile genişlik/derinlik/konum yeniden düzenleme, tekil silme, geri alma. Bağımlı geometriler bozulacaksa işlem reddedilir. Sihirbaz sonrası öğe kayıtları kalıcı değildir; eski JSON aynı. Cache v31. 12 mock kontrolü; cihaz testi yok.

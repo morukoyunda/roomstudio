@@ -74,3 +74,6 @@ Wizard draft state dışında tutulur. roomSpec doğrular, roomPolygon CCW dik e
 
 ## V0.30
 Sihirbaz CCW kapalı çokgen taslak; editBoundary, validatePoly, offsetRoom; iç sınırdan dışa miterli dörtgen duvar ve y-band trapez döşeme. Opsiyonel normalize dört noktalı convex footprint (üçgen için tekrarlı köşe), boxes ve ray picking destekler; eski dikdörtgen varsayılan. Custom duvar kaynak Snap devre dışı, hedef referans uçları gerçek footprint. Eski uygulamalar footprint'i yok sayacağından yeni proje dosyası eski sürüme açılmamalı. Tam onayda tek snapshot; oda ilişkileri sadece sihirbaz içinde. Sonrasında bağımsız parçalar.
+
+## V0.31
+editFeatures sıralı parametre kayıtları ve geometrik host anchor; replayFeatures taban çokgeni yeniden üretir, checkedReplay doğrular. Bağımsız değişiklikler korunur, bağlı işlemlerde geçersiz replay atomik reddedilir. Taslak history feature snapshot. Kayıt şeması değişmez, parametre kayıtları sihirbaz içinde.

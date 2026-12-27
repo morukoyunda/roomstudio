@@ -53,3 +53,6 @@ Oda sihirbazı ilk aşama uygulandı. Açık işler: fiziksel kullanıcı testi,
 
 ## V0.30
 Smart Room Editor ölçülü işlemler eklendi. Açık: sürükleme, serbest kolon, içbükey köşe kırpma, sihirbaz sonrası oda sınırı yeniden düzenleme, gerçek cihaz kabulü, footprint-aware tüm ileri araçların regresyonu, eski sürümde yeni dosya uyarısı.
+
+## V0.31
+Eklenen girinti/çıkıntı vb. tekrar düzenleme ve silme uygulandı. Sihirbaz sonrası parametre saklama, sürükleme ve fiziksel kabul açık.

@@ -44,3 +44,6 @@ Phase II ilk adım: başlangıç ekranı ve oda sihirbazı. Bir sonraki öneri s
 
 ## V0.30
 Smart Room Editor temel ölçülü işlemler uygulandı; sırada fiziksel kabul, doğrudan sürükleme ve sade çalışma alanı; serbest kolon, oda sonrası sınır düzenleme ve kapı/pencere ayrı kapsam.
+
+## V0.31
+Smart Editing kullanıcı geri bildirimiyle eklendi; doğrudan sürükleme ve kalıcı oda düzenleme sonraki kapsam.

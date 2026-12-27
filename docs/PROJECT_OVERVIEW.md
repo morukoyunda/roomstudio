@@ -57,3 +57,6 @@ Phase II başlangıcı: boş projede sade karşılama, üç adım oda sihirbazı
 
 ## V0.30
 Sihirbaz içinde gerçek oda sınırı düzenleme, dört işlem ve tam alanlı açılı zemin. Eski kayıtlar desteklenir, yeni footprint eski sürümlerde okunamaz. Oda sınırı ilişkisi sihirbaz sonrası kalıcı değil; model bağımsız elemanlara dönüşür. Serbest kolon ve drag yok.
+
+## V0.31
+Sihirbaz içinde eklenen şekil detayları parametrik olarak yeniden düzenlenebilir. Onay sonrası mevcut geometriye dönüşür; kalıcı oda düzenleme kapsam dışı.

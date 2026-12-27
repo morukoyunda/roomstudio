@@ -64,3 +64,6 @@ RS-UX-001 / T35: boş projede başlangıç ekranı, şekil→ölçü→önizleme
 
 ## V0.30
 RS-UX-005/T39: plan üzerinde duvar/köşe seçerek girinti/çıkıntı/bitişik kolon/açılı köşe, ölçülü önizleme ve taslak undo. RS-GEO-013/T40: basit CCW sınır, kesişim reddi, dışa duvar kalınlığı, tam alanlı zemin. RS-DAT-006/T41: footprint opsiyonel, eski dosyalar açılır, yeni dosya eski sürümde geometri kaybı riski. Sürükleme ve bağımsız kolon sonraki kapsam.
+
+## V0.31
+RS-UX-006: eklenen öğe seçilebilir, ölçü ve konumu değiştirilebilir, tekil silinebilir, undo ile geri alınır; bağımlı geometriler geçersizleşirse reddedilir. Sihirbaz kapsamı.
