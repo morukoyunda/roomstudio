@@ -67,3 +67,6 @@ RS-UX-005/T39: plan üzerinde duvar/köşe seçerek girinti/çıkıntı/bitişik
 
 ## V0.31
 RS-UX-006: eklenen öğe seçilebilir, ölçü ve konumu değiştirilebilir, tekil silinebilir, undo ile geri alınır; bağımlı geometriler geçersizleşirse reddedilir. Sihirbaz kapsamı.
+
+## V0.32
+RS-UX-006 revize: eklenen detayların tüm ortak noktaları sürükleme veya sayısal konumla düzenlenebilir, bağlı kenarlar ve alan anlık değişir. RS-UX-007: nokta ekle/sil, taslak undo/redo, geçersiz sınırı reddet. Sihirbaz kapsamı; onay sonrası kalıcı sketch henüz yok.

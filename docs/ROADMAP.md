@@ -47,3 +47,6 @@ Smart Room Editor temel ölçülü işlemler uygulandı; sırada fiziksel kabul,
 
 ## V0.31
 Smart Editing kullanıcı geri bildirimiyle eklendi; doğrudan sürükleme ve kalıcı oda düzenleme sonraki kapsam.
+
+## V0.32
+Kullanıcı onayıyla Dynamic Sketch Editor temel yaklaşım. Sonraki öneri fiziksel kabul ve doğrudan ölçü/hizalama, kalıcı sketch ve sade çalışma alanı. V0.28 arşivi korunur.

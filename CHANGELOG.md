@@ -69,3 +69,6 @@ Oda sihirbazında 4. adım öncesi plan düzenleme: duvar/köşe seçimi, girint
 
 ## V0.31 — Smart Editing
 Sihirbazda her eklenen değişiklik ayrı parametreli kayıt; plan üzerindeki sarı kalem ve öğe düğmesi ile genişlik/derinlik/konum yeniden düzenleme, tekil silme, geri alma. Bağımlı geometriler bozulacaksa işlem reddedilir. Sihirbaz sonrası öğe kayıtları kalıcı değildir; eski JSON aynı. Cache v31. 12 mock kontrolü; cihaz testi yok.
+
+## V0.32 — Dynamic Sketch Editor
+V0.31 feature replay yaklaşımı kullanıcı tercihiyle yerine ortak köşeli kapalı sınır getirildi. Her nokta sürüklenebilir ve sayısal XY konumla düzenlenebilir; komşu duvarlar ve alan anlık değişir. Nokta ekle/sil, taslak undo/redo, geçersiz geometri reddi, sürüklemede sabit projeksiyon, tek undo. Girinti/çıkıntı/açılı köşe araçları nokta üretir; sonrasında tüm noktalar serbest. Sihirbaz sonrası model bağımsız prizmalar; kalıcı sketch henüz yok. Cache v32. 21 simüle kontrol; fiziksel cihaz yok.

@@ -56,3 +56,6 @@ Smart Room Editor ölçülü işlemler eklendi. Açık: sürükleme, serbest kol
 
 ## V0.31
 Eklenen girinti/çıkıntı vb. tekrar düzenleme ve silme uygulandı. Sihirbaz sonrası parametre saklama, sürükleme ve fiziksel kabul açık.
+
+## V0.32
+V0.31 özellik listesi yerine ortak nokta düzenleme. Açık: fiziksel kabul, kalıcı oda sınırı ve tekrar açma, görsel ölçü düzenleme, eksen hizalama, pinch/pan, serbest kolon.

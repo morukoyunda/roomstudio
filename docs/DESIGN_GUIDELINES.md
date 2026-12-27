@@ -66,3 +66,6 @@ Plan üzerinde duvar çizgisi ve sarı köşe noktaları; seçili eleman sarı. 
 
 ## V0.31
 Sarı kalem işareti ve öğe düğmeleriyle mevcut değişiklik seçimi. Ölçüler yeniden açılır; Kaydet/Sil/Vazgeç. Yeni öğelerden bağımsız düzenleme; bağlı işlemler hata açıklaması.
+
+## V0.32
+Sarı köşeler doğrudan sürüklenebilir; aktif nokta belirgin. Nokta sayısal konumu ve bağlı iki duvar uzunluğu; duvara nokta ekleme, nokta kaldırma, undo/redo. Hızlı şekil araçları kalır, özellik kalemleri kaldırılır. Sürüklemede plan ölçeği sabit.

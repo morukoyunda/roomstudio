@@ -60,3 +60,6 @@ Sihirbaz içinde gerçek oda sınırı düzenleme, dört işlem ve tam alanlı a
 
 ## V0.31
 Sihirbaz içinde eklenen şekil detayları parametrik olarak yeniden düzenlenebilir. Onay sonrası mevcut geometriye dönüşür; kalıcı oda düzenleme kapsam dışı.
+
+## V0.32
+Dynamic Sketch Editor: kapalı oda sınırının ortak noktaları, gerçek zamanlı geometri ve alan, hassas konum, nokta ekle/sil. V0.31 feature replay artık tarihsel. Sihirbaz sonrası kalıcı parametrik oda henüz desteklenmez.

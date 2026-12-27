@@ -77,3 +77,6 @@ Sihirbaz CCW kapalı çokgen taslak; editBoundary, validatePoly, offsetRoom; iç
 
 ## V0.31
 editFeatures sıralı parametre kayıtları ve geometrik host anchor; replayFeatures taban çokgeni yeniden üretir, checkedReplay doğrular. Bağımsız değişiklikler korunur, bağlı işlemlerde geçersiz replay atomik reddedilir. Taslak history feature snapshot. Kayıt şeması değişmez, parametre kayıtları sihirbaz içinde.
+
+## V0.32
+editPoly tek kaynak kapalı CCW sketch; komşu kenarlar ortak vertex. Feature replay kaldırıldı. checkedSketch sınırı ve sadeleştirilmiş mesh'i doğrular, collinear edit noktaları taslakta saklanır, mesh için sadeleştirilir. Pointer capture kök SVG, sabit dönüşüm, 0.1 cm adım, tek undo; iptal snapshot. Taslak history max60; onay mevcut prizma JSON şeması.

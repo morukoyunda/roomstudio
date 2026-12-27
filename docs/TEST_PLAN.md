@@ -73,3 +73,6 @@ T39 seçim/önizleme/onay/iptal/undo; T40 alan, duvar shell, açılı köşe ve 
 
 ## V0.31
 Mock DOM/geometri: add recess; feature marker; add independent out; restore parameters; resize first preserves second; move first; delete only first; undo delete; invalid edit atomic; commit revised room; exact floor after edits; save roundtrip. Gerçek dokunma, Safari/GPU ve fiziksel kabul NOT RUN.
+
+## V0.32
+Mock DOM/geometri/pointer koordinat kontrolleri: initial rectangle; shared vertex only; point commit; updated area; crossing rejected atomically; undo vertex; redo vertex; insert midpoint; collinear point simplification for mesh; move inserted point; remove point; recess points; recess vertex exists; recess vertex independently editable; undo recess vertex; pointer coordinate conversion; drag single undo; pointer cancellation; commit edited room; exact floor after sketch; save roundtrip. Fiziksel iPhone/Safari pointer capture, gerçek SVG hit ve WebGL NOT RUN.
