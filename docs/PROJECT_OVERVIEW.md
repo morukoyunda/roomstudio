@@ -54,3 +54,6 @@ Onaylı hedef kitle: herkes, öncelik teknik bilgisi olmayan kullanıcılar. V0.
 
 ## V0.29
 Phase II başlangıcı: boş projede sade karşılama, üç adım oda sihirbazı, dikdörtgen/L/U oda, iç ölçü ve alan, mevcut çalışma alanına geçiş. Mevcut kayıtla açılış doğrudan çalışma alanı; Başlangıç ile sihirbaz erişimi. Yeni model mevcut JSON düzlem yapısını kullanır. Kapı/pencere/mobilya ve Basic/Advanced ayrımı henüz yok.
+
+## V0.30
+Sihirbaz içinde gerçek oda sınırı düzenleme, dört işlem ve tam alanlı açılı zemin. Eski kayıtlar desteklenir, yeni footprint eski sürümlerde okunamaz. Oda sınırı ilişkisi sihirbaz sonrası kalıcı değil; model bağımsız elemanlara dönüşür. Serbest kolon ve drag yok.

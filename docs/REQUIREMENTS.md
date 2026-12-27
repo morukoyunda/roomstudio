@@ -61,3 +61,6 @@ RS-UX-001: teknik bilgisi olmayan kullanıcı şekil ve ölçü seçerek yardım
 
 ## V0.29 gereksinim detayı
 RS-UX-001 / T35: boş projede başlangıç ekranı, şekil→ölçü→önizleme→oda; iptal mevcut modeli değiştirmez. RS-UX-003 / T36: mevcut projeyi onaysız değiştirmez; tek undo ile eski model. RS-GEO-012 / T37: dikdörtgen/L/U iç ölçüler, dış kalınlık, zemin alanı; tavan yüksekliği gerçek duvar H. RS-UX-004 / T38: kayıtlı proje otomatik açılır ve başlangıca dönüş mümkündür. Fiziksel kullanıcı kabulü bekleniyor.
+
+## V0.30
+RS-UX-005/T39: plan üzerinde duvar/köşe seçerek girinti/çıkıntı/bitişik kolon/açılı köşe, ölçülü önizleme ve taslak undo. RS-GEO-013/T40: basit CCW sınır, kesişim reddi, dışa duvar kalınlığı, tam alanlı zemin. RS-DAT-006/T41: footprint opsiyonel, eski dosyalar açılır, yeni dosya eski sürümde geometri kaybı riski. Sürükleme ve bağımsız kolon sonraki kapsam.

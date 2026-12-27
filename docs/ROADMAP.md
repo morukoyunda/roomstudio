@@ -41,3 +41,6 @@ V0.28 referansı: dc865bd77c07e3e04e32c4822a50bb6bf24bd680; arşiv dalı baselin
 
 ## V0.29
 Phase II ilk adım: başlangıç ekranı ve oda sihirbazı. Bir sonraki öneri sade çalışma alanı / gelişmiş araçları isteğe bağlı açma, ardından kapı/pencere ve mobilya. Önce V0.29 kullanıcı kabulü; V0.28 arşivi korunur.
+
+## V0.30
+Smart Room Editor temel ölçülü işlemler uygulandı; sırada fiziksel kabul, doğrudan sürükleme ve sade çalışma alanı; serbest kolon, oda sonrası sınır düzenleme ve kapı/pencere ayrı kapsam.

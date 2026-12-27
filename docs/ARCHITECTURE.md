@@ -71,3 +71,6 @@ showTransformOverlay SVG hidden attribute ve inline display değerini açıkça 
 
 ## V0.29
 Wizard draft state dışında tutulur. roomSpec doğrular, roomPolygon CCW dik eksenli iç sınır, roomModel duvarları dış tarafa eksen hizalı YZ/XZ prizmaları, zemini ayrı XY dikdörtgen parçalara böler. Zemin üstü z=0; kalınlık T. Yatay duvarlar dışbükey köşeleri kapatır, düşey duvarlar içbükey köşede kısalır; sabit ve Snap yok. Model validate ile mevcut şemaya aktarılır; tek snapshot değişikliği. Başlangıçta boş model welcome; kayıtlı model workspace. Kapı/pencere ve çokgen tek parça zemin henüz desteklenmez.
+
+## V0.30
+Sihirbaz CCW kapalı çokgen taslak; editBoundary, validatePoly, offsetRoom; iç sınırdan dışa miterli dörtgen duvar ve y-band trapez döşeme. Opsiyonel normalize dört noktalı convex footprint (üçgen için tekrarlı köşe), boxes ve ray picking destekler; eski dikdörtgen varsayılan. Custom duvar kaynak Snap devre dışı, hedef referans uçları gerçek footprint. Eski uygulamalar footprint'i yok sayacağından yeni proje dosyası eski sürüme açılmamalı. Tam onayda tek snapshot; oda ilişkileri sadece sihirbaz içinde. Sonrasında bağımsız parçalar.

@@ -50,3 +50,6 @@ Rotate sarı kenarların görünmeme bildirimi: SVG hidden attribute problemi ye
 
 ## V0.29
 Oda sihirbazı ilk aşama uygulandı. Açık işler: fiziksel kullanıcı testi, Basic/Advanced sadeleştirme, özel oda şekli, hazır şablonlar, kapı/pencere, tek semantik zemin ve ölçü düzenleme. L/U içe aktarma ve yoğun 2D görünüm cihazda doğrulanmalı.
+
+## V0.30
+Smart Room Editor ölçülü işlemler eklendi. Açık: sürükleme, serbest kolon, içbükey köşe kırpma, sihirbaz sonrası oda sınırı yeniden düzenleme, gerçek cihaz kabulü, footprint-aware tüm ileri araçların regresyonu, eski sürümde yeni dosya uyarısı.

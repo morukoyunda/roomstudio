@@ -63,3 +63,6 @@ Teknik prototipten geniş kitleye yönelik sade iç mekân tasarımına geçiş 
 
 ## V0.29 — Room Creation Wizard / Phase II
 Yeni boş başlangıç ekranı: yeni oda, mevcut projeye devam, JSON aç, serbest tasarım. Üç adım: dikdörtgen/L/U şekli, iç ölçüler/H/T ve girinti, plan önizleme/onay. Otomatik dış duvarlar ve iç zemini temsil eden XY dikdörtgen parçaları; mevcut şema, undo/redo ve değiştirme onayı korunur. Kapı/pencere, özel şekil sihirbazı, hazır şablon ve Basic/Advanced ayrımı henüz yok. V0.28 arşivi değişmedi. Cache v29. 48 mock DOM/geometri kontrolü başarılı; fiziksel cihaz testi yapılmadı.
+
+## V0.30 — Smart Room Editor
+Oda sihirbazında 4. adım öncesi plan düzenleme: duvar/köşe seçimi, girinti/çıkıntı/duvara bitişik kolon, açılı dışbükey köşe; ölçü, konum, canlı önizleme, taslak undo ve sıfırla. Kesin çokgen alanı, dışa miterli duvarlar ve trapez zemin prizması; isteğe bağlı footprint alanı, eski JSON'lar okunur. V0.29 ve önceki okuyucular yeni footprint'i anlamaz (geri uyumluluk tek yönlü). Serbest kolon ve sürükleyerek boyutlandırma henüz yok. Cache v30. 41 simüle test başarılı; gerçek cihaz/GPU yok.

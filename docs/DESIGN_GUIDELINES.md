@@ -60,3 +60,6 @@ Varsayılan deneyim: sade dil ve nesne odaklı görevler; XYZ, pivot, düzlem is
 
 ## V0.29
 Sade karşılama ekranı ve üç adım, görsel şekil kartları, cm iç ölçüler, alan önizleme, 44px kontroller, Türkçe kullanıcı odaklı dil. Mevcut çalışma alanı korunur; Başlangıç düğmesi. Gerçek olmayan kapı/pencere seçenekleri gösterilmez. Mobil fiziksel kabul bekliyor.
+
+## V0.30
+Plan üzerinde duvar çizgisi ve sarı köşe noktaları; seçili eleman sarı. Dört işlem kartı, cm giriş, canlı kesikli önizleme; açık taslak onaylanmadan sonraki adım yok. Vazgeç, geri al, şablona dön. Kolon yalnız duvara bitişik. Teknik terim yok.
