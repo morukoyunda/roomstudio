@@ -57,3 +57,6 @@ Rotate dropdown kaldırıldı; dört uygun dikey kenar sarı, seçili kenar parl
 
 ## V0.28 — SVG görünürlük düzeltmesi
 V0.27 SVG overlay hidden attribute kaldığı için CSS [hidden] display:none uyguluyordu. SVG attribute açıkça kaldırılır/eklenir; display senkron. Sarı kenarlar kalınlaştırıldı, hit alanı 26px. 12 mock WebGL/DOM kontrolü; gerçek cihaz yok. Cache v28.
+
+## Milestone — V0.28 Pre-redesign (27 Aralık 2026)
+Teknik prototipten geniş kitleye yönelik sade iç mekân tasarımına geçiş onaylandı. Arşiv dalı baseline/v0.28-pre-redesign, commit dc865bd77c07e3e04e32c4822a50bb6bf24bd680. Bu commit için Pages workflow completed/success doğrulandı; fiziksel cihaz kabulü henüz kayıtlı değil. Dokümantasyon güncellemesi uygulama kodunu/cache'i değiştirmez. V0.29 ilk ürün dönüşümü adımı olarak oda sihirbazı hedeflenir.

@@ -48,3 +48,6 @@ Negatif Move ve seçilebilir Z dönüş pivotu. Genel 3D tilt yok; dikey duvar v
 
 ## V0.27
 Move işaret kontrolü sadeleştirildi, Rotate doğrudan dikey kenar seçimiyle çalışır. Dönüş Z doğrusu etrafında, şema aynı.
+
+## Ürün dönüm noktası — 27 Aralık 2026
+Onaylı hedef kitle: herkes, öncelik teknik bilgisi olmayan kullanıcılar. V0.28 yeniden tasarım öncesi mühendislik baseline'ıdır. Yeni vizyon: teknik bilgi gerektirmeden yaşam alanını gerçek ölçülerle oluşturma, düzenleme ve görselleştirme; mühendislik hassasiyeti arka planda korunur. Nesne odaklı iş akışı; temel mod varsayılan, gelişmiş araçlar isteğe bağlı, aynı geometri ve veri altyapısı. İlk adım V0.29 oda oluşturma sihirbazı. Kapı/pencere/mobilya gelecek kapsamıdır; henüz uygulanmadı.

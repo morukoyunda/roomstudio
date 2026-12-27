@@ -55,3 +55,6 @@ RS-GEO-010 (T31): negatif XYZ delta ve iki yönlü ok; RS-GEO-011 (T32): Z dön�
 
 ## V0.27
 RS-UI-007 (T33): bağımsız +/−, varsayılan pozitif, negatif giriş. RS-UI-008 (T34): Rotate uygun dikey kenarları sarı gösterir, doğrudan seçim, seçilene kadar dönüş kapalı, ring seçilen kenar üzerinde. Önceki merkez seçimi ve dropdown kullanıcı talebiyle kaldırıldı.
+
+## Ürün vizyonu kabul ilkeleri
+RS-UX-001: teknik bilgisi olmayan kullanıcı şekil ve ölçü seçerek yardım almadan oda oluşturabilmeli (gelecek V0.29, test edilmedi). RS-UX-002: teknik detaylar varsayılan akışı engellememeli; ileri araçlara erişim korunmalı. RS-UX-003: eski projeler ve gerçek ölçüler yeni akışta korunmalı; değiştirme onayı, geri alma ve dışa aktarma regresyonları geçmeli. Ayrıntılı kabul testleri uygulama aşamasında tanımlanır.

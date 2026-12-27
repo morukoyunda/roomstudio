@@ -35,3 +35,6 @@ Kullanıcı geri bildirimiyle transform düzeltmesi, Interactive Dimensions/Resi
 
 ## V0.27
 Transform ergonomisi geri bildirimle revize edildi; Interactive Dimensions/Resize sonraki kapsam. Fiziksel kabul bekleniyor.
+
+## Dönüm noktası: kullanıcı odaklı ürün dönüşümü
+V0.28 referansı: dc865bd77c07e3e04e32c4822a50bb6bf24bd680; arşiv dalı baseline/v0.28-pre-redesign. Yeni geliştirmeler main üzerinde devam eder; arşiv dalına yazılmaz. Öncelik: (1) V0.29 oda oluşturma sihirbazı; (2) basit/gelişmiş çalışma alanı ve sade terminoloji; (3) kapı/pencere, akıllı hizalama; (4) hazır ve parametrik mobilya; (5) malzeme, görselleştirme ve teknik çıktı. 2–5 sırası öneri, ayrıntılı kapsam ayrı onaylanır. Eski yol haritası tarihsel referanstır. Mevcut JSON, geometri, Undo, PWA ve ileri modelleme yetenekleri korunmalı. Kabul: teknik bilgisi olmayan kişi yardım almadan ilk odasını oluşturabilmeli; ölçü doğruluğu ve veri güvenliği regresyonları geçmeli.
