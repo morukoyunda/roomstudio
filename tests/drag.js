@@ -14,6 +14,9 @@ async function dragAndUndo(app, browserName, steps) {
     const send = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
     await send('touchStart', [{ x, y }]);
     for (let step = 1; step <= steps; step++) {
+      // Pace only intermediate samples (~25 Hz) instead of using CDP transport
+      // speed. B09 still sends a single move. Never delay Undo after touchEnd.
+      if (step > 1) await app.waitForTimeout(40);
       const delta = 30 * step / steps;
       await send('touchMove', [{ x: x + delta, y: y + delta }]);
     }
@@ -29,7 +32,9 @@ async function dragAndUndo(app, browserName, steps) {
   expect(moved[0]).not.toEqual(initial[0]);
   expect(moved.slice(1)).toEqual(initial.slice(1));
   await app.tap('#editUndo');
-  await expect.poll(() => app.evaluate(() => editPoly)).toEqual(initial);
+  await expect.poll(() => app.evaluate(() => editPoly), {
+    message: 'Undo did not restore the dragged polygon',
+  }).toEqual(initial);
 }
 
 module.exports = { dragAndUndo };

@@ -23,7 +23,7 @@ function check(report, engine, exit) {
       assert(['required','known','historical'].includes(category));
       if (category !== 'required' && result.status === 'failed') {
         const signature = {
-          B09: /dragAndUndo .*tests\/drag\.js:32:/,
+          B09: /Undo did not restore the dragged polygon/,
           B16: /locator\('#wizard'\)[\s\S]*Received: hidden/,
           B22: /Geometri parçası 1 cm sınırının altında/,
         }[spec.title.slice(0,3)];
