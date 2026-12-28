@@ -3,6 +3,7 @@ const { readFile } = require('node:fs/promises');
 
 async function example(page) {
   const model = await page.evaluate(() => { $('example').click(); return state; });
+  await page.evaluate(() => writes);
   expect(model.XZ).toHaveLength(2);
   return model;
 }
@@ -47,9 +48,98 @@ test('B18 RS-002 eski sekme güncel kaydı ezemez', async ({ app, context, site 
   expect(await other.evaluate(() => state)).toEqual(before);
   app.once('dialog', dialog => dialog.accept());
   await app.evaluate(() => $('clear').click());
+  await app.evaluate(() => writes);
   const stored = () => app.evaluate(() => JSON.parse(localStorage.getItem('roomstudio.project')));
   const latest = await stored();
   expect(latest).toEqual({ YZ: [], XZ: [], XY: [] });
   await other.evaluate(() => draw());
   expect(await stored()).toEqual(latest);
 });
+
+async function download(app, selector) {
+  const file = app.waitForEvent('download');
+  await app.click(selector);
+  return readFile(await (await file).path(), 'utf8');
+}
+
+test('RS-001 bilinmeyen alanlar korunur, kurtarma onay ve yedek gerektirir', async ({ app }) => {
+  const raw = '{"XZ":[],"YZ":[],"XY":[],"future":42}';
+  await app.evaluate(value => localStorage.setItem(PROJECT_KEY, value), raw);
+  await app.reload();
+  const model = await example(app);
+  await app.click('#storageStatus');
+  expect(await download(app, '#originalDownload')).toBe(raw);
+  expect(await app.evaluate(() => localStorage.getItem(PROJECT_KEY))).toBe(raw);
+  app.once('dialog', dialog => dialog.accept());
+  await app.click('#recoverModel');
+  await expect(app.locator('#storageDialog')).toBeHidden();
+  expect(await app.evaluate(() => localStorage.getItem(backupKeys()[0]))).toBe(raw);
+  await app.reload();
+  expect(await app.evaluate(() => state)).toEqual(model);
+});
+
+test('RS-002 eşzamanlı yazarlar iki tasarımı da korur', async ({ app, context, site }) => {
+  const other = await context.newPage();
+  await other.goto(site.url);
+  // Hold the actual origin lock until both tabs have edited the same baseline.
+  await app.evaluate(() => new Promise(ready => {
+    navigator.locks.request(PROJECT_KEY, () => new Promise(release => {
+      window.unlockTest = release;
+      ready();
+    }));
+  }));
+  await Promise.all([app, other].map((tab, i) => tab.evaluate(length => {
+    state.XZ.push({ ...def('XZ', 0), length });
+    draw();
+  }, 310 + i)));
+  expect(await app.evaluate(() => localStorage.getItem(PROJECT_KEY))).toBeNull();
+  await app.evaluate(() => window.unlockTest());
+  await Promise.all([app, other].map(tab => tab.evaluate(() => writes)));
+  // Chromium replicates localStorage between renderer processes asynchronously.
+  await expect.poll(() => app.evaluate(() => [
+    JSON.parse(localStorage.getItem(PROJECT_KEY))?.XZ[0].length,
+    ...backupKeys().map(k => JSON.parse(localStorage.getItem(k)).planes.XZ[0].length),
+  ].sort())).toEqual([310, 311]);
+  const conflict = await app.evaluate(() => !!backupKey) ? app : other;
+  await expect(conflict.locator('#storageStatus')).toContainText('Çakışma');
+});
+
+test('RS-014 salt çizim kaydetmez', async ({ app }) => {
+  await example(app);
+  const count = await app.evaluate(async () => {
+    let n = 0;
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === PROJECT_KEY) n++;
+      return set.call(this, key, value);
+    };
+    draw();
+    draw();
+    await writes;
+    return n;
+  });
+  expect(count).toBe(0);
+});
+
+for (const error of ['QuotaExceededError', 'SecurityError']) {
+  test('RS-003 uyarı ve JSON kurtarma ' + error, async ({ page, site }) => {
+    await page.addInitScript(name => {
+      if (name === 'SecurityError') {
+        Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('', name); } });
+      } else {
+        const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = function(key, value) {
+          if (key === 'roomstudio.project') throw new DOMException('', name);
+          return set.call(this, key, value);
+        };
+      }
+    }, error);
+    await page.goto(site.url);
+    await page.tap('#introSkip');
+    const model = await example(page);
+    await expect(page.locator('#storageStatus')).toContainText(
+      error === 'SecurityError' ? 'erişilemiyor' : 'Alan dolu');
+    await page.click('#storageStatus');
+    expect(JSON.parse(await download(page, '#modelDownload'))).toEqual({ unit: 'cm', planes: model });
+  });
+}

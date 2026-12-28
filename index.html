@@ -285,8 +285,179 @@ body.wizard-open #updateNotice,body.guide-lock #updateNotice{display:none!import
 <div id="wizardShapes" class="shape-grid"><button class="shape-choice active" data-shape="rect" id="shapeRect"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 14H108V76H12Z"/></svg>Dikdörtgen</button><button class="shape-choice" data-shape="l" id="shapeL"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 14H65V42H108V76H12Z"/></svg>L şeklinde</button><button class="shape-choice" data-shape="u" id="shapeU"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 14H43V48H77V14H108V76H12Z"/></svg>U şeklinde</button></div>
 <div id="wizardDimensions" hidden><div class="wizard-fields"><label>Toplam genişlik (cm)<input id="roomW" type="number" min="30" max="10000" step="any" inputmode="decimal" value="400"></label><label>Toplam uzunluk (cm)<input id="roomD" type="number" min="30" max="10000" step="any" inputmode="decimal" value="500"></label><label>Tavan yüksekliği (cm)<input id="roomH" type="number" min="30" max="10000" step="any" inputmode="decimal" value="280"></label><label>Duvar kalınlığı (cm)<input id="roomT" type="number" min="1" max="1000" step="any" inputmode="decimal" value="10"></label><label id="cutWLabel" hidden>Girinti genişliği (cm)<input id="roomCutW" type="number" min="1" step="any" inputmode="decimal" value="150"></label><label id="cutDLabel" hidden>Girinti derinliği (cm)<input id="roomCutD" type="number" min="1" step="any" inputmode="decimal" value="150"></label></div><p class="hint">Ölçüler duvarların iç yüzeyleri arasındadır. Duvar kalınlığı dışa eklenir.</p></div>
 <div id="roomEditor" hidden><div id="sketchBar"><button id="editUndo" aria-label="Geri al">↶ Geri al</button><button id="editRedo" aria-label="Yinele">↷ Yinele</button><button id="pointInsert" disabled>＋ Nokta</button><button id="sketchTools">Araçlar</button><button id="sketchFit">Sığdır</button><button id="sketchDelete" disabled>Sil</button></div><p id="editSelection" class="edit-note">Planda bir duvara veya köşeye dokun.</p><div id="sketchDrawer" hidden><div class="edit-tools"><button id="editRecess">↳ Girinti</button><button id="editOut">↰ Çıkıntı</button><button id="editAngle">◩ Açılı köşe</button><button id="editColumn">▣ Duvara bitişik kolon</button></div><div id="sketchPoint" hidden><strong id="pointTitle">Köşeyi düzenle</strong><div class="edit-fields"><label>Yatay konum (cm)<input id="pointX" type="number" inputmode="decimal" step="any"></label><label>Dikey konum (cm)<input id="pointY" type="number" inputmode="decimal" step="any"></label></div><div class="point-controls"><button id="pointApply">Konumu uygula</button><button id="pointDelete">Noktayı kaldır</button></div><p class="edit-note" id="pointLengths"></p></div><div id="editFields" hidden><div class="edit-fields"><label id="editWidthLabel">Genişlik (cm)<input id="editWidth" type="number" min="1" step="any" inputmode="decimal" value="100"></label><label id="editDepthLabel">Derinlik (cm)<input id="editDepth" type="number" min="1" step="any" inputmode="decimal" value="50"></label><label id="editOffsetLabel">Başlangıçtan (cm)<input id="editOffset" type="number" min="0" step="any" inputmode="decimal" value="50"></label></div><p id="editDetail" class="edit-note"></p><div class="edit-toolbar"><button id="editCancel">Vazgeç</button><button id="editApply" class="edit-apply">Değişikliği ekle</button></div></div><div class="edit-toolbar"><button id="editReset">Şablona dön</button></div><button id="sketchDrawerClose">Araçları kapat</button></div></div><div id="wizardReview" hidden><p class="hint">Ölçülerini kontrol et. Oda, zemin ve duvarlarıyla oluşturulacak. Kapı ve pencere ekleme sonraki geliştirme aşamasıdır.</p></div>
-<div id="wizardPreviewWrap" hidden><svg id="wizardPreview" viewBox="0 0 420 250" role="img" aria-label="Ölçülü oda planı önizlemesi"></svg><div id="wizardSummary"></div></div><div id="repairDialog" hidden role="dialog" aria-modal="true" aria-label="Geometriyi nasıl birleştirelim?"><div id="repairCard"><h2>Nasıl birleştirelim?</h2><p class="hint">İki geçerli seçenek bulundu. Önizlemelerden birini seç.</p><div id="repairOptions"></div><button id="repairCancel">Vazgeç</button></div></div><div id="wizardError" role="alert"></div></div><div class="wizard-actions"><button id="wizardBack">Geri</button><button id="wizardNext" class="primary">Devam et</button></div></section></div><div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introTitle"><section class="intro-card"><div class="intro-brand"><div class="intro-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v21L24 46 5 35V14Z" fill="#d8e9dc" stroke="#285e5f" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 3v22L5 35M24 25l19 10" fill="none" stroke="#285e5f" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 10l11 7v13l-11-7Z" fill="#e99a42"/></svg><strong>RoomStudio</strong></div><button id="introSkip">Atla ›</button></div><div class="intro-art"><img id="introHero" class="intro-hero" src="./roomstudio-hero-v36.webp" width="480" height="320" alt="Petrol yeşili duvarları, turuncu tekstilleri ve bitkileriyle sıcak bir izometrik minyatür oda"></div><h2 id="introTitle">Hayal et. Şekillendir. <span>Yaşa.</span></h2><div class="intro-accent" aria-hidden="true"></div><div class="intro-list"><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h20M9 9l-5 5 5 5m10-10 5 5-5 5"/></svg></span><p>Odanı gerçek ölçüleriyle oluştur.</p></div><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 11-6 11 6-11 6Z M3 17l11 6 11-6"/></svg></span><p>Her köşesini özgürce şekillendir.</p></div><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 3 10 6v10l-10 6-10-6V9Z M4 9l10 6 10-6m-10 6v10"/></svg></span><p>Tasarımlarını 3 boyutta keşfet.</p></div></div><button id="introStart" class="intro-primary">Tasarlamaya başla →</button><label class="intro-pref"><input id="introNever" type="checkbox"> Bir daha gösterme</label></section></div><div id="discover" hidden role="dialog" aria-modal="true" aria-labelledby="guideTopic"><section class="discover-card"><div class="discover-top"><strong>✦ Discover</strong><small id="guideCount"></small><button id="guideClose" aria-label="Rehberi kapat">×</button></div><svg id="guideScene" viewBox="0 0 320 220" role="img" aria-label="Animasyonlu örnek oda"></svg><h2 id="guideTopic"></h2><p id="guideText"></p><div id="guideDots" aria-hidden="true"></div><div class="guide-controls"><button id="guidePrev">Geri</button><button id="guidePlay">Duraklat</button><button id="guideNext">İleri</button></div><p class="guide-foot">Bu gösterim ayrı bir örnek üzerinde çalışır. Tasarımın değişmez. Rehberi istediğin zaman kapatabilirsin.</p></section></div><div id="updateNotice" hidden role="status"><span>RoomStudio’nun yeni sürümü hazır.</span><button id="updateLater">Sonra</button><button id="updateApply">Güncelle</button></div><script>
-const MAX_SURFACES=100,expandedWalls=new WeakSet();const P=['YZ','XZ','XY'],C={YZ:'#f2858b',XZ:'#65d4ac',XY:'#78b8ff'},N={YZ:'X',XZ:'Y',XY:'Z'},$=x=>document.getElementById(x);let state={YZ:[],XZ:[],XY:[]},active='YZ',selected=0,angle=-.8,elevation=.58,zoom=1,panX=0,panY=0;const keys=['offset','start','base','length','height','thickness'];function def(p,i){return {offset:i*50,start:0,base:0,length:300,height:p==='XY'?300:280,thickness:10,rotation:0,snap:null,fixed:i===0}}function validate(d){let s={};for(const p of P){if(!Array.isArray(d[p])||d[p].length>MAX_SURFACES)throw Error();s[p]=d[p].map((w,i)=>{let v={};for(const k of keys){if(!Number.isFinite(w[k])||Math.abs(w[k])>100000||(['length','height','thickness'].includes(k)&&w[k]<1))throw Error();v[k]=w[k]}if(w.footprint!==undefined){if(!Array.isArray(w.footprint)||w.footprint.length!==4||!w.footprint.every(q=>Array.isArray(q)&&q.length===2&&q.every(n=>Number.isFinite(n)&&n>=0&&n<=1)))throw Error('Geçersiz yüzey geometrisi');let ar=0;for(let j=0;j<4;j++){let a=w.footprint[j],b=w.footprint[(j+1)%4];ar+=a[0]*b[1]-b[0]*a[1]}if(ar<=1e-10)throw Error('Geçersiz yüzey alanı');for(let j=0;j<4;j++){let a=w.footprint[j],b=w.footprint[(j+1)%4],c=w.footprint[(j+2)%4];if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]) < -1e-9)throw Error('Geçersiz yüzey köşesi')}v.footprint=w.footprint.map(q=>q.slice())}v.rotation=p==="XY"?0:(Number.isFinite(w.rotation)?Math.max(-180,Math.min(180,w.rotation)):0);v.fixed=i===0&&w.fixed!==false;v.snap=!v.footprint&&!v.fixed&&p!=="XY"&&w.snap&&["YZ","XZ"].includes(w.snap.p)&&Number.isInteger(w.snap.i)&&w.snap.i>=0&&w.snap.i<MAX_SURFACES&&[0,1].includes(w.snap.end)?{p:w.snap.p,i:w.snap.i,end:w.snap.end}:null;if(v.fixed)v.offset=v.start=v.base=0;return v})}for(const p of ["YZ","XZ"])for(let i=0;i<s[p].length;i++){let w=s[p][i];if(w.snap&&!s[w.snap.p][w.snap.i])w.snap=null;let seen=new Set([p+":"+i]),q=w.snap;while(q){let key=q.p+":"+q.i;if(seen.has(key)){w.snap=null;break}seen.add(key);q=s[q.p][q.i]?.snap}}return s}try{state=validate(JSON.parse(localStorage.getItem('roomstudio.project')))}catch(e){}function choose(p,i=0){active=p;selected=i;if(state[p][i])expandedWalls.add(state[p][i]);controls();refreshProperties();draw()}function isFixed(p,i){return i===0&&state[p][i]?.fixed!==false}
+<div id="wizardPreviewWrap" hidden><svg id="wizardPreview" viewBox="0 0 420 250" role="img" aria-label="Ölçülü oda planı önizlemesi"></svg><div id="wizardSummary"></div></div><div id="repairDialog" hidden role="dialog" aria-modal="true" aria-label="Geometriyi nasıl birleştirelim?"><div id="repairCard"><h2>Nasıl birleştirelim?</h2><p class="hint">İki geçerli seçenek bulundu. Önizlemelerden birini seç.</p><div id="repairOptions"></div><button id="repairCancel">Vazgeç</button></div></div><div id="wizardError" role="alert"></div></div><div class="wizard-actions"><button id="wizardBack">Geri</button><button id="wizardNext" class="primary">Devam et</button></div></section></div><div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introTitle"><section class="intro-card"><div class="intro-brand"><div class="intro-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 43 14v21L24 46 5 35V14Z" fill="#d8e9dc" stroke="#285e5f" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 3v22L5 35M24 25l19 10" fill="none" stroke="#285e5f" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 10l11 7v13l-11-7Z" fill="#e99a42"/></svg><strong>RoomStudio</strong></div><button id="introSkip">Atla ›</button></div><div class="intro-art"><img id="introHero" class="intro-hero" src="./roomstudio-hero-v36.webp" width="480" height="320" alt="Petrol yeşili duvarları, turuncu tekstilleri ve bitkileriyle sıcak bir izometrik minyatür oda"></div><h2 id="introTitle">Hayal et. Şekillendir. <span>Yaşa.</span></h2><div class="intro-accent" aria-hidden="true"></div><div class="intro-list"><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h20M9 9l-5 5 5 5m10-10 5 5-5 5"/></svg></span><p>Odanı gerçek ölçüleriyle oluştur.</p></div><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 11-6 11 6-11 6Z M3 17l11 6 11-6"/></svg></span><p>Her köşesini özgürce şekillendir.</p></div><div><span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 3 10 6v10l-10 6-10-6V9Z M4 9l10 6 10-6m-10 6v10"/></svg></span><p>Tasarımlarını 3 boyutta keşfet.</p></div></div><button id="introStart" class="intro-primary">Tasarlamaya başla →</button><label class="intro-pref"><input id="introNever" type="checkbox"> Bir daha gösterme</label></section></div><div id="discover" hidden role="dialog" aria-modal="true" aria-labelledby="guideTopic"><section class="discover-card"><div class="discover-top"><strong>✦ Discover</strong><small id="guideCount"></small><button id="guideClose" aria-label="Rehberi kapat">×</button></div><svg id="guideScene" viewBox="0 0 320 220" role="img" aria-label="Animasyonlu örnek oda"></svg><h2 id="guideTopic"></h2><p id="guideText"></p><div id="guideDots" aria-hidden="true"></div><div class="guide-controls"><button id="guidePrev">Geri</button><button id="guidePlay">Duraklat</button><button id="guideNext">İleri</button></div><p class="guide-foot">Bu gösterim ayrı bir örnek üzerinde çalışır. Tasarımın değişmez. Rehberi istediğin zaman kapatabilirsin.</p></section></div><button id="storageStatus" hidden style="position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:210;max-width:94vw;white-space:normal;background:#fcf0df;color:#263d40"></button>
+<dialog id="storageDialog" style="max-width:min(90vw,420px)">
+<h2>Proje kurtarma</h2>
+<p id="storageMessage"></p>
+<p>Kopyaları indir. Geçerli proje dosyasını Aç ile geri yükleyebilirsin.</p>
+<button id="modelDownload">Açık tasarımı indir</button>
+<button id="originalDownload">Özgün kaydı indir</button>
+<button id="recoverModel">Yedekle ve açık tasarımı kullan</button>
+<div id="backupList"></div>
+<form method="dialog"><button>Kapat</button></form>
+</dialog>
+<div id="updateNotice" hidden role="status"><span>RoomStudio’nun yeni sürümü hazır.</span><button id="updateLater">Sonra</button><button id="updateApply">Güncelle</button></div><script>
+const MAX_SURFACES=100,expandedWalls=new WeakSet();const P=['YZ','XZ','XY'],C={YZ:'#f2858b',XZ:'#65d4ac',XY:'#78b8ff'},N={YZ:'X',XZ:'Y',XY:'Z'},$=x=>document.getElementById(x);let state={YZ:[],XZ:[],XY:[]},active='YZ',selected=0,angle=-.8,elevation=.58,zoom=1,panX=0,panY=0;const keys=['offset','start','base','length','height','thickness'];function def(p,i){return {offset:i*50,start:0,base:0,length:300,height:p==='XY'?300:280,thickness:10,rotation:0,snap:null,fixed:i===0}}function validate(d){let s={};for(const p of P){if(!Array.isArray(d[p])||d[p].length>MAX_SURFACES)throw Error();s[p]=d[p].map((w,i)=>{let v={};for(const k of keys){if(!Number.isFinite(w[k])||Math.abs(w[k])>100000||(['length','height','thickness'].includes(k)&&w[k]<1))throw Error();v[k]=w[k]}if(w.footprint!==undefined){if(!Array.isArray(w.footprint)||w.footprint.length!==4||!w.footprint.every(q=>Array.isArray(q)&&q.length===2&&q.every(n=>Number.isFinite(n)&&n>=0&&n<=1)))throw Error('Geçersiz yüzey geometrisi');let ar=0;for(let j=0;j<4;j++){let a=w.footprint[j],b=w.footprint[(j+1)%4];ar+=a[0]*b[1]-b[0]*a[1]}if(ar<=1e-10)throw Error('Geçersiz yüzey alanı');for(let j=0;j<4;j++){let a=w.footprint[j],b=w.footprint[(j+1)%4],c=w.footprint[(j+2)%4];if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]) < -1e-9)throw Error('Geçersiz yüzey köşesi')}v.footprint=w.footprint.map(q=>q.slice())}v.rotation=p==="XY"?0:(Number.isFinite(w.rotation)?Math.max(-180,Math.min(180,w.rotation)):0);v.fixed=i===0&&w.fixed!==false;v.snap=!v.footprint&&!v.fixed&&p!=="XY"&&w.snap&&["YZ","XZ"].includes(w.snap.p)&&Number.isInteger(w.snap.i)&&w.snap.i>=0&&w.snap.i<MAX_SURFACES&&[0,1].includes(w.snap.end)?{p:w.snap.p,i:w.snap.i,end:w.snap.end}:null;if(v.fixed)v.offset=v.start=v.base=0;return v})}for(const p of ["YZ","XZ"])for(let i=0;i<s[p].length;i++){let w=s[p][i];if(w.snap&&!s[w.snap.p][w.snap.i])w.snap=null;let seen=new Set([p+":"+i]),q=w.snap;while(q){let key=q.p+":"+q.i;if(seen.has(key)){w.snap=null;break}seen.add(key);q=s[q.p][q.i]?.snap}}return s}
+const PROJECT_KEY='roomstudio.project', BACKUP_PREFIX=PROJECT_KEY+'.backup.';
+let storedRaw=null, saveProblem='', backupKey, pendingWrites=0;
+let writes=Promise.resolve(), protectedRecord=false;
+const projectFile=model=>JSON.stringify({unit:'cm',planes:model},null,2);
+function downloadProject(text,name){
+  const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=name;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function warnSave(message){
+  saveProblem=message;
+  $('storageMessage').textContent=message;
+  $('storageStatus').textContent='⚠ '+message+' · Kurtarma';
+  $('storageStatus').hidden=false;
+}
+function storageError(error){
+  warnSave(error?.name==='QuotaExceededError'
+    ?'Alan dolu. Projeni indir.':'Depolamaya erişilemiyor. Projeni indir.');
+}
+function readLocal(raw){
+  const data=JSON.parse(raw), checked=validate(data);
+  // Legacy defaults may be added, but never drop or rewrite supplied fields.
+  function preserved(input,result){
+    if(input===result)return true;
+    return input!==null && result!==null && typeof input==='object' &&
+      typeof result==='object' && Array.isArray(input)===Array.isArray(result) &&
+      Object.keys(input).every(k=>Object.hasOwn(result,k)&&preserved(input[k],result[k]));
+  }
+  if(!preserved(data,checked))throw Error('Desteklenmeyen kayıt');
+  return checked;
+}
+function backupKeys(){
+  return Object.keys(localStorage).filter(key=>key.startsWith(BACKUP_PREFIX));
+}
+try{
+  storedRaw=localStorage.getItem(PROJECT_KEY);
+  if(storedRaw!==null){
+    try{state=readLocal(storedRaw)}
+    catch{
+      protectedRecord=true;
+      warnSave('Kayıt açılamadı. Özgün veri korunuyor.');
+    }
+  }
+  if(!saveProblem && backupKeys().length){
+    $('storageStatus').hidden=false;
+    $('storageStatus').textContent='Kurtarma kopyaları';
+  }
+}catch(error){protectedRecord=true;storageError(error)}
+let lastDrawn=JSON.stringify(state), savedModel=lastDrawn;
+// A renderer can still have an old localStorage snapshot after lock handoff.
+// Commit a shared comparison value before releasing the origin lock.
+async function withRevision(action){
+  const db=await new Promise((resolve,reject)=>{
+    const open=indexedDB.open('roomstudio.saves',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('revisions');
+    open.onerror=()=>reject(open.error);
+    open.onsuccess=()=>resolve(open.result);
+  });
+  try{
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction('revisions','readwrite');
+      const store=tx.objectStore('revisions');
+      const read=store.get(PROJECT_KEY);
+      tx.oncomplete=resolve;
+      tx.onabort=()=>reject(tx.error);
+      read.onsuccess=()=>{
+        try{
+          const next=action(read.result);
+          if(next!==undefined)store.put(next,PROJECT_KEY);
+        }catch(error){reject(error);tx.abort()}
+      };
+    });
+  }finally{db.close()}
+}
+function saveChanged(){
+  const snapshot=JSON.stringify(state);
+  if(snapshot===lastDrawn)return;
+  lastDrawn=snapshot;
+  if(protectedRecord)return;
+  if(!navigator.locks){warnSave('Güvenli kayıt desteklenmiyor. Projeni indir.');return}
+  pendingWrites++;
+  writes=writes.then(()=>navigator.locks.request(PROJECT_KEY,()=>withRevision(revision=>{
+    const current=localStorage.getItem(PROJECT_KEY);
+    if(current!==storedRaw || (revision!==undefined && revision!==storedRaw) || backupKey){
+      // A different tab won. Never silently promote this draft to the shared slot.
+      backupKey??=BACKUP_PREFIX+crypto.randomUUID();
+      localStorage.setItem(backupKey,projectFile(JSON.parse(snapshot)));
+      warnSave('Çakışma. Bu tasarım ayrı kaydedildi.');
+      return;
+    }
+    if(snapshot!==savedModel){
+      localStorage.setItem(PROJECT_KEY,snapshot);
+      storedRaw=snapshot;
+      savedModel=snapshot;
+    }
+    if(saveProblem){
+      saveProblem='';
+      $('storageStatus').textContent='Kurtarma kopyaları';
+      $('storageStatus').hidden=!backupKeys().length;
+    }
+    return storedRaw;
+  }))).catch(storageError).finally(()=>pendingWrites--);
+}
+window.addEventListener('beforeunload',event=>{
+  if(pendingWrites || lastDrawn!==savedModel){
+    event.preventDefault();
+    event.returnValue=true;
+  }
+});
+$('storageStatus').onclick=()=>{
+  $('originalDownload').hidden=!protectedRecord || storedRaw===null;
+  $('recoverModel').hidden=$('originalDownload').hidden || !navigator.locks;
+  const list=$('backupList');
+  list.replaceChildren();
+  try{
+    for(const key of backupKeys()){
+      const button=document.createElement('button');
+      button.textContent='Kopyayı indir · '+key.slice(-8);
+      button.onclick=()=>{
+        try{
+          const data=localStorage.getItem(key);
+          if(data===null)throw Error();
+          downloadProject(data,'roomstudio-'+key.slice(-8)+'.json');
+        }catch(error){storageError(error)}
+      };
+      list.append(button);
+    }
+  }catch(error){storageError(error)}
+  $('storageDialog').showModal();
+};
+$('originalDownload').onclick=()=>downloadProject(storedRaw,'roomstudio-original.json');
+$('modelDownload').onclick=()=>downloadProject(projectFile(state),'roomstudio.json');
+$('recoverModel').onclick=async()=>{
+  if(!protectedRecord || storedRaw===null || !P.some(p=>state[p].length)){
+    alert('Önce Aç ile geçerli bir proje yükle veya bir oda oluştur.');return;
+  }
+  if(!confirm('Özgün veri yedeklensin ve açık tasarım ana kayıt olsun mu?'))return;
+  try{
+    await navigator.locks.request(PROJECT_KEY,()=>withRevision(()=>{
+      if(localStorage.getItem(PROJECT_KEY)!==storedRaw){
+        warnSave('Başka sekme kaydı değiştirdi. Projeni indir.');return;
+      }
+      const next=JSON.stringify(state);
+      readLocal(next);
+      localStorage.setItem(BACKUP_PREFIX+crypto.randomUUID(),storedRaw);
+      localStorage.setItem(PROJECT_KEY,next);
+      storedRaw=savedModel=lastDrawn=next;
+      protectedRecord=false;
+      saveProblem='';
+      $('storageStatus').textContent='Kurtarma kopyaları';
+      $('storageMessage').textContent='Özgün kayıt yedeklendi.';
+      $('storageDialog').close();
+      return next;
+    }));
+  }catch(error){storageError(error)}
+};
+function choose(p,i=0){active=p;selected=i;if(state[p][i])expandedWalls.add(state[p][i]);controls();refreshProperties();draw()}function isFixed(p,i){return i===0&&state[p][i]?.fixed!==false}
 function removeWalls(p,indices){let removed=new Set(indices),old=state[p],map=new Map(),kept=old.filter((w,i)=>{if(removed.has(i))return false;map.set(i,map.size);return true});for(const q of P)for(let j=0;j<state[q].length;j++){let w=state[q][j];if(q===p&&removed.has(j))continue;if(w.snap&&w.snap.p===p&&removed.has(w.snap.i)){let o=wallOrigin(q,j);w.offset=q==='YZ'?o[0]:o[1];w.start=q==='YZ'?o[1]:o[0];w.snap=null}}
 for(const q of P)for(let j=0;j<state[q].length;j++){let w=state[q][j];if(q===p&&removed.has(j))continue;if(w.snap&&w.snap.p===p)w.snap.i=map.get(w.snap.i)}
 if(removed.has(0)&&kept.length)kept[0].fixed=false;state[p]=kept;choose(p,Math.max(0,Math.min(selected,kept.length-1)))}
@@ -308,7 +479,7 @@ function snapField(p,i){let w=state[p][i];if(w.footprint)return '<div class="hin
 function wallOrigin(p,i,seen=new Set()){let w=state[p][i],key=p+':'+i,origin=p==='YZ'?[w.offset,w.start,w.base]:p==='XZ'?[w.start,w.offset,w.base]:[w.start,w.base,w.offset];if(!w.snap||w.footprint||seen.has(key)||!state[w.snap.p]?.[w.snap.i])return origin;seen.add(key);let t=w.snap,other=state[t.p][t.i],o=wallOrigin(t.p,t.i,seen),r=(other.rotation||0)*Math.PI/180,dx=t.p==='XZ'?Math.cos(r):-Math.sin(r),dy=t.p==='XZ'?Math.sin(r):Math.cos(r);if(other.footprint){let f=other.footprint[t.end?(t.p==='XZ'?1:3):0],u=f[0]*(t.p==='XZ'?other.length:other.thickness),v=f[1]*(t.p==='XZ'?other.thickness:other.length);return [o[0]+u*Math.cos(r)-v*Math.sin(r),o[1]+u*Math.sin(r)+v*Math.cos(r),w.base]}return [o[0]+(t.end?other.length*dx:0),o[1]+(t.end?other.length*dy:0),w.base]}
 function boxes(){return P.flatMap(p=>state[p].map((w,i)=>{let o=wallOrigin(p,i),r=(p==='XY'?0:w.rotation||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r),d=p==='YZ'?[w.thickness,w.length,w.height]:p==='XZ'?[w.length,w.thickness,w.height]:[w.length,w.height,w.thickness];let [x,y,z]=d;let footprint=w.footprint||[[0,0],[1,0],[1,1],[0,1]],local=[...footprint.map(q=>[q[0]*x,q[1]*y,0]),...footprint.map(q=>[q[0]*x,q[1]*y,z])],v=local.map(([u,v,t])=>[o[0]+u*c-v*s,o[1]+u*s+v*c,o[2]+t]),lo=[0,1,2].map(k=>Math.min(...v.map(t=>t[k]))),hi=[0,1,2].map(k=>Math.max(...v.map(t=>t[k])));return {p,i,w,lo,hi,v,o,r,d}}))}
 function corners(w){return w.v}
-function draw(){recordHistory();refreshContext();try{localStorage.setItem('roomstudio.project',JSON.stringify(state))}catch(e){}let a=boxes();if(currentView==='plan')drawTopPlan(a);if(currentView==='create')drawCreate();renderScene();$('stats').textContent=a.filter(w=>w.p!=='XY').length+' duvar · '+a.filter(w=>w.p==='XY').length+' yatay yüzey'}
+function draw(){recordHistory();refreshContext();saveChanged();let a=boxes();if(currentView==='plan')drawTopPlan(a);if(currentView==='create')drawCreate();renderScene();$('stats').textContent=a.filter(w=>w.p!=='XY').length+' duvar · '+a.filter(w=>w.p==='XY').length+' yatay yüzey'}
 
 function drawTopPlan(a){
 const svg=$('plan'),W=1000,H=720,ink='#263d40',dim='#546b68',paper='#fff9f0',blue='#b65e15',fmt=n=>Number(n.toFixed(2)).toLocaleString('tr-TR'),walls=a.filter(w=>w.p!=='XY'),pts=a.flatMap(corners),bounds=pts.length?[0,1].map(i=>[Math.min(...pts.map(p=>p[i])),Math.max(...pts.map(p=>p[i]))]):[[0,100],[0,100]],[[xmin,xmax],[ymin,ymax]]=bounds;
@@ -608,12 +779,12 @@ $('projectMenu').onclick=()=>{let p=$('projectMenuPanel');p.hidden=!p.hidden;$('
 for(let [id,target] of [['menuSave','save'],['menuLoad','load'],['menuExample','example'],['menuClear','clear']])$(id).onclick=()=>{closeProjectMenu();$(target).click()};
 $('menuFloor').onclick=()=>{closeProjectMenu();if(currentView==='create')return;if(state.XY.length>=MAX_SURFACES){alert('Zemin sınırına ulaşıldı.');return}let i=state.XY.length,w={...def('XY',i),fixed:false,offset:-10,thickness:10};state.XY.push(w);showView('3d');choose('XY',i);propertyOpen=true;refreshProperties()};
 initGL();
-$('clear').onclick=()=>{if(currentView==='create')return;if(P.some(p=>state[p].length)&&!confirm('Tüm model temizlensin mi? Geri al ile geri alabilirsin.'))return;state={YZ:[],XZ:[],XY:[]};resetCamera();choose('YZ')};$('example').onclick=()=>{if(currentView==='create')return;if(P.some(p=>state[p].length)&&!confirm('Mevcut model örnek oda ile değiştirilsin mi? Geri al ile geri alabilirsin.'))return;state={YZ:[{...def('YZ',0),length:250},{...def('YZ',1),offset:540,length:250}],XZ:[{...def('XZ',0),length:540},{...def('XZ',1),offset:250,length:540}],XY:[]};choose('YZ')};$('save').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({unit:'cm',planes:state},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='roomstudio.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let d=JSON.parse(await $('file').files[0].text());if(d.unit!=='cm')throw Error();let next=validate(d.planes);if(P.some(p=>state[p].length)&&!confirm('Mevcut model açılan proje ile değiştirilsin mi? Geri al ile geri alabilirsin.'))return;if(currentView==='create')showView('3d');state=next;showWorkspace();choose('YZ')}catch(e){alert('Geçersiz proje')}finally{$('file').value=''}};$('addAngled').onclick=addAngled;controls();draw();showWelcome();if(preferenceGet(INTRO_KEY)!=='1')showIntro();if('serviceWorker'in navigator){
+$('clear').onclick=()=>{if(currentView==='create')return;if(P.some(p=>state[p].length)&&!confirm('Tüm model temizlensin mi? Geri al ile geri alabilirsin.'))return;state={YZ:[],XZ:[],XY:[]};resetCamera();choose('YZ')};$('example').onclick=()=>{if(currentView==='create')return;if(P.some(p=>state[p].length)&&!confirm('Mevcut model örnek oda ile değiştirilsin mi? Geri al ile geri alabilirsin.'))return;state={YZ:[{...def('YZ',0),length:250},{...def('YZ',1),offset:540,length:250}],XZ:[{...def('XZ',0),length:540},{...def('XZ',1),offset:250,length:540}],XY:[]};choose('YZ')};$('save').onclick=()=>downloadProject(projectFile(state),'roomstudio.json');$('load').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let d=JSON.parse(await $('file').files[0].text());if(d.unit!=='cm')throw Error();let next=validate(d.planes);if(P.some(p=>state[p].length)&&!confirm('Mevcut model açılan proje ile değiştirilsin mi? Geri al ile geri alabilirsin.'))return;if(currentView==='create')showView('3d');state=next;showWorkspace();choose('YZ')}catch(e){alert('Geçersiz proje')}finally{$('file').value=''}};$('addAngled').onclick=addAngled;controls();draw();showWelcome();if(preferenceGet(INTRO_KEY)!=='1')showIntro();if('serviceWorker'in navigator){
 let hadController=!!navigator.serviceWorker.controller,updateReady=false;
 function signalUpdate(){updateReady=true;$('updateNotice').hidden=false}
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController)signalUpdate();hadController=true});
 $('updateLater').onclick=()=>{$('updateNotice').hidden=true};
-$('updateApply').onclick=()=>{if(!$('wizard').hidden||!$('intro').hidden||!$('discover').hidden||editDrag||transformDrag||currentView==='create'){alert('Önce açık düzenlemeyi tamamla veya iptal et.');return}try{localStorage.setItem('roomstudio.project',JSON.stringify(state))}catch(_){alert('Otomatik kayıt yapılamadı. Önce Kaydet ile projeni sakla.');return}location.reload()};
+$('updateApply').onclick=async()=>{if(!$('wizard').hidden||!$('intro').hidden||!$('discover').hidden||editDrag||transformDrag||currentView==='create'){alert('Önce açık düzenlemeyi tamamla veya iptal et.');return}await writes;if(saveProblem||pendingWrites||JSON.stringify(state)!==savedModel){alert('Önce projeni indir ve kayıt sorununu çöz.');return}location.reload()};
 navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{if(reg.waiting&&hadController)signalUpdate();reg.addEventListener('updatefound',()=>{let worker=reg.installing;if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&hadController)signalUpdate()})});reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});
 }
 </script></html>
