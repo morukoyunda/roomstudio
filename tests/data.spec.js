@@ -143,3 +143,15 @@ for (const error of ['QuotaExceededError', 'SecurityError']) {
     expect(JSON.parse(await download(page, '#modelDownload'))).toEqual({ unit: 'cm', planes: model });
   });
 }
+
+test('RS-001 bozuk kayıt varken yeni oda ve kurtarma erişilebilir', async ({ app }) => {
+  await app.evaluate(() => localStorage.setItem(PROJECT_KEY, '{broken'));
+  await app.reload();
+  await app.tap('#welcomeNew');
+  await expect(app.locator('#storageStatus')).toBeHidden();
+  for (let i = 0; i < 4; i++) await app.tap('#wizardNext');
+  await app.tap('#storageStatus');
+  expect(JSON.parse(await download(app, '#modelDownload')).planes.XY).toHaveLength(1);
+  expect(await download(app, '#originalDownload')).toBe('{broken');
+  expect(await app.evaluate(() => localStorage.getItem(PROJECT_KEY))).toBe('{broken');
+});
