@@ -1,3 +1,4 @@
+const { dragAndUndo } = require('./drag');
 const { test, expect } = require('./server');
 
 async function stage(page, number) {
@@ -67,29 +68,7 @@ test('B08 köşe ekle, geri al, yinele', async ({ app }) => {
 });
 
 test('B09 köşe sürükleme ve geri alma', async ({ app, browserName }) => {
-  await stage(app, 3);
-  const initial = await app.evaluate(() => editPoly);
-  const corner = app.locator('#wizardPreview [data-corner="0"]');
-  await expect(corner).toBeVisible();
-  const rect = await corner.boundingBox();
-  const x = rect.x + rect.width / 2, y = rect.y + rect.height / 2;
-  if (browserName === 'chromium') {
-    const session = await app.context().newCDPSession(app);
-    for (const [type, touchPoints] of [
-      ['touchStart', [{ x, y }]], ['touchMove', [{ x: x + 30, y: y + 30 }]], ['touchEnd', []],
-    ]) await session.send('Input.dispatchTouchEvent', { type, touchPoints });
-  } else {
-    await app.mouse.move(x, y);
-    await app.mouse.down();
-    await app.mouse.move(x + 30, y + 30, { steps: 5 });
-    await app.mouse.up();
-  }
-  await expect.poll(() => app.evaluate(() => editHistory.length)).toBe(1);
-  const moved = await app.evaluate(() => editPoly);
-  expect(moved[0]).not.toEqual(initial[0]);
-  expect(moved.slice(1)).toEqual(initial.slice(1));
-  await app.tap('#editUndo');
-  await expect.poll(() => app.evaluate(() => editPoly)).toEqual(initial);
+  await dragAndUndo(app, browserName, 1);
 });
 
 test('B10 WebGL yoksa 2D plan', async ({ page, site }) => {
@@ -122,5 +101,5 @@ test('RS-017 onarım metni seçenek sayısına uyar', async ({ app }) => {
     deleteSelection();
   });
   await expect(app.locator('#repairOptions button')).toHaveCount(3);
-  await expect(app.locator('#repairDialog .hint')).not.toContainText('İki geçerli seçenek');
+  await expect(app.locator('#repairDialog .hint')).toContainText('3 geçerli seçenek');
 });
