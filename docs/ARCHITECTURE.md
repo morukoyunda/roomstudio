@@ -98,3 +98,7 @@ Onboarding hero roomstudio-hero-v36.webp (onaylı görselin optimize kopyası). 
 ## V0.38: hidden legacy inspector retained for existing controls/event handlers. Single workspace; project menu delegates existing operations, floor creation uses current XY schema. Renderer color changes only; geometry unchanged.
 
 ## V0.40: wizardBody scrolls separately from action footer; sketch display:contents preserves grid. VisualViewport CSS variables with window fallback. SW canonical offline HTML, fresh precache, no forced reload; update notice suppressed in active wizard/guide. WebGL unavailable uses 2D. Schema unchanged.
+
+
+## Codex geçişi
+V0.40 statik mimari korunur. Kalıcı oda sınırı ve bağımsız mobilya katmanı planlanır; sürümlü şema, geriye uyumlu göç ve fixture testleri önkoşuldur. Henüz uygulanmadı. docs/CODEX_HANDOFF.md.

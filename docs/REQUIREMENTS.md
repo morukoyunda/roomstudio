@@ -88,3 +88,7 @@ RS-UX-013: sıcak marka paleti, onaylı illüstrasyon, slogan ve üç bilgi sat�
 ## V0.38: technical plane panel invisible; main workspace tools and project menu accessible; 2D/3D/Create brand colors. Legacy count controls not exposed; floor add via menu.
 
 ## V0.40: reachable wizard footer, responsive visual viewport, no forced update during design, pointer/touch and 2D fallback. Physical iOS/Android acceptance pending.
+
+
+## Yeni ürün yönü — henüz uygulanmadı
+Oda türü, birleşik şekil/ölçü, Dynamic Sketch ve mobilya odaklı son aşama. Mevcut oda sınırına geri dönme, mobilya koruma ve çakışma uyarısı zorunlu hedefler. Şema ve kabul kriterleri uygulama öncesi ayrıntılandırılacak. docs/CODEX_HANDOFF.md.

@@ -68,3 +68,7 @@ Warm Brand Identity; sonraki adım gerçek cihaz görsel kabulü ve geometrik on
 ## V0.38: workspace simplification, brand palette complete for model views; next user acceptance.
 
 ## V0.40: compatibility release; real-device acceptance before next modeling feature.
+
+
+## Codex teslimat planı
+Güncel önerilen V0.41–V0.50 sıralaması docs/CODEX_HANDOFF.md içinde. İlk öncelik otomatik test ve güvenli yayın; her kapsam ayrı onaylanır.

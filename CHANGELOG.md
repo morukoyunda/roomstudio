@@ -93,3 +93,7 @@ Onaylı izometrik cartoon oda görselinin 480×320 WebP kopyası (8,310 bayt), k
 Başlangıç ekranındaki gereksiz açıklama kaldırıldı; marka sloganı ve tüm araçlar korundu. Cache v39. Statik kontrol başarılı; cihaz testi yapılmadı.
 
 ## V0.40 — Compatibility: persistent wizard footer, VisualViewport sizing, pointer/touch fallback, WebGL fallback to 2D, explicit update notice instead of automatic reload, fresh SW install/network-first navigation. No new modeling features. 52 static/mock checks; physical browser testing pending.
+
+
+## 28 Aralık 2026 — Codex handoff (yalnız dokümantasyon)
+AGENTS.md ve docs/CODEX_HANDOFF.md eklendi; ürün yönü ve geliştirme kuralları aktarıldı. V0.40 uygulama kodu ve cache aynı; yeni özellik veya test çalıştırıldığı iddia edilmez.

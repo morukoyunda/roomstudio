@@ -81,3 +81,7 @@ RoomStudio sıcak, yaratıcı ve kullanıcı odaklı marka görünümüne geçti
 ## V0.38: simplified single workspace, hidden technical inspector, coherent model render colors. Existing JSON preserved.
 
 ## V0.40 compatibility milestone: viewport, CTA access, update reliability and fallback; current model schema maintained.
+
+
+## Codex geçişi — güncel referans
+V0.40 mevcut uygulama; güncel ürün yönü ve kapsam ayrımı docs/CODEX_HANDOFF.md dosyasındadır. Eski sürüm başlıkları tarihsel kayıttır.
