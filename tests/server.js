@@ -4,13 +4,14 @@ const { readFileSync } = require('node:fs');
 const { execFileSync } = require('node:child_process');
 
 const old = '50604d6a6bd5c4e0212770ca02215c0ae2d80392';
+const v40 = 'ec00d969fdc8a9caaa37185479577c58df80e64f';
 const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', svg: 'image/svg+xml',
   png: 'image/png', webmanifest: 'application/manifest+json', webp: 'image/webp' };
 
 // Unique origin per test. Upgrade only changes the files served, never the checkout.
 const test = base.extend({
   site: async ({}, use) => {
-    let legacy;
+    let legacy, fault;
     const server = createServer((req, res) => {
       const path = req.url.split('?')[0];
       const file = path === '/roomstudio/' ? 'index.html' : path.slice('/roomstudio/'.length);
@@ -18,7 +19,10 @@ const test = base.extend({
           !/^(index\.html|sw\.js|manifest\.webmanifest|icon\.svg|roomstudio-[\w-]+\.(png|webp))$/.test(file)) {
         return res.writeHead(404).end();
       }
-      const body = legacy?.[file] ?? readFileSync(file);
+      if (fault === 'missing' && file === 'icon.svg') return res.writeHead(503).end();
+      const body = fault === 'mixed' && file === 'index.html'
+        ? execFileSync('git', ['show', v40 + ':index.html'])
+        : legacy?.[file] ?? readFileSync(file);
       res.writeHead(200, { 'Content-Type': types[file.split('.').pop()], 'Cache-Control': 'no-store' });
       res.end(body);
     });
@@ -26,11 +30,12 @@ const test = base.extend({
     try {
       await use({
         url: 'http://127.0.0.1:' + server.address().port + '/roomstudio/',
-        previous() {
+        previous(version = 39) {
+          const revision = version === 39 ? old : v40;
           legacy = Object.fromEntries(['index.html', 'sw.js'].map(file =>
-            [file, execFileSync('git', ['show', old + ':' + file])]));
+            [file, execFileSync('git', ['show', revision + ':' + file])]));
         },
-        current() { legacy = undefined; },
+        current(simulate) { legacy = undefined; fault = simulate; },
       });
     } finally {
       server.close();
