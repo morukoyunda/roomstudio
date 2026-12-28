@@ -1,12 +1,19 @@
 const { test, expect } = require('./server');
 
+async function offline(site, context) {
+  // Stop the origin for both engines. WebKit's protocol offline switch
+  // aborted navigation internally even with an active controlling worker.
+  await site.disconnect();
+  if (context.browser().browserType().name() === 'chromium') await context.setOffline(true);
+}
+
 async function controlled(page) {
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
 }
 
-test('B14 çevrimdışı açılış ve sihirbaz', async ({ app, context }) => {
+test('B14 çevrimdışı açılış ve sihirbaz', async ({ app, context, site }) => {
   await controlled(app);
-  await context.setOffline(true);
+  await offline(site, context);
   await app.reload();
   await app.tap('#welcomeNew');
   await expect(app.locator('#wizardNext')).toBeVisible();
@@ -38,7 +45,7 @@ async function upgrade(page, site, editing) {
 
 test('B15 V0.39 → V0.40 çevrimdışı model', async ({ page, site, context }) => {
   const before = await upgrade(page, site, false);
-  await context.setOffline(true);
+  await offline(site, context);
   await page.reload();
   expect(await page.evaluate(() => state)).toEqual(before);
   expect(await page.evaluate(() => caches.keys())).toEqual(['roomstudio-v40']);
@@ -54,7 +61,7 @@ test('B19 RS-004 SVG navigasyonundan sonra çevrimdışı başlangıç', async (
   await controlled(app);
   await app.goto(site.url + 'icon.svg');
   await expect(app.locator('svg')).toHaveCount(1);
-  await context.setOffline(true);
+  await offline(site, context);
   await app.goto(site.url);
   await expect(app.locator('#welcomeNew')).toBeVisible();
 });
@@ -108,7 +115,7 @@ test('RS-012 V0.40 → V0.41 Sketch, geçmiş, model ve çevrimdışı güncelle
   await expect(page.locator('.version')).toHaveText('40');
   await page.tap('#wizardCancel');
   await expect(page.locator('#updateNotice')).toBeVisible();
-  await context.setOffline(true);
+  await offline(site, context);
   await page.tap('#updateApply');
   await expect(page.locator('.version')).toHaveText('41');
   expect(await page.evaluate(() => state)).toEqual(model);
@@ -121,7 +128,7 @@ for (const fault of ['missing', 'mixed']) {
     site.current(fault);
     expect(await installCandidate(page)).toBe('redundant');
     expect(await page.evaluate(() => caches.keys())).toEqual(['roomstudio-v40']);
-    await context.setOffline(true);
+    await offline(site, context);
     await page.reload();
     await expect(page.locator('.version')).toHaveText('40');
     expect(await page.evaluate(() => state)).toEqual(model);
@@ -141,7 +148,7 @@ test('RS-004 manifest ve ilgisiz gezinmeler HTML kaydını değiştirmez', async
   await tab.goto(site.url + 'manifest.webmanifest');
   await tab.goto(site.url + 'roomstudio-icon-v6-192.png');
   expect(await cachedHTML()).toBe(original);
-  await context.setOffline(true);
+  await offline(site, context);
   await app.goto(site.url + 'index.html?source=test');
   await app.tap('#welcomeNew');
   await expect(app.locator('#wizardNext')).toBeVisible();

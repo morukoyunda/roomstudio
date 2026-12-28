@@ -1,5 +1,5 @@
 const { test: base, expect } = require('@playwright/test');
-const { createServer } = require('node:http');
+const { createServer, get } = require('node:http');
 const { readFileSync } = require('node:fs');
 const { execFileSync } = require('node:child_process');
 
@@ -27,9 +27,23 @@ const test = base.extend({
       res.end(body);
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    const url = 'http://127.0.0.1:' + server.address().port + '/roomstudio/';
     try {
       await use({
-        url: 'http://127.0.0.1:' + server.address().port + '/roomstudio/',
+        url,
+        async disconnect() {
+          const closed = new Promise(resolve => server.close(resolve));
+          server.closeAllConnections();
+          await closed;
+          // An independent client must be unable to obtain the document.
+          const code = await new Promise((resolve, reject) => {
+            get(url, { agent: false }, res => {
+              res.resume();
+              reject(Error('Test origin still reachable'));
+            }).once('error', error => resolve(error.code));
+          });
+          expect(code).toBe('ECONNREFUSED');
+        },
         previous(version = 39) {
           const revision = version === 39 ? old : v40;
           legacy = Object.fromEntries(['index.html', 'sw.js'].map(file =>
@@ -38,8 +52,10 @@ const test = base.extend({
         current(simulate) { legacy = undefined; fault = simulate; },
       });
     } finally {
-      server.close();
-      server.closeAllConnections();
+      if (server.listening) {
+        server.close();
+        server.closeAllConnections();
+      }
     }
   },
   app: async ({ page, site }, use) => {
