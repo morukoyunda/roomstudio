@@ -1,6 +1,6 @@
-# V0.41-A test kılavuzu
+# V0.41-B aday test kılavuzu
 
-Uygulama statik V0.40 olarak kalır. Testler ücretsiz ve yereldir. Depo
+Aday statik V0.41, cache roomstudio-v41. Testler ücretsiz ve yereldir. Depo
 kökünden çalıştırın. Doğrulanan araçlar Node 24.22.3 ve npm 11.19.1.
 Playwright Test 1.60.0 ve alt bağımlılıklar package-lock.json ile sabit.
 B15 ve B16 için tam Git geçmişi gerekir. Sığ klonda önce
@@ -8,6 +8,7 @@ B15 ve B16 için tam Git geçmişi gerekir. Sığ klonda önce
 
 ```sh
 git cat-file -e 50604d6a6bd5c4e0212770ca02215c0ae2d80392^{commit}
+git cat-file -e ec00d969fdc8a9caaa37185479577c58df80e64f^{commit}
 npm ci
 npx playwright install --with-deps chromium webkit
 npm test -- --list
@@ -58,12 +59,43 @@ Tarayıcı hiç başlamazsa ekran görüntüsü üretilemez. Çıktılar Git dı
 - pwa.spec.js B14–16 ve B19. V0.39 index.html ve sw.js Git nesnelerinden
   okunur. Diğer statik varlıklar iki sürümde aynıdır. Aynı origin V0.40'a
   geçirilir. Testler tarihsel V0.39 otomatik yenilemesini ve V0.40 cache
-  kimliğini hedefler. Gelecek sürümde bu örnekler korunarak yeni geçiş eklenmeli.
+  kimliğini hedefler. Aynı dosyada V0.40 → aday geçişleri de bulunur.
 - geometry.spec.js B20–22. Alan, kesişme ve ince trapez sınırı tarayıcı
   içinde doğrudan uygulama fonksiyonlarıyla doğrulanır. Bunlar ve doğrudan
   model erişimleri tümüyle kullanıcı arayüzü testleri değildir.
 
-## İlk otomatik karşılaştırma
+## V0.41-B otomatik karşılaştırması
+
+Chromium 156.0.8078.79 ile 35 senaryo, 32 PASS, 3 FAIL, 0 atlanan.
+Çıkış kodu 1. V0.41-A paketindeki 24 senaryo ve 11 ek kontrol çalışır.
+WebKit build 2287 için resmi kurulum HTTP 403 ile engellendi. Yapılandırılmış
+70 çalışmanın 35 WebKit çalışması BLOCKED. Fiziksel cihaz kabulü açık.
+
+| Kontrol | Sonuç ve sınır |
+|---|---|
+| B17 ve RS-001 | Bozuk ve desteklenmeyen kayıt, özgün indirme, yeni oda, onaylı yedekleme ve geri yükleme geçti. |
+| B18 ve RS-002 | Salt çizim testi ve ortak kilit arkasında iki eşzamanlı yazar geçti. Son mimariyle yarış testi ayrıca 10/10 geçti. |
+| RS-003 ve RS-014 | Tarayıcıda yapay kota ve erişim istisnalarıyla uyarı ve JSON indirme geçti. Salt çizimde ana kayıt yazılmadı. |
+| B19 ve RS-004 | SVG, manifest ve PNG navigasyonundan sonra çevrimdışı açılış geçti. |
+| RS-012 | Gerçek ec00d96 → aday geçişinde beş köşe, bir geri alma kaydı ve aşama korundu. İptal ve açık güncelleme eyleminden sonra çevrimdışı V0.41 aynı modeli açtı. Simge 503 ve eski HTML deneylerinde kurulum reddedildi, V0.40 çevrimdışı çalıştı. |
+| RS-017 | Üç alternatif ve dinamik sayı eşleşti. |
+| B09 | Tek CDP hareketiyle hızlı Geri Al başarısız. Aynı sürüklemede altı hareket ve hemen dokunma geçti. |
+| B16 | Geçmişteki 50604d6 → ec00d96 geçişinde zorla yenileme devam ediyor. Aday çalıştırılmıyor. |
+| B22 | Yarım cm sınırı V0.42 için açık. |
+
+B09 tanısı için uygulama kodu olmadan bir düğme ve touch-action:none
+blok içeren mobil sayfada Chromium CDP touchStart → tek touchMove (30 px
+iki eksende) → touchEnd → düğmeye tap dizisi denendi. Düğmeye dokunma
+ulaştı ancak click oluşmadı. Hareketler arasına 60 ms konduğunda click
+oluştu. Hareket zamanlaması tek başına sonucu etkiliyor. Özgün test aynen
+tek hareketle çalışır. tests/touch.spec.js ek kontrolü hareketi böler,
+Geri Al öncesi beklemez. Fiziksel cihazda aynı sorun olup olmadığı bilinmiyor.
+
+Statik kabuk değiştiğinde test öncesi `node scripts/cache-digests.js` çalıştırın.
+Dağıtılan dosya baytları değişirse kurulum reddedilir. Test sunucusu değişiklik
+yapmadan geçmiş sürümlerin gerçek index.html ve sw.js içeriklerini sunar.
+
+## V0.41-A tarihsel otomatik karşılaştırması
 
 24 benzersiz senaryo, iki motorda 48 yapılandırılmış çalışma. Önceki
 [denetimde](AUDIT-01.md) 22 senaryo vardı. Snap ve RS-017 eklendi.

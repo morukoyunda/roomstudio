@@ -28,3 +28,15 @@ P2 kalite ve performans, P3 bakım iyileştirmesidir.
 | RS-016 | P2 | GPU kaybı ve maliyet belirsiz, 351–377 | Context kaybı, geri yükleme ve cihaz ölçümü ekle | B10 yanında çalışma sırasında GPU kaybında model kullanılabilir kalır |
 | RS-017 | P2 | Sabit iki seçenek metni, 288/517–524 | Sayıyı ve alan farkını adaylardan üret | RS-017 testi ve iki adayda metin gerçekle uyumlu olur |
 | RS-018 | P3 | Tarihsel ve güncel kararlar karışıyor, docs/ARCHITECTURE.md ve ROADMAP.md | Güncel durum, plan ve geçmişi ayır | Uygulanmamış özellikler güncel durumdan açıkça ayırt edilir |
+
+## V0.41-B dalındaki ilerleme
+
+Üstteki tablo ilk denetim kaydıdır. [Test kanıtları](TESTING.md) ve
+[mimari sınırlar](ARCHITECTURE.md) dalda doğrulanan durumu açıklar.
+
+- RS-001, RS-002, RS-003, RS-004 ve RS-017 adayda uygulandı ve Chromium'da geçti.
+- RS-012 için 40 → 41 geçti. Tarihsel B16 kırmızı kalır. Eski istemcinin
+  kodu ve fiziksel cihaz davranışı aday tarafından değiştirilemez.
+- RS-014 için gereksiz kalıcı yazma giderildi. Çizim maliyeti çalışması açık.
+- RS-011 kapsamında B09 emülasyon bulgusu fiziksel cihazda incelenmeli.
+- RS-008/B22 V0.42'ye bırakıldı. RS-005 yayın kontrolü için ayrı onay bekliyor.

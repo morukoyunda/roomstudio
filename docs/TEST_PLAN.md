@@ -98,3 +98,9 @@ Statik/mock kontroller: approved image linked; approved slogan; old slogan remov
 
 ## Codex doğrulama kuralı
 V0.41 hedefi: gerçek tarayıcı otomasyonu ve yayın öncesi zorunlu test. Mock, Chromium, WebKit ve fiziksel cihaz ayrı raporlanır. Setup raporunda Chromium açılış/offline başarılı bildirildi; bağımsız teyit yok. Fiziksel kabul açık.
+
+## V0.41-B
+
+[Koşum ve kanıtlar](TESTING.md). 35 Chromium senaryosunun 32'si geçti.
+Açık B09, tarihsel B16 ve B22. WebKit ve fiziksel cihaz kabulü bekliyor.
+Sürüm geçişinde eski sayfa belleği ve yeni çevrimdışı kabuk ayrı kontrol edilir.

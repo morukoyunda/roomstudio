@@ -97,3 +97,10 @@ Başlangıç ekranındaki gereksiz açıklama kaldırıldı; marka sloganı ve t
 
 ## 28 Aralık 2026 — Codex handoff (yalnız dokümantasyon)
 AGENTS.md ve docs/CODEX_HANDOFF.md eklendi; ürün yönü ve geliştirme kuralları aktarıldı. V0.40 uygulama kodu ve cache aynı; yeni özellik veya test çalıştırıldığı iddia edilmez.
+
+## V0.41-B — İnceleme adayı, yayımlanmadı
+
+Korumalı yerel yükleme, kurtarma ve dışa aktarma, sekmeler arası yazma
+denetimi, hata uyarıları, değişmeyen kayıtların atlanması ve dinamik onarım
+sayısı eklendi. roomstudio-v41 içerik doğrulamalı uygulama kabuğuna geçti.
+B09, tarihsel B16 ve V0.42 kapsamındaki B22 açık. JSON biçimi değişmedi.
