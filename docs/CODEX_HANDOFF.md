@@ -29,3 +29,11 @@ See docs/TESTING.md and docs/ARCHITECTURE.md for exact commands and limits.
 Refresh the shell digests with node scripts/cache-digests.js after static changes.
 Keep both historical commits available. B09, B16 and B22 remain visible.
 No merge, deployment or V0.41-C work without new owner approval.
+
+## PR #1 — V0.41-C release safety
+
+Read docs/RELEASE.md before any merge or deployment. Legacy main/root
+publishing was still active at inspection. No administrator settings changed.
+The workflow checks both official Playwright engines against one Pages artifact.
+Use tests/release-cases.json and docs/TESTING.md for the full 35-case policy.
+Owner approval, physical acceptance and a documented decision on B22 remain open.

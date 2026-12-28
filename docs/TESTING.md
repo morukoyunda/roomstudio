@@ -64,7 +64,7 @@ Tarayıcı hiç başlamazsa ekran görüntüsü üretilemez. Çıktılar Git dı
   içinde doğrudan uygulama fonksiyonlarıyla doğrulanır. Bunlar ve doğrudan
   model erişimleri tümüyle kullanıcı arayüzü testleri değildir.
 
-## V0.41-B otomatik karşılaştırması
+## V0.41-B tarihsel otomatik karşılaştırması
 
 Chromium 156.0.8078.79 ile 35 senaryo, 32 PASS, 3 FAIL, 0 atlanan.
 Çıkış kodu 1. V0.41-A paketindeki 24 senaryo ve 11 ek kontrol çalışır.
@@ -120,3 +120,41 @@ playwright.download.prss.microsoft.com HTTP 403 Domain forbidden döndürdü.
 B01 başlatma kontrolünde çalıştırılabilir dosya bulunamadı. WebKit uygulama
 senaryoları çalışmadı. Gerçek Chromium otomasyonu fiziksel iOS/Android veya
 Safari kabulü sağlamaz. Bu paket CI, yayın veya uygulama düzeltmesi içermez.
+
+## V0.41-C sürüm doğrulaması
+
+[Politika, yönetici geçişi, cihaz kontrolü ve geri dönüş](RELEASE.md).
+Tek gerçek test envanteri tests/release-cases.json dosyasında tutulur.
+Playwright tüm grupları aynı koşuda yürütür. Ham çıkış 1 olduğunda
+scripts/release-check.js her sonucun grubunu ve hata türünü inceler.
+Bir testin otomatik kapsamını değiştirirken envanteri de gözden geçirin.
+
+Yerel doğrulama için temiz commit ve daha önce kullanılmamış bir geçici dizin kullanın.
+Önce npm ci ve resmi tarayıcı kurulumunu tamamlayın.
+
+```bash
+set -e
+candidate=$(mktemp -d)/site
+node scripts/verify-site.js "$candidate" --stage
+for engine in chromium webkit; do
+  status=0
+  ROOMSTUDIO_SITE="$candidate" npm test -- --project="$engine" || status=$?
+  cp -r test-results "$(dirname "$candidate")/$engine-results"
+  cp -r playwright-report "$(dirname "$candidate")/$engine-report"
+  node scripts/release-check.js "$engine" "$status"
+  node scripts/negative-check.js "$engine" "$status"
+done
+```
+
+Yerel örnek ilk engelde durur. Actions matrisinde fail-fast kapalıdır.
+Negatif kontroller gerçek JSON çıktısını değiştirmeden kopyalar üzerinde
+B01 başarısızlığı, atlama ve boş koşu üretir. Her biri reddedilmelidir.
+Uygulama başlığının yalnız geçici test kopyasında değiştirildiği ayrıca
+çalıştırılan 35 senaryolu Chromium denemesinde B01 başarısız oldu ve
+yayın denetimi Blocking: editor.spec.js / B01 mesajıyla durdu.
+
+B09 orijinal tek hareketli CDP girdisini kullanır. Çok hareketli ayrı
+kontrolde ilk denemede hızlı CDP örnekleriyle Geri Al başarısız oldu.
+Sonraki örnekler arasına 40 ms kondu. Son hareket ile Geri Al arasında
+ek bekleme yoktur. Aynı koordinatları ve gerçek geri almayı doğrulayan
+kontrol yerel Chromium'da 10/10 geçti. Gerçek cihaz kabulü hâlâ gerekir.

@@ -40,3 +40,10 @@ P2 kalite ve performans, P3 bakım iyileştirmesidir.
 - RS-014 için gereksiz kalıcı yazma giderildi. Çizim maliyeti çalışması açık.
 - RS-011 kapsamında B09 emülasyon bulgusu fiziksel cihazda incelenmeli.
 - RS-008/B22 V0.42'ye bırakıldı. RS-005 yayın kontrolü için ayrı onay bekliyor.
+
+## V0.41-C
+
+RS-005 için iki motorlu Actions ve ortak zorunlu kontrol dalda uygulandı.
+[Engelleme kanıtı ve açık yönetim adımları](RELEASE.md). Yönetici
+ayarları ve cihaz onayı tamamlanmadan RS-005 kapatılmamalı.
+RS-008/B22 gerçek kusur olarak açık ve V0.42 kapsamındadır.

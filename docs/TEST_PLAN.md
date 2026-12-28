@@ -104,3 +104,10 @@ V0.41 hedefi: gerçek tarayıcı otomasyonu ve yayın öncesi zorunlu test. Mock
 [Koşum ve kanıtlar](TESTING.md). 35 Chromium senaryosunun 32'si geçti.
 Açık B09, tarihsel B16 ve B22. WebKit ve fiziksel cihaz kabulü bekliyor.
 Sürüm geçişinde eski sayfa belleği ve yeni çevrimdışı kabuk ayrı kontrol edilir.
+
+## V0.41-C
+
+[Karar, yayın kontrolü ve fiziksel kabul](RELEASE.md).
+[Çalıştırma ve sınıflandırma](TESTING.md). Her tarayıcıda 35 senaryonun
+tamamı çalışır. 32 zorunlu test, 1 tarihsel B16 ve 2 açık sorun B09/B22
+ayrı izlenir. Yeni bir hata imzası veya eksik çalışma engeldir.
