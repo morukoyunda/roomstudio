@@ -1,0 +1,111 @@
+name: RoomStudio verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: 'Cihaz kabulü ve B22 risk onayı sonrası yayımlanacak tam main SHA (boş bırakılırsa yalnız test)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/verify-site.js site --stage
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          name: site-${{ github.sha }}
+          retention-days: 2
+
+  browsers:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-${{ github.sha }}
+          path: bundle
+      - name: Check tested files against this commit
+        run: |
+          mkdir site
+          tar -xf bundle/artifact.tar -C site
+          node scripts/verify-site.js site
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Run all cases and evaluate release policy
+        env:
+          ROOMSTUDIO_SITE: site
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          status=0
+          npm test -- --project="$ENGINE" || status=$?
+          echo "Playwright exit code $status"
+          node scripts/release-check.js "$ENGINE" "$status"
+          node scripts/negative-check.js "$ENGINE" "$status"
+      - name: Preserve complete browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.engine }}-${{ github.sha }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: error
+          retention-days: 7
+
+  gate:
+    name: RoomStudio release gate
+    needs: [package, browsers]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Reject failed, missing or skipped jobs
+        run: |
+          test "${{ needs.package.result }}" = success
+          test "${{ needs.browsers.result }}" = success
+
+  deploy:
+    needs: gate
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.approved_sha == github.sha &&
+      vars.ROOMSTUDIO_PAGES_ENABLED == 'true'
+    concurrency: roomstudio-production
+    environment: github-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Reject stale main after approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$GITHUB_SHA"
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: site-${{ github.sha }}

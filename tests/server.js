@@ -22,7 +22,7 @@ const test = base.extend({
       if (fault === 'missing' && file === 'icon.svg') return res.writeHead(503).end();
       const body = fault === 'mixed' && file === 'index.html'
         ? execFileSync('git', ['show', v40 + ':index.html'])
-        : legacy?.[file] ?? readFileSync(file);
+        : legacy?.[file] ?? readFileSync(require('node:path').join(process.env.ROOMSTUDIO_SITE || '.', file));
       res.writeHead(200, { 'Content-Type': types[file.split('.').pop()], 'Cache-Control': 'no-store' });
       res.end(body);
     });
