@@ -102,3 +102,44 @@ Onboarding hero roomstudio-hero-v36.webp (onaylı görselin optimize kopyası). 
 
 ## Codex geçişi
 V0.40 statik mimari korunur. Kalıcı oda sınırı ve bağımsız mobilya katmanı planlanır; sürümlü şema, geriye uyumlu göç ve fixture testleri önkoşuldur. Henüz uygulanmadı. docs/CODEX_HANDOFF.md.
+
+## V0.41-B adayının veri güvenliği
+
+- Yerel anahtar `roomstudio.project` ve dosya sözleşmesi `{unit:"cm",planes}` korunur.
+  Yüklemede validate sonucuyla karşılaştırılan özgün alanlar kayıpsız olmalıdır.
+  Bozuk, bilinmeyen veya normalleştirmede değer kaybedecek kayıt korumaya alınır.
+  Boş ilk çizim dahil değişmeyen model yazılmaz. Çizim ve geçmişin bütünüyle
+  ayrıştırılması RS-006/014 kapsamında açık.
+- Değişen modelin anlık kopyaları sekme içinde sıraya girer. Web Locks aynı
+  origin'deki uyumlu yazarları sıraya koyar. IndexedDB roomstudio.saves içindeki
+  revisions deposu, son ana kayıt metnini karşılaştırma değeri olarak tutar.
+  Bu ikinci kontrolün gerekçesi, yalnız kilit ve localStorage ile yapılan
+  10 eşzamanlı denemenin birinde görülen kayıptır. İki sekmenin yerel
+  görünümleri kilit devrinde farklı olabilir. IDB işlemi bitmeden kilit bırakılmaz.
+- Çakışan sekme ayrı bir roomstudio.project.backup.UUID anahtarına JSON yazar
+  ve kullanıcıyı bilgilendirir. Bu sekmenin sonraki değişiklikleri aynı kopyada
+  kalır. Kurtarma düğmesinden dosyayı indirip ana kaydı yeniden yükleyen
+  sekmede Aç ile içe aktarın. Bozuk ana kayıt için özgün metni indirme ve
+  açık geçerli modeli onayla ana kayıt yapma seçenekleri vardır. İlk işlem
+  özgün metni ayrıca yedeklemektir. Yedekler otomatik silinmez ve kota kullanır.
+- İki depo arasında ortak atomik işlem yoktur. Kesinti, eski istemci veya
+  elle değişiklik sonucu uyuşmazlıkta ayrı kopya gerekebilir. V0.40 ve daha
+  eski sekmeler kilidi tanımaz. Desteklenmeyen kilit, kota veya erişim hatasında
+  otomatik kayıt güvenilir sayılmaz. JSON indirin. Sekme kapanışı uyarısı mobilde
+  garanti değildir. Bellekteki tamamlanmamış Sketch kalıcı proje değildir.
+
+## V0.41-B önbellek sözleşmesi
+
+`sw.js` tam sürümün yedi benzersiz dosyasını ağdan alır, HTTP durumu,
+HTML türü ve SHA-256 özetlerini kontrol eder. Kök ve index.html tek kayda,
+sorgulu simge ve manifest URL'leri aynı dosyaya çözülür. Gezinme yanıtları
+uygulama kabuğuna yazılmaz. Kurulum tamamlanmadan etkinleştirme yapılmaz.
+V0.40 önbelleği tutulur. Önceki sürümün açık sayfası controllerchange olayında
+bildirim alır. Sketch otomatik yenilenmez. V0.41 güncelleme düğmesi kayıt
+kuyruğunu bekler ve düzenleme durumunu yeniden kontrol eder.
+
+Statik dosyalar değiştikten sonra depo kökünde `node scripts/cache-digests.js`
+çalıştırın ve sw.js farkını inceleyin. Yeni yayın için yeni cache kimliği
+kullanın. Dosyaları dağıtım sırasında yeniden yazmayın. Özetler sürüm
+tutarlılığını kontrol eder. İlk kontrolsüz ağ navigasyonu ve eski worker'ın
+önceki davranışı bu garantinin dışındadır.
