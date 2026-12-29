@@ -143,3 +143,7 @@ Statik dosyalar değiştikten sonra depo kökünde `node scripts/cache-digests.j
 kullanın. Dosyaları dağıtım sırasında yeniden yazmayın. Özetler sürüm
 tutarlılığını kontrol eder. İlk kontrolsüz ağ navigasyonu ve eski worker'ın
 önceki davranışı bu garantinin dışındadır.
+
+## V0.42 preview
+
+Güncel kapsam ve geri dönüş için [V0.42 teknik kabul](V042.md) belgesini izleyin. Önceki sayılar V0.41 geçmişidir. 41 senaryonun 40 tanesi zorunlu. B09 ve B22 zorunlu, B16 tarihseldir. Production onayı yoktur.

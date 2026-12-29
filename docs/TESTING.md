@@ -234,3 +234,7 @@ yamadan sonra istemeyin. Gerçek cihazda yürütülmeyenler NOT RUN kalır.
 Sürüm, cihaz, işletim sistemi ve sapmaları tek seferde kaydedin.
 Gerçek iOS sürüm yükseltmesi ayrı iki paket ve sistemin güncelleme
 döngüsünü gerektirir. Tek sürümlü preview üzerinde zorlamayın.
+
+## V0.42 preview
+
+Güncel kapsam ve geri dönüş için [V0.42 teknik kabul](V042.md) belgesini izleyin. Önceki sayılar V0.41 geçmişidir. 41 senaryonun 40 tanesi zorunlu. B09 ve B22 zorunlu, B16 tarihseldir. Production onayı yoktur.

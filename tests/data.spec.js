@@ -20,7 +20,7 @@ test('B12 cm JSON indirme', async ({ app }) => {
   await app.evaluate(() => $('save').click());
   const file = await download;
   expect(file.suggestedFilename()).toBe('roomstudio.json');
-  expect(JSON.parse(await readFile(await file.path(), 'utf8'))).toEqual({ unit: 'cm', planes: before });
+  expect(JSON.parse(await readFile(await file.path(), 'utf8'))).toEqual({ schemaVersion: 1, unit: 'cm', planes: before });
   app.once("dialog", dialog => dialog.accept());
   await app.evaluate(() => { $("clear").click(); });
   expect(await app.evaluate(() => boxes().length)).toBe(0);
@@ -145,7 +145,7 @@ for (const error of ['QuotaExceededError', 'SecurityError']) {
     await expect(page.locator('#storageStatus')).toContainText(
       error === 'SecurityError' ? 'erişilemiyor' : 'Alan dolu');
     await page.click('#storageStatus');
-    expect(JSON.parse(await download(page, '#modelDownload'))).toEqual({ unit: 'cm', planes: model });
+    expect(JSON.parse(await download(page, '#modelDownload'))).toEqual({ schemaVersion: 1, unit: 'cm', planes: model });
   });
 }
 
@@ -159,4 +159,30 @@ test('RS-001 bozuk kayıt varken yeni oda ve kurtarma erişilebilir', async ({ a
   expect(JSON.parse(await download(app, '#modelDownload')).planes.XY).toHaveLength(1);
   expect(await download(app, '#originalDownload')).toBe('{broken');
   expect(await app.evaluate(() => localStorage.getItem(PROJECT_KEY))).toBe('{broken');
+});
+
+test('Şema geçişi özgün veriyi korur', async ({ app }) => {
+  const raw = JSON.stringify({YZ:[], XZ:[{offset:0,start:0,base:0,length:300,height:280,thickness:10}], XY:[]});
+  await app.evaluate(raw => localStorage.setItem(PROJECT_KEY,raw), raw);
+  await app.reload();
+  expect(await app.evaluate(() => localStorage.getItem(PROJECT_KEY))).toBe(raw);
+  await app.evaluate(async () => {state.XZ[0].length=301;draw();await writes});
+  expect(await app.evaluate(() => localStorage.getItem(backupKeys()[0]))).toBe(raw);
+  await app.reload();
+  expect(await app.evaluate(() => state.XZ[0].length)).toBe(301);
+  for (const extra of [{schemaVersion:2},{room:{}},{schemaVersion:null}]) {
+    await expect(app.evaluate(extra => migrateProject({unit:'cm',planes:state,...extra}),extra)).rejects.toThrow();
+  }
+});
+
+test('Yarım cm zemin JSON ve yerel kayıt', async ({ app }) => {
+  const areas = await app.evaluate(async () => {
+    const poly = [[0,0],[400,0.5],[400,300],[0,299.5]];
+    state = editedRoomModel({poly,H:280,T:10});
+    draw();
+    await writes;
+    return [state, migrateProject(JSON.parse(projectFile(state))).planes, readLocal(localStorage.getItem(PROJECT_KEY))]
+      .map(model => model.XY.reduce((a,w)=>a+w.length*w.height*polyArea(w.footprint),0));
+  });
+  for (const area of areas) expect(area).toBeCloseTo(119800,6);
 });

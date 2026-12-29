@@ -37,3 +37,7 @@ publishing was still active at inspection. No administrator settings changed.
 The workflow checks both official Playwright engines against one Pages artifact.
 Use tests/release-cases.json and docs/TESTING.md for the full 38-case policy.
 Owner approval, physical acceptance and a documented decision on B22 remain open.
+
+## V0.42 preview
+
+Güncel kapsam ve geri dönüş için [V0.42 teknik kabul](V042.md) belgesini izleyin. Önceki sayılar V0.41 geçmişidir. 41 senaryonun 40 tanesi zorunlu. B09 ve B22 zorunlu, B16 tarihseldir. Production onayı yoktur.

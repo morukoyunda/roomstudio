@@ -111,3 +111,7 @@ Sürüm geçişinde eski sayfa belleği ve yeni çevrimdışı kabuk ayrı kontr
 [Çalıştırma ve sınıflandırma](TESTING.md). Her tarayıcıda 35 senaryonun
 tamamı çalışır. 32 zorunlu test, 1 tarihsel B16 ve 2 açık sorun B09/B22
 ayrı izlenir. Yeni bir hata imzası veya eksik çalışma engeldir.
+
+## V0.42 preview
+
+Güncel kapsam ve geri dönüş için [V0.42 teknik kabul](V042.md) belgesini izleyin. Önceki sayılar V0.41 geçmişidir. 41 senaryonun 40 tanesi zorunlu. B09 ve B22 zorunlu, B16 tarihseldir. Production onayı yoktur.

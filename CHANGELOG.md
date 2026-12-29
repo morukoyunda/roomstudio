@@ -108,3 +108,8 @@ B09, tarihsel B16 ve V0.42 kapsamındaki B22 açık. JSON biçimi değişmedi.
 ### V0.41 RC — D03
 
 Ekran dönüşünde sihirbazın üst kayması görünür alana sınırlandı. Ölçü ve onay adımlarında plan ölçeği ekran değişince yeniden hesaplanıyor.
+
+## V0.42 preview
+Hızlı dokunma sonrası Geri Al ve Yinele, 0,5 cm zemin dilimleri, sürümlü
+cm JSON, kayıpsız geçiş denetimi, ayrı geometri ve depolama betikleri.
+V0.40 ve V0.41 geçişleri zorunlu. Cache roomstudio-v42. Production beklemede.

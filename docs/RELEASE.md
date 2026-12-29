@@ -124,3 +124,7 @@ Canlı sonuçlar için [PR #1 kontrollerini](https://github.com/morukoyunda/room
 açın. İlgili head commit'i ve koşunun geçici merge SHA'sını ayırın.
 Sonuç sayıları her tarayıcının check bildiriminde expected, unexpected,
 skipped ve flaky olarak verilir. Ham başarısızlıkların tümü raporda kalır.
+
+## V0.42 preview
+
+Güncel kapsam ve geri dönüş için [V0.42 teknik kabul](V042.md) belgesini izleyin. Önceki sayılar V0.41 geçmişidir. 41 senaryonun 40 tanesi zorunlu. B09 ve B22 zorunlu, B16 tarihseldir. Production onayı yoktur.

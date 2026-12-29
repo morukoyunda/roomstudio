@@ -17,3 +17,10 @@ Turkish summaries, concise and factual. Distinguish implementation, proposals an
 
 ## Automated acceptance first
 Run every automatable technical check independently. Fix confirmed defects within approved scope and rerun the entire affected regression suite after each fix. Inspect browser output, screenshots and failure traces. Cover D01–D10 as far as automation allows, including repeated rotation, viewport and keyboard changes, CTA hit testing, plan fit, touch, persistence and PWA transitions. Keep emulation, browser engines and physical devices distinct. Report unexecuted device behavior as NOT RUN. Never ask for a device retest per patch. Consolidate remaining device-only checks into one prioritized final acceptance session of at most five minutes. Justify any longer checks separately. Contact the owner during development only for a genuine technical blocker or product decision. See docs/TESTING.md.
+
+## V0.42 preview
+Keep production main, PR #1 and TEST 41.1 unchanged. Use feature/v0.42 and
+the separate roomstudio-preview/v42/ path. Read docs/V042.md. Regenerate
+digests after shell changes. Keep B09 and B22 mandatory. Only historical
+B16 has a signature exception. Preserve the legacy plane slot and require
+lossless validation and backup before changing its representation.

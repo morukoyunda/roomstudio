@@ -31,7 +31,9 @@ for (const [id, width, height] of [['B03', 375, 667], ['B04', 667, 375]]) {
           await app.setViewportSize(size);
           await expect.poll(() => app.locator("#wizardPreview").evaluate(svg =>
             Math.abs(svg.viewBox.baseVal.width - svg.getBoundingClientRect().width))).toBeLessThan(1);
-          await expect.poll(async () => (await plan.boundingBox()).height).toBeGreaterThan(size.height * 0.16);
+          // Rotation replaces the SVG path between locator resolution and layout.
+          // A detached path must fail this sample, never satisfy the size check.
+          await expect.poll(async () => (await plan.boundingBox())?.height ?? 0).toBeGreaterThan(size.height * 0.16);
           await expect(next).toBeInViewport({ ratio: 1 });
         }
         // Simulate an inconsistent iOS offset after returning to portrait.

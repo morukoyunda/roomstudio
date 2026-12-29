@@ -66,16 +66,16 @@ test('B19 RS-004 SVG navigasyonundan sonra çevrimdışı başlangıç', async (
   await expect(app.locator('#welcomeNew')).toBeVisible();
 });
 
-async function openV40(page, site) {
-  site.previous(40);
+async function openPrevious(page, site, version = 40) {
+  site.previous(version);
   await page.goto(site.url);
   await controlled(page);
-  await expect(page.locator('.version')).toHaveText('40');
+  await expect(page.locator('.version')).toHaveText(String(version));
   await page.check('#introNever');
   await page.tap('#introSkip');
   const model = await page.evaluate(() => { $('example').click(); return state; });
   expect(model.XZ).toHaveLength(2);
-  expect(await page.evaluate(() => caches.keys())).toEqual(['roomstudio-v40']);
+  expect(await page.evaluate(() => caches.keys())).toEqual(['roomstudio-v'+version]);
   return model;
 }
 
@@ -95,8 +95,8 @@ async function installCandidate(page) {
   });
 }
 
-test('RS-012 V0.40 → V0.41 Sketch, geçmiş, model ve çevrimdışı güncelleme', async ({ page, site, context }) => {
-  const model = await openV40(page, site);
+for (const version of [40,41]) test(`RS-012 V0.${version} → V0.42 Sketch, geçmiş, model ve çevrimdışı güncelleme`, async ({ page, site, context }) => {
+  const model = await openPrevious(page, site, version);
   await page.tap('#welcomeNew');
   await page.tap('#wizardNext');
   await page.fill('#roomW', '432');
@@ -112,19 +112,19 @@ test('RS-012 V0.40 → V0.41 Sketch, geçmiş, model ve çevrimdışı güncelle
   await expect(page.locator('#wizard')).toBeVisible();
   await expect(page.locator('#updateNotice')).toBeHidden();
   expect(await page.evaluate(() => [wizardPage, editPoly, editHistory.length])).toEqual([3, draft, 1]);
-  await expect(page.locator('.version')).toHaveText('40');
+  await expect(page.locator('.version')).toHaveText(String(version));
   await page.tap('#wizardCancel');
   await expect(page.locator('#updateNotice')).toBeVisible();
   await offline(site, context);
   await page.tap('#updateApply');
-  await expect(page.locator('.version')).toHaveText('41');
+  await expect(page.locator('.version')).toHaveText('42');
   expect(await page.evaluate(() => state)).toEqual(model);
-  expect(await page.evaluate(() => caches.keys())).toContain('roomstudio-v41');
+  expect(await page.evaluate(() => caches.keys())).toContain('roomstudio-v42');
 });
 
 for (const fault of ['missing', 'mixed']) {
   test('RS-012 kurulum reddi sonrası çalışan V0.40 korunur ' + fault, async ({ page, site, context }) => {
-    const model = await openV40(page, site);
+    const model = await openPrevious(page, site);
     site.current(fault);
     expect(await installCandidate(page)).toBe('redundant');
     expect(await page.evaluate(() => caches.keys())).toEqual(['roomstudio-v40']);
@@ -140,7 +140,7 @@ for (const fault of ['missing', 'mixed']) {
 test('RS-004 manifest ve ilgisiz gezinmeler HTML kaydını değiştirmez', async ({ app, site, context }) => {
   await controlled(app);
   const cachedHTML = () => app.evaluate(async () => {
-    const cache = await caches.open('roomstudio-v41');
+    const cache = await caches.open('roomstudio-v42');
     return (await cache.match('./index.html')).text();
   });
   const original = await cachedHTML();
