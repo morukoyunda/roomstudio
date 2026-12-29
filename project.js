@@ -2,33 +2,87 @@ const MAX_SURFACES = 100;
 const P = ["YZ", "XZ", "XY"];
 const keys = ["offset", "start", "base", "length", "height", "thickness"];
 const MIN_TILE = 0.5;
-const PROJECT_SCHEMA = 1;
-function migrateProject(document) {
+const PROJECT_SCHEMA = 2;
+const ROOM_TYPES = {
+  living: "Salon",
+  lounge: "Oturma odası",
+  bedroom: "Yatak odası",
+  kitchen: "Mutfak",
+  study: "Çalışma odası",
+  bathroom: "Banyo",
+  dining: "Yemek odası",
+  free: "Serbest tasarım",
+};
+const ITEM_TYPES = {
+  sofa: "Koltuk",
+  table: "Masa",
+  chair: "Sandalye",
+  bed: "Yatak",
+  cabinet: "Dolap",
+  shelf: "Kitaplık",
+  rug: "Halı",
+  lamp: "Aydınlatma",
+};
+
+function checkSelections(roomType, items) {
   if (
-    !document ||
-    document.unit !== "cm" ||
-    Object.keys(document).some(
-      (key) => !["unit", "planes", "schemaVersion"].includes(key),
-    )
+    (roomType !== null &&
+      (typeof roomType !== "string" || !Object.hasOwn(ROOM_TYPES, roomType))) ||
+    !Array.isArray(items) ||
+    items.some(
+      (id) => typeof id !== "string" || !Object.hasOwn(ITEM_TYPES, id),
+    ) ||
+    new Set(items).size !== items.length ||
+    (roomType === null && items.length)
+  )
+    throw Error("Desteklenmeyen oda veya eşya seçimi");
+}
+
+// Old projects have no inferred room type. Never discard unfamiliar metadata.
+function migrateProject(data) {
+  const version = Object.hasOwn(data, "schemaVersion") ? data.schemaVersion : 0;
+  const fields = ["unit", "planes", "schemaVersion"];
+  if (version === PROJECT_SCHEMA) fields.push("roomType", "items");
+  if (
+    ![0, 1, PROJECT_SCHEMA].includes(version) ||
+    data.unit !== "cm" ||
+    Object.keys(data).some((key) => !fields.includes(key))
   )
     throw Error("Desteklenmeyen proje");
-  // Version zero is the original unversioned cm file.
-  const version = Object.hasOwn(document, "schemaVersion")
-    ? document.schemaVersion
-    : 0;
-  if (version !== 0 && version !== PROJECT_SCHEMA)
-    throw Error("Bilinmeyen sürüm");
+  const roomType = version === PROJECT_SCHEMA ? data.roomType : null;
+  const items = version === PROJECT_SCHEMA ? data.items : [];
+  checkSelections(roomType, items);
   return {
     schemaVersion: PROJECT_SCHEMA,
     unit: "cm",
-    planes: checkedPlanes(document.planes),
+    roomType,
+    items: [...items],
+    planes: checkedPlanes(data.planes),
   };
 }
+
+function projectState(data) {
+  const { planes, roomType, items } = migrateProject(data);
+  return roomType === null
+    ? planes
+    : { ...planes, schemaVersion: PROJECT_SCHEMA, roomType, items };
+}
+
 function readLocal(raw) {
-  const value = JSON.parse(raw);
-  return Object.hasOwn(value, "planes")
-    ? migrateProject(value).planes
-    : checkedPlanes(value);
+  const data = JSON.parse(raw);
+  if (Object.hasOwn(data, "planes")) return projectState(data);
+  if (!Object.hasOwn(data, "schemaVersion")) return checkedPlanes(data);
+  const { schemaVersion, roomType, items, ...planes } = data;
+  return projectState({ schemaVersion, unit: "cm", roomType, items, planes });
+}
+
+function projectFile(model) {
+  const { schemaVersion, roomType = null, items = [], ...planes } = model;
+  return JSON.stringify(
+    { schemaVersion: PROJECT_SCHEMA, unit: "cm", roomType, items, planes },
+    null,
+    2,
+  );
 }
 function def(p, i) {
   return {
@@ -151,9 +205,3 @@ function checkedPlanes(data) {
   if (!preserved(data, checked)) throw Error("Desteklenmeyen kayıt");
   return checked;
 }
-const projectFile = (model) =>
-  JSON.stringify(
-    { schemaVersion: PROJECT_SCHEMA, unit: "cm", planes: model },
-    null,
-    2,
-  );

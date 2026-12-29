@@ -24,3 +24,10 @@ the separate roomstudio-preview/v42/ path. Read docs/V042.md. Regenerate
 digests after shell changes. Keep B09 and B22 mandatory. Only historical
 B16 has a signature exception. Preserve the legacy plane slot and require
 lossless validation and backup before changing its representation.
+
+## V0.43
+Current work uses feature/v0.43 and roomstudio-preview/v43/. Preserve the
+TEST 41.1 root, TEST 42 v42/ and production V0.40. See docs/V043.md.
+Keep roomType advisory and items as a selection list only. Do not infer
+legacy types or silently change unsupported geometry. All 44 current cases
+per engine are required. Run historical B16 too and report it separately.

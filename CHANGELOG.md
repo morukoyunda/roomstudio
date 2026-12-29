@@ -113,3 +113,8 @@ Ekran dönüşünde sihirbazın üst kayması görünür alana sınırlandı. Ö
 Hızlı dokunma sonrası Geri Al ve Yinele, 0,5 cm zemin dilimleri, sürümlü
 cm JSON, kayıpsız geçiş denetimi, ayrı geometri ve depolama betikleri.
 V0.40 ve V0.41 geçişleri zorunlu. Cache roomstudio-v42. Production beklemede.
+
+## V0.43 preview
+Sekiz oda türü, birleşik şekil ve ölçü adımı, geometriye kayıpsız dönüş,
+isteğe bağlı eşya listesi ve v2 proje belgesi. PWA cache roomstudio-v43.
+B09, B22 ve üç doğrudan sürüm geçişi zorunlu. B16 tarihsel teknik borç.

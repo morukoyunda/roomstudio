@@ -147,3 +147,7 @@ tutarlılığını kontrol eder. İlk kontrolsüz ağ navigasyonu ve eski worker
 ## V0.42 preview
 
 Güncel kapsam ve geri dönüş için [V0.42 teknik kabul](V042.md) belgesini izleyin. Önceki sayılar V0.41 geçmişidir. 41 senaryonun 40 tanesi zorunlu. B09 ve B22 zorunlu, B16 tarihseldir. Production onayı yoktur.
+
+## V0.43 preview
+
+[Güncel dört adım, v2 kayıt sözleşmesi ve kabul planı](V043.md). Önceki sürüm notları tarihseldir. TEST 43 yalnız v43/ altında yayınlanır.

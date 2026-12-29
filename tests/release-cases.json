@@ -29,7 +29,7 @@
   "pwa.spec.js / B15 V0.39 → V0.40 çevrimdışı model": "required",
   "pwa.spec.js / B16 RS-012 V0.39 → V0.40 açık sihirbazı korur": "historical",
   "pwa.spec.js / B19 RS-004 SVG navigasyonundan sonra çevrimdışı başlangıç": "required",
-  "pwa.spec.js / RS-012 V0.40 → V0.42 Sketch, geçmiş, model ve çevrimdışı güncelleme": "required",
+  "pwa.spec.js / RS-012 V0.40 → V0.43 Sketch, geçmiş, model ve çevrimdışı güncelleme": "required",
   "pwa.spec.js / RS-012 kurulum reddi sonrası çalışan V0.40 korunur missing": "required",
   "pwa.spec.js / RS-012 kurulum reddi sonrası çalışan V0.40 korunur mixed": "required",
   "pwa.spec.js / RS-004 manifest ve ilgisiz gezinmeler HTML kaydını değiştirmez": "required",
@@ -37,7 +37,11 @@
   "mobile.spec.js / D03 dönüş ve dokunma 320x568": "required",
   "mobile.spec.js / D03 dönüş ve dokunma 393x852": "required",
   "mobile.spec.js / D03 dönüş ve dokunma 768x1024": "required",
-  "pwa.spec.js / RS-012 V0.41 → V0.42 Sketch, geçmiş, model ve çevrimdışı güncelleme": "required",
+  "pwa.spec.js / RS-012 V0.41 → V0.43 Sketch, geçmiş, model ve çevrimdışı güncelleme": "required",
   "data.spec.js / Şema geçişi özgün veriyi korur": "required",
-  "data.spec.js / Yarım cm zemin JSON ve yerel kayıt": "required"
+  "data.spec.js / Yarım cm zemin JSON ve yerel kayıt": "required",
+  "pwa.spec.js / RS-012 V0.42 → V0.43 Sketch, geçmiş, model ve çevrimdışı güncelleme": "required",
+  "wizard.spec.js / V43 sekiz oda türü ve serbest eşya seçimi": "required",
+  "wizard.spec.js / V43 taslak, geçmiş ve liste çevrimdışı korunur": "required",
+  "wizard.spec.js / V43 v1 içe aktarım ve desteklenmeyen geometri koruması": "required"
 }

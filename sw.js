@@ -1,8 +1,9 @@
-const CACHE = 'roomstudio-v42';
+const CACHE = 'roomstudio-v43';
 const DIGESTS = {
-  "index.html": "18d48b7524b23ae8ba7551cd3d612b86a97be129238dc179208dcc10d170cdcc",
+  "index.html": "b561e1b8b0bea372e66ce67fed9ef7ca6c38b4b8b6b445a07afb2bdc327f534b",
   "geometry.js": "6e05d151ff97fba6d3a2fa53d9a1a7c4c89bd54a935b4f0635da986176a56a3f",
-  "project.js": "771910856d96d79f0079eb7e58371d8bc9bf5f28cb1d0c68f8c4c0d69eda95b4",
+  "wizard.js": "fc49f3220f3276434b732d1cbce40aa0cc72018eb7384646385c5aeb6ef24ad0",
+  "project.js": "29ff57f3efddfd8872113c91c011ce09dbce7c7135d64ec312ef34d89917fc85",
   "storage.js": "97a73c7effc0d8e863f36a2d553a90734ca329b066b2c57f866b7627563eb7f5",
   "history-buttons.js": "6450f8ec40a5c3702aa58a70542abdddb4ddd15e8c732b1b9db30c543b59ab59",
   "manifest.webmanifest": "327d156b8f175848447cb89452bf0f36581fdf9a16d7efc2614c5694d5eb490c",

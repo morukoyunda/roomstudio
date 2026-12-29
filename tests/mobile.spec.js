@@ -66,7 +66,12 @@ for (const [width,height] of [[320,568],[393,852],[768,1024]]) {
         await reachable(next,h);
         if (step>1) {
           await reachable(app.locator('#wizardBack'),h);
-          await fitted(app);
+          if (step < 4) await fitted(app);
+          else {
+            await expect(app.locator('#wizardPreviewWrap')).toBeHidden();
+            await expect(app.locator('#itemChoices')).toBeVisible();
+            await expect(app.locator('#wizardBack')).toHaveText('Odayı düzenle');
+          }
           await expect(app.locator('#roomW')).toHaveValue('410');
         }
         await info.attach(step+'-'+w+'x'+h,{body:await app.screenshot(),contentType:'image/png'});

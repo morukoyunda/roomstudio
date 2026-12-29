@@ -94,3 +94,7 @@ Başlangıçta marka sloganı ve eylem kartları yeterli; tekrarlayan açıklama
 
 ## Güncel ürün yönü
 Yeni dört aşamada geometri yalnız Adım 3'te düzenlenir; son aşama mobilya odaklıdır. Odayı düzenle geri dönüşü ve bağlamsal Discover korunur. Önceki sıcak marka paleti geçerli; tasarım değişiklikleri onay gerektirir.
+
+## V0.43 preview
+
+[Güncel dört adım, v2 kayıt sözleşmesi ve kabul planı](V043.md). Önceki sürüm notları tarihseldir. TEST 43 yalnız v43/ altında yayınlanır.

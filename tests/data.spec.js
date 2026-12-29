@@ -20,7 +20,7 @@ test('B12 cm JSON indirme', async ({ app }) => {
   await app.evaluate(() => $('save').click());
   const file = await download;
   expect(file.suggestedFilename()).toBe('roomstudio.json');
-  expect(JSON.parse(await readFile(await file.path(), 'utf8'))).toEqual({ schemaVersion: 1, unit: 'cm', planes: before });
+  expect(JSON.parse(await readFile(await file.path(), 'utf8'))).toEqual({ schemaVersion: 2, roomType: null, items: [], unit: 'cm', planes: before });
   app.once("dialog", dialog => dialog.accept());
   await app.evaluate(() => { $("clear").click(); });
   expect(await app.evaluate(() => boxes().length)).toBe(0);
@@ -145,7 +145,7 @@ for (const error of ['QuotaExceededError', 'SecurityError']) {
     await expect(page.locator('#storageStatus')).toContainText(
       error === 'SecurityError' ? 'erişilemiyor' : 'Alan dolu');
     await page.click('#storageStatus');
-    expect(JSON.parse(await download(page, '#modelDownload'))).toEqual({ schemaVersion: 1, unit: 'cm', planes: model });
+    expect(JSON.parse(await download(page, '#modelDownload'))).toEqual({ schemaVersion: 2, roomType: null, items: [], unit: 'cm', planes: model });
   });
 }
 

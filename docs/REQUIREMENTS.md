@@ -92,3 +92,7 @@ RS-UX-013: sıcak marka paleti, onaylı illüstrasyon, slogan ve üç bilgi sat�
 
 ## Yeni ürün yönü — henüz uygulanmadı
 Oda türü, birleşik şekil/ölçü, Dynamic Sketch ve mobilya odaklı son aşama. Mevcut oda sınırına geri dönme, mobilya koruma ve çakışma uyarısı zorunlu hedefler. Şema ve kabul kriterleri uygulama öncesi ayrıntılandırılacak. docs/CODEX_HANDOFF.md.
+
+## V0.43 preview
+
+[Güncel dört adım, v2 kayıt sözleşmesi ve kabul planı](V043.md). Önceki sürüm notları tarihseldir. TEST 43 yalnız v43/ altında yayınlanır.
