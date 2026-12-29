@@ -20,8 +20,20 @@ async function fitted(page) {
       Math.abs(path.x+path.width/2-box.x-box.width/2)<2 &&
       Math.abs(path.y+path.height/2-box.y-box.height/2)<2;
   })).toBe(true);
-  await svg.scrollIntoViewIfNeeded();
-  await expect(svg.locator('path').first()).toBeInViewport({ ratio: 0.95 });
+  // Scroll the body, then check actual painted points including the four
+  // extremes. WebKit can report zero intersection for a nested SVG path.
+  await svg.evaluate(el => el.scrollIntoView({ block: 'center' }));
+  await expect.poll(() => svg.evaluate(el => {
+    const r = el.querySelector('path').getBoundingClientRect();
+    for (const x of [r.left+1, r.x+r.width/2, r.right-1]) {
+      for (const y of [r.top+1, r.y+r.height/2, r.bottom-1]) {
+        if (!el.contains(document.elementFromPoint(x,y))) {
+          return JSON.stringify({x,y,rect:r.toJSON(),hit:document.elementFromPoint(x,y)?.id});
+        }
+      }
+    }
+    return 'visible';
+  })).toBe('visible');
 }
 
 for (const [width,height] of [[320,568],[393,852],[768,1024]]) {
