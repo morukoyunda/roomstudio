@@ -6,7 +6,7 @@ function check(report, engine, exit) {
   assert(['chromium','webkit'].includes(engine));
   assert.deepEqual(report.errors, []);
   const remaining = new Set(Object.keys(cases));
-  assert.equal(remaining.size,35);
+  assert.equal(remaining.size,38);
   const rows = [];
   for (const suite of report.suites) {
     assert(!suite.suites?.length, 'Unclassified nested suite');
@@ -33,13 +33,13 @@ function check(report, engine, exit) {
     }
   }
   assert.equal(remaining.size,0,'Missing: '+[...remaining].join(', '));
-  assert.equal(rows.filter(r=>r.category==='required').length,32);
+  assert.equal(rows.filter(r=>r.category==='required').length,35);
   assert.equal(report.stats.skipped,0);
   assert.equal(report.stats.flaky,0);
-  assert.equal(report.stats.expected+report.stats.unexpected,35);
+  assert.equal(report.stats.expected+report.stats.unexpected,38);
   const failures = rows.filter(r=>r.status!=='passed');
   const blocking = failures.filter(r=>r.category==='required'||r.status!=='failed');
-  const summary = ['### '+engine+' — '+(35-failures.length)+'/35',
+  const summary = ['### '+engine+' — '+(38-failures.length)+'/38',
     ...rows.filter(r=>r.category!=='required'||r.status!=='passed')
       .map(r=>'- '+r.category+' · '+r.status+' · '+r.key),
     'B22 / RS-008: V0.42 açık geometri kusuru. B09: fiziksel kabul gerekli.'].join('\n')+'\n';

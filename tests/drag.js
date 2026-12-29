@@ -35,6 +35,8 @@ async function dragAndUndo(app, browserName, steps) {
   await expect.poll(() => app.evaluate(() => editPoly), {
     message: 'Undo did not restore the dragged polygon',
   }).toEqual(initial);
+  await app.tap("#editRedo");
+  await expect.poll(() => app.evaluate(() => editPoly)).toEqual(moved);
 }
 
 module.exports = { dragAndUndo };

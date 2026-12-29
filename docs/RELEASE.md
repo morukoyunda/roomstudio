@@ -57,7 +57,7 @@ Deploy yalnız aynı koşudaki aynı isimli Pages artifact'ini kullanır.
 Onay beklerken main değişirse iş durur. Paket iki gün içinde sona ererse
 tüm doğrulamayı yeni bir koşuda tekrarlayın.
 
-tests/release-cases.json 35 başlığın tam listesidir. 32 zorunlu kontrol
+tests/release-cases.json 38 başlığın tam listesidir. 35 zorunlu kontrol
 iki motorda da geçmelidir. B15 eski verinin korunması nedeniyle zorunludur.
 B16 yalnız 39 → 40 zorla yenilemesini belgeler. B09 tek hareketli CDP
 girdisiyle elde edilen sorundur. WebKit fare yolunu kullanır. Çok hareketli
@@ -74,6 +74,8 @@ report-motor-SHA artifact'inde yedi gün tutulur. Tarayıcı başlamazsa
 ekran görüntüsü üretilemez. Testler yalnız sentetik veri kullanmalıdır.
 
 ## Fiziksel kabul
+
+Her yama için ayrı cihaz testi istemeyin. Aşağıdaki kapsamı önce otomasyonla sınayın. Cihaza özgü kalanlar için docs/TESTING.md içindeki tek beş dakikalık paketi kullanın. Ek süreyi ayrıca gerekçelendirin. Çalıştırılmayan cihaz adımlarını NOT RUN olarak kaydedin.
 
 Cihaz, tarayıcı, işletim sistemi, SHA ve sonucu her satır için kaydedin.
 

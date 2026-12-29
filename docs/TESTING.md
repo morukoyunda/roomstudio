@@ -172,3 +172,65 @@ Dikeyden yataya, sonra dikeye dönün. Planın tekrar okunur ölçekte çizildi�
 iki düğmenin de kaydırmadan tam göründüğünü ve Devam et ile üçüncü adıma
 geçilebildiğini doğrulayın. Geri ile dönüp ölçüleri kontrol edin.
 Fiziksel tekrar testi bekleniyor.
+
+## V0.41 RC — otomasyon öncelikli kabul
+
+Onaylı kapsamda bulunan hatayı düzeltin ve her düzeltmeden sonra ilgili
+regresyon paketini eksiksiz çalıştırın. Gerçek tarayıcı çıktısını, ekran
+görüntülerini ve başarısızlık izlerini inceleyin. Kullanıcıya ara test
+vermeyin. Yalnız teknik engel veya ürün kararı için başvurun.
+
+Her motor için 38 senaryo çalışır. 35 zorunlu testin tümü geçmelidir.
+B09, B16 ve B22 ham raporda kalır. Önceki sayılar tarihsel koşulara aittir.
+Yerelde npm ci ve npx playwright install --with-deps chromium webkit
+sonrasında npm test -- --project=chromium ve npm test -- --project=webkit
+komutlarını ayrı çalıştırın. Her koşunun hemen ardından çıkış koduyla
+node scripts/release-check.js MOTOR KOD komutunu çalıştırın. Raporu
+diğer motor başlamadan saklayın. CI her motoru ayrı işte saklar.
+
+Önizleme deposunun yerel kopyasında ROOMSTUDIO_SITE değişkenini bu
+kopyanın mutlak dizinine ayarlayıp npx playwright test mobile.spec.js
+touch.spec.js --project=chromium komutunu tek satırda çalıştırın.
+Bu testler geçici bir yerel origin kullanır. Genel HTTPS dosya eşitliğini
+preview deposundaki Verify public preview işi ayrıca denetler.
+
+### D01–D10 kapsam eşlemesi
+
+Eski belgede numaralı listenin tamamı bulunmadığından D03 dışındaki
+numaralar mevcut kabul kapsamını izlemek için burada düzenlendi.
+
+| Kabul | Otomatik kanıt | Fiziksel sınır |
+|---|---|---|
+| D01 Açılış | B01, B02, B19 | Safari oturumu |
+| D02 PWA | B14, RS-004 | Ana ekrana kurma ve simgeden açma |
+| D03 Yön | B03, B04 ve üç mobile.spec testi | Gerçek iOS dönüşü ve güvenli kenarlar |
+| D04 Ölçü | B06, daraltılmış visualViewport, 410 × 500 | Sistem klavyesi |
+| D05 Sketch | B08, B09, çok hareketli sürükleme, Snap, dokunarak kenar ekleme ve geçmiş | Parmak hareketi ve zamanlama |
+| D06 Görünüm | B07, B10, 2D ve 3D seçimi | Cihaz GPU performansı |
+| D07 Kayıt | B11–B13, RS-001–003 | Dosyalar ve işletim sistemi kotası |
+| D08 Çevrimdışı | B14, B19, RS-012 | Uçak modunda soğuk açılış |
+| D09 Güncelleme | RS-012 gerçek V0.40 geçişi, eksik ve karışık kaynaklar | iOS güncelleme zamanlaması |
+| D10 Tablet | 768 × 1024 ve tersi, dört adım | iPadOS çoklu görev |
+
+Her ekran profili dört adımı iki yönde sınar. HTML raporunda sekiz PNG
+bulunur. Alt düğmelerin üç ayrı noktasına başka bir katmanın engel
+olmadığını, planın kaydırılarak erişildiğini, ölçeğini ve merkezini ölçer.
+WebKit sürüklemeleri fareyle, dokunma adımları Playwright tap ile çalışır.
+Chromium CDP hareketleri de parmak testi sayılmaz.
+
+### Tek nihai fiziksel paket — en çok 5 dakika
+
+Yapay proje ve ayrı test profili kullanın. Önceki başarılı adımları her
+yamadan sonra istemeyin. Gerçek cihazda yürütülmeyenler NOT RUN kalır.
+
+1. 90 sn — iPhone ana ekran uygulamasında ikinci adımda klavyeyi açıp kapatın.
+   Yatay ve dikey dönüşte düğmeleri, planı ve ölçüleri kontrol edin.
+2. 60 sn — Köşeyi hızlı ve yavaş sürükleyin. Hemen Geri al ve Yinele yapın.
+3. 90 sn — Odayı tamamlayın. Uçak modunda kapatıp simgeden açın.
+   Kayıtlı odayı kontrol edip bağlantıyı geri açın.
+4. 60 sn — iPad Safari'de Sketch açıkken yönü ve pencere genişliğini
+   değiştirin. Düğmeler ve plan erişilebilir kalmalı.
+
+Sürüm, cihaz, işletim sistemi ve sapmaları tek seferde kaydedin.
+Gerçek iOS sürüm yükseltmesi ayrı iki paket ve sistemin güncelleme
+döngüsünü gerektirir. Tek sürümlü preview üzerinde zorlamayın.

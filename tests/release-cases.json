@@ -33,5 +33,8 @@
   "pwa.spec.js / RS-012 kurulum reddi sonrası çalışan V0.40 korunur missing": "required",
   "pwa.spec.js / RS-012 kurulum reddi sonrası çalışan V0.40 korunur mixed": "required",
   "pwa.spec.js / RS-004 manifest ve ilgisiz gezinmeler HTML kaydını değiştirmez": "required",
-  "touch.spec.js / Birden fazla dokunma hareketi sonrası hemen Geri Al": "required"
+  "touch.spec.js / Birden fazla dokunma hareketi sonrası hemen Geri Al": "required",
+  "mobile.spec.js / D03 dönüş ve dokunma 320x568": "required",
+  "mobile.spec.js / D03 dönüş ve dokunma 393x852": "required",
+  "mobile.spec.js / D03 dönüş ve dokunma 768x1024": "required"
 }

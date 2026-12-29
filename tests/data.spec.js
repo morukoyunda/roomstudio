@@ -21,6 +21,11 @@ test('B12 cm JSON indirme', async ({ app }) => {
   const file = await download;
   expect(file.suggestedFilename()).toBe('roomstudio.json');
   expect(JSON.parse(await readFile(await file.path(), 'utf8'))).toEqual({ unit: 'cm', planes: before });
+  app.once("dialog", dialog => dialog.accept());
+  await app.evaluate(() => { $("clear").click(); });
+  expect(await app.evaluate(() => boxes().length)).toBe(0);
+  await app.setInputFiles("#file",{name:"roundtrip.json",mimeType:"application/json",buffer:await readFile(await file.path())});
+  await expect.poll(() => app.evaluate(() => state)).toEqual(before);
 });
 
 test('B13 eski JSON açılı ve bağlantılı duvarları korur', async ({ app }) => {

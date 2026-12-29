@@ -35,5 +35,5 @@ No merge, deployment or V0.41-C work without new owner approval.
 Read docs/RELEASE.md before any merge or deployment. Legacy main/root
 publishing was still active at inspection. No administrator settings changed.
 The workflow checks both official Playwright engines against one Pages artifact.
-Use tests/release-cases.json and docs/TESTING.md for the full 35-case policy.
+Use tests/release-cases.json and docs/TESTING.md for the full 38-case policy.
 Owner approval, physical acceptance and a documented decision on B22 remain open.
