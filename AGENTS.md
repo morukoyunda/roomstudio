@@ -38,3 +38,8 @@ roomstudio-preview/v43-1/ and review431/ for synthetic screenshots.
 Read docs/V0431.md. Model 01 is step 4. Only step 3 edits geometry.
 Never enable re-edit of legacy surfaces without matching the full regenerated
 model. Keep the 49 mandatory checks plus historical B16 per engine.
+
+## V0.43.2 preview
+Read docs/V0432.md. Keep Model 01 styles scoped to the workspace and use
+theme.css for display colors. Preserve the 52 mandatory cases and separate
+historical B16 per engine. B15 remains mandatory. Preserve v43-1/ and review431/.

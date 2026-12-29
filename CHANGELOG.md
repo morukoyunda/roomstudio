@@ -123,3 +123,7 @@ B09, B22 ve üç doğrudan sürüm geçişi zorunlu. B16 tarihsel teknik borç.
 Merkezi renkler, sekiz izometrik oda, sadeleştirilmiş plan araçları,
 doğrudan Model 01, oda önerileri ve tüm eşya listesi. V3 belgelerinde
 sınır ve düzenleme geçmişi. Cache roomstudio-v43.1.
+
+## V0.43.2 · TEST
+Model 01 araçları tek satıra toplandı. Ana işlemler modelin altına alındı.
+WebGL görünümü sıcak palete geçti. [Test ve geri dönüş](docs/V0432.md)

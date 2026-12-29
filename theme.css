@@ -402,3 +402,146 @@ input:focus-visible {
  #itemChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
  #itemChoices label{padding:5px;min-height:44px;font-size:12px}
 }
+
+/* Model 01 only. The canvas is transparent where WebGL draws no surfaces. */
+:root {
+  --model-grid: #e8d7c5;
+  --model-wall: #ffebcd;
+  --model-edge: #80604c;
+  --model-x: #a54c35;
+  --model-z: #355e89;
+}
+body:has(#appWorkspace:not([hidden])) #appHeader {display:none}
+#appWorkspace:not([hidden]) {
+  max-width:none;
+  height:100vh;
+  height:100dvh;
+  padding:0;
+  margin:0;
+}
+#appWorkspace .workspace {
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  border:0;
+  border-radius:0;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:var(--paper);
+  overflow:hidden;
+}
+.modelBar {
+  position:relative;
+  display:flex;
+  flex:none;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 14px;
+  gap:8px;
+  background:var(--paper);
+  z-index:3;
+}
+.modelBar button,#appWorkspace .model-tools button {
+  min-width:44px;
+  min-height:44px;
+  font-weight:650;
+  touch-action:manipulation;
+}
+.modelName {color:var(--deep);font-size:17px;font-weight:700;letter-spacing:-.4px}
+.modelName small {margin-left:5px;font-size:12px;color:var(--wood)}
+.modelBar .modelIcon {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:none;
+  padding:0;
+  background:var(--cream);
+  color:var(--deep);
+  border:1px solid var(--sand);
+}
+.modelIcon svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.modelIcon[aria-pressed=false] .shrink,.modelIcon[aria-pressed=true] .enlarge {display:none}
+.modelBar button[aria-expanded=true],.modelBar #expand[aria-pressed=true]{color:white;background:var(--deep)}
+#appWorkspace .modelBar .view-tabs {
+  display:flex;
+  gap:2px;
+  margin:0 auto;
+  padding:3px;
+  border-radius:15px;
+  background:var(--leaf);
+}
+#appWorkspace .modelBar .view-tabs button {
+  flex:1 0 auto;
+  border:none;
+  border-radius:12px;
+  padding:0 16px;
+  font-size:14px;
+  color:var(--deep);
+  background:transparent;
+}
+#appWorkspace .modelBar .view-tabs button.active {color:white;background:var(--petrol);box-shadow:0 2px 4px #29484322}
+.modelBar #projectMenuPanel {
+  position:absolute;
+  top:calc(100% - 4px);
+  left:8px;
+  display:grid;
+  grid-template-columns:1fr;
+  width:204px;
+  max-height:calc(100dvh - 85px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:auto;
+  background:var(--paper);
+  padding:7px;
+  border:1px solid var(--sand);
+  border-radius:16px;
+  box-shadow:0 10px 26px #63432830;
+  gap:3px;
+}
+.modelBar #projectMenuPanel button {font-size:14px;text-align:left;padding:0 14px;border:0}
+.modelBar #projectMenuPanel button:hover {background:var(--leaf)}
+#appWorkspace .workspace .viewport {
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+  background:linear-gradient(160deg,var(--paper),var(--cream) 45%,var(--sand) 84%,var(--peach));
+  border-block:1px solid var(--sand);
+}
+body #appWorkspace .workspace .viewport #iso {display:block;background:transparent;width:100%;height:100%;min-height:0}
+#appWorkspace .workspace #plan {height:100%;min-height:0!important;overflow:auto}
+#appWorkspace .workspace #planImage {width:100%;height:100%!important;min-height:0!important;object-fit:contain}
+#appWorkspace .viewport #gizmo {
+  background:#fffaf3dc;
+  border:1px solid var(--sand);
+  border-radius:50%;
+  width:clamp(72px,11vmin,106px);
+  height:auto;
+  aspect-ratio:1;
+}
+#appWorkspace #webglStatus {color:var(--wood);font:700 11px system-ui;letter-spacing:1px}
+#appWorkspace .status {background:var(--paper);font-size:11px;padding:5px 14px 0;color:var(--muted)}
+#appWorkspace .workspace .model-tools {
+  flex:none;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,340px));
+  justify-content:center;
+  background:var(--paper);
+  gap:10px;
+  padding:10px 12px;
+}
+#appWorkspace .model-tools button {padding:8px;font-size:14px;line-height:1.25}
+.focus-mode #appWorkspace .model-tools,.focus-mode #appWorkspace .status {display:none!important}
+@media(min-width:600px){#appWorkspace #webglStatus{display:none}}
+@media(max-width:599px){
+  .modelName,#appWorkspace .status{display:none}
+  .modelBar {gap:5px;padding:5px 8px}
+  #appWorkspace .modelBar .view-tabs button {font-size:13px;padding:0 10px}
+}
+@media(max-width:360px){
+  .modelBar {gap:3px;padding:4px}
+  #appWorkspace .modelBar .view-tabs button {font-size:12px;padding:0 6px}
+  #appWorkspace .model-tools button {font-size:13px}
+}
+@media(max-height:520px){
+  #appWorkspace .status {display:none}
+  .modelBar {padding:2px 8px}
+  #appWorkspace .workspace .model-tools {padding:5px 10px}
+}

@@ -45,8 +45,8 @@ const test = base.extend({
           expect(code).toBe('ECONNREFUSED');
         },
         previous(version = 39) {
-          const revision = version === 43 ? "17b35d0cf8320bedb64ca5f3e36ce0249dd6626d" : version === 42 ? "f26f61545ac6c7da34842f19466b326e8c92db44" : version === 39 ? old : version === 41 ? "63fea1d0a2c1fcfdbe533fd64c73d91752b36184" : v40;
-          legacy = Object.fromEntries((version === 43 ? ["index.html","sw.js","geometry.js","history-buttons.js","storage.js","project.js","wizard.js","manifest.webmanifest"] : version === 42 ? ["index.html","sw.js","geometry.js","history-buttons.js","storage.js","project.js","manifest.webmanifest"] : ["index.html","sw.js","manifest.webmanifest"]).map(file =>
+          const revision = version === '43.1' ? '113b10fa7f58a7f543a7883120b75ff074b1290f' : version === 43 ? "17b35d0cf8320bedb64ca5f3e36ce0249dd6626d" : version === 42 ? "f26f61545ac6c7da34842f19466b326e8c92db44" : version === 39 ? old : version === 41 ? "63fea1d0a2c1fcfdbe533fd64c73d91752b36184" : v40;
+          legacy = Object.fromEntries((version === '43.1' ? ['index.html','sw.js','geometry.js','history-buttons.js','storage.js','project.js','wizard.js','manifest.webmanifest','theme.css','rooms.webp'] : version === 43 ? ["index.html","sw.js","geometry.js","history-buttons.js","storage.js","project.js","wizard.js","manifest.webmanifest"] : version === 42 ? ["index.html","sw.js","geometry.js","history-buttons.js","storage.js","project.js","manifest.webmanifest"] : ["index.html","sw.js","manifest.webmanifest"]).map(file =>
             [file, execFileSync('git', ['show', revision + ':' + file])]));
         },
         current(simulate) { legacy = undefined; fault = simulate; },
