@@ -1,6 +1,6 @@
 const CACHE = 'roomstudio-v41';
 const DIGESTS = {
-  "index.html": "012510c4a8810ec823b00bb24373eedcbaf0e1cd2fc28eb781491a81a5906fe6",
+  "index.html": "5418a63b2c69567cbb3041a4ac8440bc85a274cbe48a62806ffb02debe0e7c1c",
   "manifest.webmanifest": "327d156b8f175848447cb89452bf0f36581fdf9a16d7efc2614c5694d5eb490c",
   "icon.svg": "8ae7337081cf5583ef4de4157841909f2c564874ea9c84cf477fd3758c52103b",
   "roomstudio-hero-v36.webp": "dccaf19f6cf0d7d656038b11a575d102998af7fe62f39cbdf3ce62dde492e943",

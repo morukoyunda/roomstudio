@@ -256,7 +256,7 @@ header{background:#fff9f0;border-bottom:1px solid #dedbcf}.brand small,.version{
 @media(max-width:760px){#appWorkspace{padding:9px}.focus-mode #appWorkspace{padding:0}.workspace-top{gap:6px;align-items:flex-start}.workspace-top .workspace-actions{gap:4px}.workspace-top .workspace-actions button{min-height:44px;padding:5px 7px;font-size:11px}.workspace-top h2{font-size:17px}#projectMenu{min-width:44px}#iso{height:clamp(340px,58dvh,660px)}.focus-mode #iso{height:100%}}
 /* V0.40: visual viewport, persistent action footer and compact layout */
 #wizard,#intro,#discover{top:var(--rs-vtop,0px);bottom:auto;height:100vh;height:100dvh;height:var(--rs-vheight,100dvh);max-height:none;left:0;right:0;overflow:auto;-webkit-overflow-scrolling:touch}
-#wizard:not(.sketch-full){padding:8px;display:flex;flex-direction:column}
+#wizard:not(.sketch-full){max-height:calc(100% - var(--rs-vtop,0px));max-height:calc(100dvh - var(--rs-vtop,0px));padding:8px;display:flex;flex-direction:column}
 #wizard:not(.sketch-full) .wizard-card{display:flex;flex-direction:column;width:100%;max-width:680px;height:100%;min-height:0;overflow:hidden;margin:0 auto;padding:0}
 #wizardBody{flex:1;min-height:0;overflow:auto;padding:14px;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 #wizard:not(.sketch-full) .wizard-actions{flex:none;position:relative;margin:0;padding:10px 14px max(10px,env(safe-area-inset-bottom,0px));background:#fff9f0;border-top:1px solid #d7d8c9;z-index:2}
@@ -721,8 +721,29 @@ sketchSvg.addEventListener('touchmove',e=>{if(!editDrag)return;let t=Array.from(
 for(let type of ['touchend','touchcancel'])sketchSvg.addEventListener(type,e=>{if(editDrag&&Array.from(e.changedTouches).some(t=>t.identifier===editDrag.pointer))endSketchDrag(type==='touchend')},{passive:false});
 sketchSvg.addEventListener('click',e=>{if(!editDrag&&wizardPage===3&&e.target?.dataset?.edge!==undefined)sketchPointerDown(e)});
 }
-function syncVisualViewport(){let v=window.visualViewport,height=Math.round(v?.height||window.innerHeight||document.documentElement?.clientHeight||0),top=Math.round(v?.offsetTop||0);if(height>0){document.documentElement?.style?.setProperty('--rs-vheight',height+'px');document.documentElement?.style?.setProperty('--rs-vtop',top+'px')}}
-function viewportChanged(){syncVisualViewport();if(wizardPage===3&&!$('wizard').hidden&&!editDrag){try{previewRoom(readRoomSpec())}catch(_){}}}
+function syncVisualViewport(){
+  const root=document.documentElement,v=window.visualViewport;
+  const layout=root.clientHeight||window.innerHeight||v?.height;
+  if(!layout)return;
+  const height=Math.min(layout,Math.round(v?.height||layout));
+  // During rotation iOS can report a previous offset with the new height.
+  const top=Math.max(0,Math.min(layout-height,Math.round(v?.offsetTop||0)));
+  root.style.setProperty('--rs-vheight',height+'px');
+  root.style.setProperty('--rs-vtop',top+'px');
+}
+function viewportChanged(){
+  syncVisualViewport();
+  if(wizardPage>1&&!$('wizard').hidden&&!editDrag){
+    try{previewRoom(readRoomSpec())}catch(_){}
+  }
+}
+let rotationTimer;
+window.addEventListener('orientationchange',()=>{
+  requestAnimationFrame(viewportChanged);
+  clearTimeout(rotationTimer);
+  rotationTimer=setTimeout(viewportChanged,350);
+});
+window.addEventListener('pageshow',viewportChanged);
 syncVisualViewport();window.visualViewport?.addEventListener('resize',viewportChanged);window.visualViewport?.addEventListener('scroll',viewportChanged);
 window.addEventListener('resize',viewportChanged);
 if(window.ResizeObserver)new ResizeObserver(viewportChanged).observe(sketchSvg);

@@ -104,3 +104,7 @@ Korumalı yerel yükleme, kurtarma ve dışa aktarma, sekmeler arası yazma
 denetimi, hata uyarıları, değişmeyen kayıtların atlanması ve dinamik onarım
 sayısı eklendi. roomstudio-v41 içerik doğrulamalı uygulama kabuğuna geçti.
 B09, tarihsel B16 ve V0.42 kapsamındaki B22 açık. JSON biçimi değişmedi.
+
+### V0.41 RC — D03
+
+Ekran dönüşünde sihirbazın üst kayması görünür alana sınırlandı. Ölçü ve onay adımlarında plan ölçeği ekran değişince yeniden hesaplanıyor.

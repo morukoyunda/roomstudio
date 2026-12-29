@@ -25,6 +25,29 @@ for (const [id, width, height] of [['B03', 375, 667], ['B04', 667, 375]]) {
     const next = app.locator('#wizardNext');
     for (let i = 1; i <= 4; i++) {
       expect(await app.evaluate(() => wizardPage)).toBe(i);
+      if (i === 2 && id === 'B03') {
+        const plan = app.locator('#wizardPreview path').first();
+        for (const size of [{ width: height, height: width }, { width, height }]) {
+          await app.setViewportSize(size);
+          await expect.poll(() => app.locator("#wizardPreview").evaluate(svg =>
+            Math.abs(svg.viewBox.baseVal.width - svg.getBoundingClientRect().width))).toBeLessThan(1);
+          await expect.poll(async () => (await plan.boundingBox()).height).toBeGreaterThan(size.height * 0.16);
+          await expect(next).toBeInViewport({ ratio: 1 });
+        }
+        // Simulate an inconsistent iOS offset after returning to portrait.
+        await app.evaluate(() => {
+          Object.defineProperty(visualViewport, 'offsetTop', { configurable: true, value: 96 });
+          visualViewport.dispatchEvent(new Event('scroll'));
+        });
+        for (const button of [app.locator('#wizardBack'), next]) {
+          await expect(button).toBeInViewport({ ratio: 1 });
+          await button.tap({ trial: true });
+        }
+        await app.evaluate(() => {
+          delete visualViewport.offsetTop;
+          visualViewport.dispatchEvent(new Event('scroll'));
+        });
+      }
       await expect(next).toBeInViewport({ ratio: 1 });
       await next.tap();
     }

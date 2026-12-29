@@ -158,3 +158,17 @@ kontrolde ilk denemede hızlı CDP örnekleriyle Geri Al başarısız oldu.
 Sonraki örnekler arasına 40 ms kondu. Son hareket ile Geri Al arasında
 ek bekleme yoktur. Aynı koordinatları ve gerçek geri almayı doğrulayan
 kontrol yerel Chromium'da 10/10 geçti. Gerçek cihaz kabulü hâlâ gerekir.
+
+### D03 — iPhone ana ekran uygulamasında yön değişimi
+
+B03 aynı sihirbaz oturumunda ikinci adımı 375×667 → 667×375 → 375×667
+olarak döndürür. SVG genişliğini, çizimin boyunu ve alt düğmeleri denetler.
+Tam yüksekliğe eklenen 96 px üst kayma yapay bir hata girdisidir.
+Eski Chromium koşusunda bu girdide Geri düğmesi ekran dışına çıktı.
+Fiziksel iOS ölçümleri alınmadı.
+
+Cihazda TEST 41.1 sürümünde 400 × 500 cm ile ikinci adımı açın.
+Dikeyden yataya, sonra dikeye dönün. Planın tekrar okunur ölçekte çizildiğini,
+iki düğmenin de kaydırmadan tam göründüğünü ve Devam et ile üçüncü adıma
+geçilebildiğini doğrulayın. Geri ile dönüp ölçüleri kontrol edin.
+Fiziksel tekrar testi bekleniyor.
