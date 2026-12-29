@@ -154,7 +154,7 @@ test('RS-001 bozuk kayıt varken yeni oda ve kurtarma erişilebilir', async ({ a
   await app.reload();
   await app.tap('#welcomeNew');
   await expect(app.locator('#storageStatus')).toBeHidden();
-  for (let i = 0; i < 4; i++) await app.tap('#wizardNext');
+  for (let i = 0; i < 3; i++) await app.tap('#wizardNext');
   await app.tap('#storageStatus');
   expect(JSON.parse(await download(app, '#modelDownload')).planes.XY).toHaveLength(1);
   expect(await download(app, '#originalDownload')).toBe('{broken');

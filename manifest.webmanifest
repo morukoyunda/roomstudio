@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fcf0df",
-  "theme_color": "#fcf0df",
+  "background_color": "#fbf2e5",
+  "theme_color": "#fbf2e5",
   "icons": [
     {
       "src": "roomstudio-icon-v6-192.png",

@@ -31,3 +31,10 @@ TEST 41.1 root, TEST 42 v42/ and production V0.40. See docs/V043.md.
 Keep roomType advisory and items as a selection list only. Do not infer
 legacy types or silently change unsupported geometry. All 44 current cases
 per engine are required. Run historical B16 too and report it separately.
+
+## V0.43.1 preview
+Keep production main and previous previews intact. Use feature/v0.43.1,
+roomstudio-preview/v43-1/ and review431/ for synthetic screenshots.
+Read docs/V0431.md. Model 01 is step 4. Only step 3 edits geometry.
+Never enable re-edit of legacy surfaces without matching the full regenerated
+model. Keep the 49 mandatory checks plus historical B16 per engine.

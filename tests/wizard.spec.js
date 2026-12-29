@@ -14,7 +14,7 @@ test("V43 sekiz oda türü ve serbest eşya seçimi", async ({ app }) => {
     "Serbest tasarım",
   ];
   await expect(app.locator("#roomTypes button span")).toHaveText(names);
-  await expect(app.locator("#roomTypes svg")).toHaveCount(8);
+  await expect(app.locator("#roomTypes .roomArt")).toHaveCount(8);
   for (const name of names) {
     await app.getByRole("button", { name, exact: true }).tap();
     await expect(app.locator("#roomTypes [aria-pressed=true]")).toHaveText(
@@ -36,8 +36,11 @@ test("V43 sekiz oda türü ve serbest eşya seçimi", async ({ app }) => {
   await next(app);
   expect(await app.evaluate(() => editPoly.length)).toBe(6);
   await next(app);
+  await app.tap("#propertiesTool");
+  await expect(app.locator("input[value=bed]")).toHaveCount(0);
+  await app.tap("#allItems");
   await app.tap("input[value=bed]");
-  await next(app);
+  await app.tap("#closeItems");
   await app.evaluate(() => writes);
   await app.reload();
   expect(await app.evaluate(() => [state.roomType, state.items])).toEqual([
@@ -72,18 +75,27 @@ test("V43 taslak, geçmiş ve liste çevrimdışı korunur", async ({
     "wizardPreviewWrap",
     "wizardShapes",
     "roomEditor",
-    "appWorkspace",
+    "createTool",
+    "deleteTool",
+    "menuFloor",
+    "moveTool",
+    "rotateTool",
+    "objectProperties",
   ])
     await expect(app.locator("#" + id)).toBeHidden();
+  await expect(app.locator("#appWorkspace")).toBeVisible();
+  await app.tap("#propertiesTool");
   await app.tap("input[value=table]");
-  await app.getByRole("button", { name: "Odayı düzenle" }).tap();
+  await app.tap("#closeItems");
+  await app.getByRole("button", { name: "Odayı tekrar düzenle" }).tap();
   expect(await app.evaluate(() => [editPoly, editHistory])).toEqual(draft);
   await app.tap("#editUndo");
   expect(await app.evaluate(() => editPoly[1][1])).toBe(0);
   await app.tap("#editRedo");
   await next(app);
+  await app.tap("#propertiesTool");
   await expect(app.locator("input[value=table]")).toBeChecked();
-  await next(app);
+  await app.tap("#closeItems");
   const model = await app.evaluate(async () => {
     await writes;
     return state;
@@ -92,6 +104,11 @@ test("V43 taslak, geçmiş ve liste çevrimdışı korunur", async ({
   expect(model.roomType).toBe("study");
   expect(model.items).toEqual(["table"]);
   await app.reload();
+  expect(await app.evaluate(() => state)).toEqual(model);
+  await app.tap("#welcomeContinue");
+  await app.tap("#returnRoom");
+  expect(await app.evaluate(() => [editPoly, editHistory])).toEqual(draft);
+  await next(app);
   expect(await app.evaluate(() => state)).toEqual(model);
   expect(
     await app.evaluate(() => projectState(JSON.parse(projectFile(state)))),
@@ -137,5 +154,129 @@ test("V43 v1 içe aktarım ve desteklenmeyen geometri koruması", async ({
   expect(await app.evaluate(() => state)).toEqual(file.planes);
   expect(await app.evaluate(() => localStorage.getItem(PROJECT_KEY))).toBe(
     original,
+  );
+});
+
+test("R02 çevrimdışı sekiz farklı illüstrasyon", async ({ app, site }) => {
+  await app.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await site.disconnect();
+  await app.reload();
+  await app.tap("#welcomeNew");
+  const offsets = await app.evaluate(async () => {
+    const img = new Image();
+    img.src = "./rooms.webp";
+    await img.decode();
+    return [...document.querySelectorAll(".roomArt")].map((el) => {
+      const style = getComputedStyle(el);
+      if (!style.backgroundImage.includes("rooms.webp") || el.clientWidth < 60)
+        throw Error("Görsel yüklenmedi");
+      return style.backgroundPosition;
+    });
+  });
+  expect(new Set(offsets).size).toBe(8);
+});
+
+test("R03 girinti korunur, otomatik sığdırma ve araçlar", async ({ app }) => {
+  await app.tap("#welcomeNew");
+  await next(app);
+  await next(app);
+  await expect(app.locator("#sketchFit,#editColumn")).toHaveCount(0);
+  const before = await app.evaluate(() => editPoly);
+  await app.evaluate(() => {
+    editPick = { kind: "edge", i: 0 };
+    renderEditor();
+  });
+  await app.tap("#sketchTools");
+  await app.tap("#editRecess");
+  await app.tap("#editApply");
+  const after = await app.evaluate(() => editPoly);
+  expect(after.length).toBe(before.length + 4);
+  expect(
+    await app.evaluate(() => polyArea(editPoly) < polyArea(editBase)),
+  ).toBe(true);
+  await app.tap("#editUndo");
+  expect(await app.evaluate(() => editPoly)).toEqual(before);
+  await app.tap("#editRedo");
+  expect(await app.evaluate(() => editPoly)).toEqual(after);
+});
+
+test("R04 v2 oda, öneriler, tüm liste ve v3 JSON geçmişi", async ({ app }) => {
+  const legacy = await app.evaluate(() => ({
+    schemaVersion: 2,
+    unit: "cm",
+    roomType: "kitchen",
+    items: ["bed", "table"],
+    planes: roomModel(roomSpec("u", 500, 400, 280, 10, 120, 100)),
+  }));
+  const load = (data) =>
+    app.setInputFiles("#file", {
+      name: "room.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(data)),
+    });
+  await load(legacy);
+  await expect(app.locator("#returnRoom")).toBeVisible();
+  await app.tap("#propertiesTool");
+  await expect(app.locator("#chosen")).toContainText("Yatak");
+  await expect(app.locator("input[value=table]")).toBeChecked();
+  await app.tap("#allItems");
+  await expect(app.locator("#itemChoices input")).toHaveCount(8);
+  await expect(app.locator("input[value=bed]")).toBeChecked();
+  await app.tap("input[value=lamp]");
+  await app.tap("#closeItems");
+  await app.evaluate(() => writes);
+  const raw = await app.evaluate(() => storedRaw);
+  await app.tap("#returnRoom");
+  expect(
+    await app.evaluate(() => [wizardPage, wizardShape, editPoly.length]),
+  ).toEqual([3, "u", 8]);
+  await app.evaluate(() => {
+    editPick = { kind: "edge", i: 0 };
+    insertPoint();
+  });
+  await app.tap("#editUndo");
+  await next(app);
+  await app.evaluate(() => writes);
+  expect(
+    await app.evaluate(() =>
+      backupKeys().some((k) => localStorage.getItem(k) === storedRaw),
+    ),
+  ).toBe(false);
+  expect(
+    await app.evaluate(
+      (raw) => backupKeys().some((k) => localStorage.getItem(k) === raw),
+      raw,
+    ),
+  ).toBe(true);
+  const file = await app.evaluate(() => JSON.parse(projectFile(state)));
+  expect(file.planes).toEqual(legacy.planes);
+  expect(file.schemaVersion).toBe(3);
+  expect(file.items).toEqual(["bed", "table", "lamp"]);
+  expect(file.sketch.redo).toHaveLength(1);
+  app.once("dialog", (d) => d.accept());
+  await load(file);
+  await app.tap("#returnRoom");
+  await app.tap("#editRedo");
+  expect(await app.evaluate(() => editPoly.length)).toBe(9);
+  await next(app);
+  expect(await app.evaluate(() => state.items)).toEqual(file.items);
+});
+
+test("R04 kayıt ile eşleşmeyen plan reddedilir", async ({ app }) => {
+  await app.tap("#welcomeNew");
+  await next(app);
+  await next(app);
+  await next(app);
+  await app.evaluate(() => writes);
+  const before = await app.evaluate(() => storedRaw);
+  await expect(
+    app.evaluate(() => {
+      const f = JSON.parse(projectFile(state));
+      f.sketch.poly[1][0] += 10;
+      return projectState(f);
+    }),
+  ).rejects.toThrow(/eşleşmiyor/);
+  expect(await app.evaluate(() => localStorage.getItem(PROJECT_KEY))).toBe(
+    before,
   );
 });

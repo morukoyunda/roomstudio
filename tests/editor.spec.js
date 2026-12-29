@@ -25,6 +25,13 @@ for (const [id, width, height] of [['B03', 375, 667], ['B04', 667, 375]]) {
     const next = app.locator('#wizardNext');
     for (let i = 1; i <= 4; i++) {
       expect(await app.evaluate(() => wizardPage)).toBe(i);
+      if(i===4){
+        await expect(app.locator('#propertiesTool')).toBeInViewport({ratio:1});
+        await app.tap('#propertiesTool');
+        await expect(app.locator('#itemsPanel')).toBeVisible();
+        await app.tap('#closeItems');
+        continue;
+      }
       if (i === 2 && id === 'B03') {
         const plan = app.locator('#wizardPreview path').first();
         for (const size of [{ width: height, height: width }, { width, height }]) {
@@ -75,7 +82,7 @@ test('B06 ölçü düzeltildiğinde devam', async ({ app }) => {
 
 test('B07 dört duvar ve zemin', async ({ app }) => {
   await app.setViewportSize({ width: 412, height: 915 });
-  await stage(app, 5);
+  await stage(app, 4);
   expect(await app.evaluate(() => [state.XZ.length + state.YZ.length, state.XY.length])).toEqual([4, 1]);
 });
 
@@ -105,7 +112,7 @@ test('B10 WebGL yoksa 2D plan', async ({ page, site }) => {
   });
   await page.goto(site.url);
   await page.tap('#introSkip');
-  await stage(page, 5);
+  await stage(page, 4);
   expect(await page.evaluate(() => [currentView, boxes().length])).toEqual(['plan', 5]);
 });
 

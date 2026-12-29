@@ -66,10 +66,11 @@ function saveChanged() {
             return;
           }
           if (snapshot !== savedModel) {
-            // Keep the old slot readable by V0.40. Back up before normalizing a legacy record.
+            // Back up the original before normalization or adding an editable boundary.
             if (
               storedRaw !== null &&
-              JSON.stringify(JSON.parse(storedRaw)) !== savedModel
+              (JSON.stringify(JSON.parse(storedRaw)) !== savedModel ||
+                (JSON.parse(snapshot).sketch && !JSON.parse(savedModel).sketch))
             ) {
               localStorage.setItem(
                 BACKUP_PREFIX + crypto.randomUUID(),

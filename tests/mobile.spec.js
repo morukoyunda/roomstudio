@@ -63,19 +63,23 @@ for (const [width,height] of [[320,568],[393,852],[768,1024]]) {
       for (const [w,h] of [[height,width],[width,height]]) {
         await app.setViewportSize({width:w,height:h});
         await app.evaluate(() => window.dispatchEvent(new Event('orientationchange')));
-        await reachable(next,h);
+        await reachable(step===4?app.locator('#propertiesTool'):next,h);
         if (step>1) {
-          await reachable(app.locator('#wizardBack'),h);
+          await reachable(app.locator(step===4?'#returnRoom':'#wizardBack'),h);
           if (step < 4) await fitted(app);
           else {
             await expect(app.locator('#wizardPreviewWrap')).toBeHidden();
+            await app.tap('#propertiesTool');
+            await reachable(app.locator('#closeItems'),h);
+            await reachable(app.locator('#allItems'),h);
             await expect(app.locator('#itemChoices')).toBeVisible();
-            await expect(app.locator('#wizardBack')).toHaveText('Odayı düzenle');
+            await app.tap('#closeItems');
+            await expect(app.locator('#returnRoom')).toHaveText('Odayı tekrar düzenle');
           }
           await expect(app.locator('#roomW')).toHaveValue('410');
         }
         await info.attach(step+'-'+w+'x'+h,{body:await app.screenshot(),contentType:'image/png'});
-        await reachable(next,h);
+        await reachable(step===4?app.locator('#propertiesTool'):next,h);
       }
       if (step===3) {
         const original = await app.evaluate(() => editPoly);
@@ -93,7 +97,7 @@ for (const [width,height] of [[320,568],[393,852],[768,1024]]) {
         expect(await app.evaluate(() => editPoly)).toEqual(changed);
         await app.tap('#editUndo');
       }
-      await next.tap();
+      if(step<4) await next.tap();
     }
     await expect(app.locator('#appWorkspace')).toBeVisible();
     await app.tap('#viewPlan');

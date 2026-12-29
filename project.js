@@ -2,7 +2,7 @@ const MAX_SURFACES = 100;
 const P = ["YZ", "XZ", "XY"];
 const keys = ["offset", "start", "base", "length", "height", "thickness"];
 const MIN_TILE = 0.5;
-const PROJECT_SCHEMA = 2;
+const PROJECT_SCHEMA = 3;
 const ROOM_TYPES = {
   living: "Salon",
   lounge: "Oturma odası",
@@ -32,54 +32,169 @@ function checkSelections(roomType, items) {
     items.some(
       (id) => typeof id !== "string" || !Object.hasOwn(ITEM_TYPES, id),
     ) ||
-    new Set(items).size !== items.length ||
-    (roomType === null && items.length)
+    new Set(items).size !== items.length
   )
     throw Error("Desteklenmeyen oda veya eşya seçimi");
 }
 
-// Old projects have no inferred room type. Never discard unfamiliar metadata.
+// Retain the last approved boundary independently of the generated surfaces.
+function matchesModel(a, b) {
+  const equal = (x, y) => {
+    if (x === y) return true;
+    if (typeof x === "number" && typeof y === "number")
+      return Math.abs(x - y) < 1e-8;
+    return (
+      !!x &&
+      !!y &&
+      typeof x === "object" &&
+      typeof y === "object" &&
+      Object.keys(x).length === Object.keys(y).length &&
+      Object.keys(x).every((k) => Object.hasOwn(y, k) && equal(x[k], y[k]))
+    );
+  };
+  return P.every((p) => equal(a[p], b[p]));
+}
+function checkedSketchRecord(record, planes) {
+  const { shape, dimensions, poly, undo, redo } = record;
+  if (
+    Object.keys(record).length !== 5 ||
+    !["rect", "l", "u"].includes(shape) ||
+    !Array.isArray(dimensions) ||
+    dimensions.length !== 6 ||
+    !dimensions.every(Number.isFinite) ||
+    ![undo, redo].every((stack) => Array.isArray(stack) && stack.length <= 60)
+  )
+    throw Error("Geçersiz oda geçmişi");
+  const spec = roomSpec(shape, ...dimensions);
+  for (const boundary of [poly, ...undo, ...redo]) {
+    if (
+      !Array.isArray(boundary) ||
+      !boundary.every((p) => Array.isArray(p) && p.length === 2)
+    )
+      throw Error("Geçersiz oda sınırı");
+    validatePoly(boundary);
+  }
+  const edited = !sameSketch(poly, spec.poly);
+  const generated = roomModel({
+    ...spec,
+    edited,
+    poly: edited ? simplifyPoly(poly) : poly,
+  });
+  if (!matchesModel(generated, planes))
+    throw Error("Plan ve yüzeyler eşleşmiyor");
+  return structuredClone(record);
+}
+
+// Only recover old wizard geometries that reproduce every original surface.
+function legacySketch(model) {
+  const tiles = model.XY;
+  if (!tiles.length || !model.XZ.length) return null;
+  const H = model.XZ[0].height,
+    T = tiles[0].thickness;
+  const W = Math.max(...tiles.map((w) => w.start + w.length));
+  const D = Math.max(...tiles.map((w) => w.base + w.height));
+  const last = tiles.at(-1);
+  const candidates = [
+    ["rect", 150, 150],
+    ["l", W - last.length, last.height],
+    ["u", W - 2 * last.length, last.height],
+  ];
+  for (const [shape, cw, cd] of candidates) {
+    try {
+      const dimensions = [W, D, H, T, cw, cd];
+      const poly = roomSpec(shape, ...dimensions).poly;
+      return checkedSketchRecord(
+        { shape, dimensions, poly, undo: [], redo: [] },
+        model,
+      );
+    } catch {}
+  }
+  if (!model.XZ.every((w) => w.footprint)) return null;
+  try {
+    const poly = model.XZ.map((w) => {
+      const [x, y] = w.footprint[3],
+        a = (w.rotation * Math.PI) / 180;
+      return [
+        w.start + x * w.length * Math.cos(a) - y * w.thickness * Math.sin(a),
+        w.offset + x * w.length * Math.sin(a) + y * w.thickness * Math.cos(a),
+      ];
+    });
+    // Repeated horizontal levels can differ by floating-point roundoff.
+    for (const p of poly)
+      for (const i of [0, 1])
+        p[i] = poly.find((q) => Math.abs(q[i] - p[i]) < 1e-9)[i];
+    const extent = (i) =>
+      Math.max(...poly.map((p) => p[i])) - Math.min(...poly.map((p) => p[i]));
+    return checkedSketchRecord(
+      {
+        shape: "rect",
+        dimensions: [extent(0), extent(1), H, T, 150, 150],
+        poly,
+        undo: [],
+        redo: [],
+      },
+      model,
+    );
+  } catch {
+    return null;
+  }
+}
 function migrateProject(data) {
   const version = Object.hasOwn(data, "schemaVersion") ? data.schemaVersion : 0;
-  const fields = ["unit", "planes", "schemaVersion"];
-  if (version === PROJECT_SCHEMA) fields.push("roomType", "items");
+  const allowed = ["unit", "planes", "schemaVersion"];
+  if (version >= 2) allowed.push("roomType", "items");
+  if (version === 3) allowed.push("sketch");
   if (
-    ![0, 1, PROJECT_SCHEMA].includes(version) ||
+    ![0, 1, 2, 3].includes(version) ||
     data.unit !== "cm" ||
-    Object.keys(data).some((key) => !fields.includes(key))
+    Object.keys(data).some((k) => !allowed.includes(k))
   )
     throw Error("Desteklenmeyen proje");
-  const roomType = version === PROJECT_SCHEMA ? data.roomType : null;
-  const items = version === PROJECT_SCHEMA ? data.items : [];
+  const roomType = version >= 2 ? data.roomType : null,
+    items = version >= 2 ? data.items : [];
   checkSelections(roomType, items);
+  const planes = checkedPlanes(data.planes);
+  const sketch =
+    version === 3 ? checkedSketchRecord(data.sketch, planes) : null;
   return {
-    schemaVersion: PROJECT_SCHEMA,
+    schemaVersion: sketch ? 3 : 2,
     unit: "cm",
     roomType,
     items: [...items],
-    planes: checkedPlanes(data.planes),
+    planes,
+    ...(sketch ? { sketch } : {}),
   };
 }
-
 function projectState(data) {
-  const { planes, roomType, items } = migrateProject(data);
-  return roomType === null
+  const { planes, unit, ...meta } = migrateProject(data);
+  return meta.roomType === null && !meta.items.length && !meta.sketch
     ? planes
-    : { ...planes, schemaVersion: PROJECT_SCHEMA, roomType, items };
+    : { ...planes, ...meta };
 }
-
 function readLocal(raw) {
   const data = JSON.parse(raw);
   if (Object.hasOwn(data, "planes")) return projectState(data);
   if (!Object.hasOwn(data, "schemaVersion")) return checkedPlanes(data);
-  const { schemaVersion, roomType, items, ...planes } = data;
-  return projectState({ schemaVersion, unit: "cm", roomType, items, planes });
+  const { schemaVersion, roomType, items, sketch, ...planes } = data;
+  return projectState({
+    schemaVersion,
+    unit: "cm",
+    roomType,
+    items,
+    planes,
+    ...(Object.hasOwn(data, "sketch") ? { sketch } : {}),
+  });
 }
-
 function projectFile(model) {
-  const { schemaVersion, roomType = null, items = [], ...planes } = model;
+  const {
+    schemaVersion = 2,
+    roomType = null,
+    items = [],
+    sketch,
+    ...planes
+  } = model;
   return JSON.stringify(
-    { schemaVersion: PROJECT_SCHEMA, unit: "cm", roomType, items, planes },
+    { schemaVersion, unit: "cm", roomType, items, planes, sketch },
     null,
     2,
   );

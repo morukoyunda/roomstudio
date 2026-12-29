@@ -96,3 +96,7 @@ Oda türü, birleşik şekil/ölçü, Dynamic Sketch ve mobilya odaklı son aşa
 ## V0.43 preview
 
 [Güncel dört adım, v2 kayıt sözleşmesi ve kabul planı](V043.md). Önceki sürüm notları tarihseldir. TEST 43 yalnız v43/ altında yayınlanır.
+
+## V0.43.1
+
+[Model 01 akışı, görsel kimlik, v3 veri uyumluluğu ve test planı](V0431.md). Eski bağımsız eşya adımı kaldırıldı.

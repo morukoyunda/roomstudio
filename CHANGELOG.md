@@ -118,3 +118,8 @@ V0.40 ve V0.41 geçişleri zorunlu. Cache roomstudio-v42. Production beklemede.
 Sekiz oda türü, birleşik şekil ve ölçü adımı, geometriye kayıpsız dönüş,
 isteğe bağlı eşya listesi ve v2 proje belgesi. PWA cache roomstudio-v43.
 B09, B22 ve üç doğrudan sürüm geçişi zorunlu. B16 tarihsel teknik borç.
+
+## V0.43.1 preview
+Merkezi renkler, sekiz izometrik oda, sadeleştirilmiş plan araçları,
+doğrudan Model 01, oda önerileri ve tüm eşya listesi. V3 belgelerinde
+sınır ve düzenleme geçmişi. Cache roomstudio-v43.1.

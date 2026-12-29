@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 
-const assets = ['index.html','geometry.js','wizard.js','project.js','storage.js','history-buttons.js','manifest.webmanifest','icon.svg','roomstudio-hero-v36.webp',
+const assets = ['index.html','geometry.js','theme.css','rooms.webp','wizard.js','project.js','storage.js','history-buttons.js','manifest.webmanifest','icon.svg','roomstudio-hero-v36.webp',
   ...[180,192,512].map(n => 'roomstudio-icon-v6-' + n + '.png')];
 const files = [...assets, 'sw.js'].sort();
 const dir = process.argv[2];
@@ -18,9 +18,9 @@ assert.deepEqual(fs.readdirSync(dir).sort(), files);
 const read = file => fs.readFileSync(dir+'/'+file);
 const html = read('index.html').toString();
 const worker = read('sw.js').toString();
-const version = html.match(/<span class="version">(\d+)<\/span>/)?.[1];
-assert.equal(version,'43','Unexpected release candidate');
-assert.equal(worker.match(/const CACHE = 'roomstudio-v(\d+)'/)?.[1],version);
+const version = html.match(/<span class="version">(\d+(?:\.\d+)?)<\/span>/)?.[1];
+assert.equal(version,'43.1','Unexpected release candidate');
+assert.equal(worker.match(/const CACHE = 'roomstudio-v(\d+(?:\.\d+)?)'/)?.[1],version);
 const digests = JSON.parse(worker.match(/const DIGESTS = (\{[^}]*\});/)[1]);
 assert.deepEqual(Object.keys(digests).sort(), assets.sort());
 for (const file of files) {

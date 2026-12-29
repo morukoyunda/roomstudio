@@ -1,72 +1,131 @@
-// Draft selections live only for this wizard session. The geometry editor
-// keeps its own undo stack until the user commits the complete project.
-const roomIcons = {
-  living:
-    "M6 17v-5a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v5M16 9v8M5 23v3m22-3v3M3 23v-7a2 2 0 0 1 4 0v2h18v-2a2 2 0 0 1 4 0v7Z",
-  lounge:
-    "M9 17V9q0-3 3-3h8q3 0 3 3v8M6 23v-8a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v8ZM9 23v3m14-3v3",
-  bedroom: "M4 25V7m0 15h24v3M4 16h24v6M7 16v-4h6v4m3 0v-5h9q3 0 3 5",
-  kitchen: "M5 9h22v18H5ZM5 15h22M9 19h14v5H9ZM9 6h4m6 0h4M10 12h1m9 0h2",
-  study: "M3 19h26M6 19v8m20-8v8M8 5h16v10H8ZM16 15v4m2 4h8",
-  bathroom:
-    "M3 16h26M5 16q0 9 7 9h8q7 0 7-9M8 16V8a3 3 0 0 1 6 0m-2 1h4M10 25l-1 2m13-2 1 2",
-  dining:
-    "M9 16h14m-12 0v10m10-10v10M3 11v15m0-6h5v6m21-15v15m0-6h-5v6M16 3v4m-4 4a4 4 0 0 1 8 0Z",
-  free: "M5 13V5h8m6 0h8v8m0 6v8h-8m-6 0H5v-8m5-3h12m-6-6v12",
+let draftType,
+  editingExisting = false;
+const recommendations = {
+  living: ["sofa", "table", "rug", "lamp"],
+  lounge: ["sofa", "shelf", "rug", "lamp"],
+  bedroom: ["bed", "cabinet", "rug", "lamp"],
+  kitchen: ["cabinet", "table", "chair", "lamp"],
+  study: ["table", "chair", "shelf", "lamp"],
+  bathroom: ["cabinet", "shelf", "rug", "lamp"],
+  dining: ["table", "chair", "cabinet", "lamp"],
+  free: Object.keys(ITEM_TYPES),
 };
-let draftType;
 function setupSelections() {
-  for (const [id, name] of Object.entries(ROOM_TYPES)) {
+  Object.entries(ROOM_TYPES).forEach(([id, name], i) => {
     const card = document.createElement("button");
     card.dataset.room = id;
-    card.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${roomIcons[id]}"/></svg><span>${name}</span>`;
+    card.innerHTML =
+      '<i class="roomArt" aria-hidden="true"></i><span>' + name + "</span>";
+    card.firstChild.style.backgroundPosition =
+      ((i % 4) * 100) / 3 + "% " + (i < 4 ? 0 : 100) + "%";
     card.onclick = () => selectRoom(id);
     $("roomTypes").append(card);
-  }
-  for (const [id, name] of Object.entries(ITEM_TYPES)) {
-    const label = document.createElement("label");
-    const input = document.createElement("input");
+  });
+  $("propertiesTool").onclick = () => {
+    closeProjectMenu();
+    renderItems(false);
+    $("itemsPanel").showModal();
+  };
+  $("allItems").onclick = () => renderItems(true);
+  $("suggestItems").onclick = () => renderItems(false);
+  $("closeItems").onclick = () => $("itemsPanel").close();
+  $("returnRoom").onclick = resumeRoom;
+}
+function renderItems(all) {
+  const type = state.roomType || "free",
+    selected = state.items || [];
+  $("roomLabel").textContent = ROOM_TYPES[type];
+  $("suggestItems").setAttribute("aria-pressed", String(!all));
+  $("allItems").setAttribute("aria-pressed", String(all));
+  const list = $("itemChoices");
+  list.replaceChildren();
+  for (const id of all ? Object.keys(ITEM_TYPES) : recommendations[type]) {
+    const label = document.createElement("label"),
+      input = document.createElement("input");
     input.type = "checkbox";
     input.value = id;
-    label.append(input, name);
-    $("itemChoices").append(label);
+    input.checked = selected.includes(id);
+    input.onchange = () => {
+      const items = new Set(state.items || []);
+      if (input.checked) items.add(id);
+      else items.delete(id);
+      state = {
+        ...state,
+        schemaVersion: state.schemaVersion || 2,
+        roomType: state.roomType ?? null,
+        items: [...items],
+      };
+      draw();
+      showChosen();
+    };
+    label.append(input, ITEM_TYPES[id]);
+    list.append(label);
   }
+  showChosen();
+}
+function showChosen() {
+  const names = (state.items || []).map((id) => ITEM_TYPES[id]);
+  $("chosen").textContent = names.length
+    ? "Listem · " + names.join(", ")
+    : "Henüz seçim yapmadın.";
 }
 function selectRoom(id) {
   draftType = id;
   for (const card of $("roomTypes").children)
     card.setAttribute("aria-pressed", String(card.dataset.room === id));
-  $("roomLabel").textContent = ROOM_TYPES[id];
 }
 function resetSelections() {
+  editingExisting = false;
   selectRoom("free");
-  for (const input of $("itemChoices").querySelectorAll("input"))
-    input.checked = false;
 }
 function selectedProject(planes) {
-  const items = Array.from(
-    $("itemChoices").querySelectorAll(":checked"),
-    (el) => el.value,
-  );
+  const dimensions = roomFields.map((id) => $(id).valueAsNumber);
+  if (wizardShape === "rect")
+    for (const i of [4, 5])
+      if (!Number.isFinite(dimensions[i])) dimensions[i] = 150;
   return projectState({
     schemaVersion: PROJECT_SCHEMA,
     unit: "cm",
     roomType: draftType,
-    items,
+    items: editingExisting ? state.items || [] : [],
     planes,
+    sketch: {
+      shape: wizardShape,
+      dimensions,
+      poly: editPoly,
+      undo: editHistory,
+      redo: editRedoStack,
+    },
   });
 }
-
+function resumeRoom() {
+  const sketch = state.sketch || legacySketch(state);
+  if (!sketch) {
+    alert(
+      "Bu eski projenin oda sınırı güvenle belirlenemedi. Özgün model ve eşya listen korunuyor.",
+    );
+    return;
+  }
+  closeProjectMenu();
+  if (document.body.classList.contains("focus-mode")) $("expand").click();
+  openWizard();
+  editingExisting = true;
+  selectRoom(state.roomType || "free");
+  wizardShape = sketch.shape;
+  roomFields.forEach((id, i) => ($(id).value = sketch.dimensions[i]));
+  wizardPage = 3;
+  prepareEditor();
+  editPoly = cloneSketch(sketch.poly);
+  editHistory = sketch.undo.map((p) => cloneSketch(p));
+  editRedoStack = sketch.redo.map((p) => cloneSketch(p));
+  updateSketchChanged();
+  renderWizard();
+}
 function renderWizard() {
   syncVisualViewport();
   setSketchFullscreen(wizardPage === 3);
   updateGuideHint();
-  const titles = [
-    "Oda türü",
-    "Oda ölçüleri",
-    "Oda geometrisi",
-    "Mobilya ve eşya seçimi",
-  ];
+  const titles = ["Oda tipi", "Oda ölçüleri", "Oda geometrisi"];
   $("wizardStep").textContent = "ADIM " + wizardPage + " / 4";
   $("wizardProgress").style.width = (wizardPage / 4) * 100 + "%";
   $("wizardTitle").textContent = titles[wizardPage - 1];
@@ -74,23 +133,18 @@ function renderWizard() {
     "Hangi odayı tasarlamak istiyorsun?",
     "Odanın şeklini seç ve iç ölçülerini santimetre olarak gir.",
     "Köşeleri sürükleyerek planını tamamla.",
-    "Seçimlerin liste olarak kaydedilir. Eşyalar 3D modele eklenmez.",
   ][wizardPage - 1];
   $("roomTypes").hidden = wizardPage !== 1;
   $("wizardShapes").hidden = wizardPage !== 2;
-  $("wizardBack").textContent = wizardPage === 4 ? "Odayı düzenle" : "Geri";
+  $("wizardBack").textContent = "Geri";
   $("wizardDimensions").hidden = wizardPage !== 2;
   $("roomEditor").hidden = wizardPage !== 3;
-  $("wizardReview").hidden = wizardPage !== 4;
-  $("wizardPreviewWrap").hidden = wizardPage === 1 || wizardPage === 4;
+
+  $("wizardPreviewWrap").hidden = wizardPage === 1;
   $("cutWLabel").hidden = $("cutDLabel").hidden = wizardShape === "rect";
   $("wizardBack").hidden = wizardPage === 1;
   $("wizardNext").textContent =
-    wizardPage === 4
-      ? "Odamı oluştur"
-      : wizardPage === 3
-        ? "Planı onayla"
-        : "Devam et";
+    wizardPage === 3 ? "3D tasarıma geç" : "Devam et";
   for (let [id, shape] of [
     ["shapeRect", "rect"],
     ["shapeL", "l"],
@@ -128,10 +182,9 @@ function commitWizard() {
     return false;
   }
   if (
+    !editingExisting &&
     P.some((p) => state[p].length) &&
-    !confirm(
-      "Mevcut tasarım yeni oda ile değiştirilsin mi? Geri al ile eski tasarıma dönebilirsin.",
-    )
+    !confirm("Mevcut tasarım yeni oda ile değiştirilsin mi?")
   )
     return false;
   cancelTransform();
@@ -139,6 +192,7 @@ function commitWizard() {
   propertyOpen = false;
   historyField = null;
   closeWizard();
+  wizardPage = 4;
   showWorkspace();
   showView(prog ? "3d" : "plan");
   state = next;
@@ -153,7 +207,7 @@ function commitWizard() {
 function bindWizard() {
   $("welcomeNew").onclick = openWizard;
   $("welcomeContinue").onclick = showWorkspace;
-  $("welcomeFree").onclick = showWorkspace;
+  $("welcomeFree").onclick = openWizard;
   $("welcomeLoad").onclick = () => $("file").click();
   $("workspaceHome").onclick = showWelcome;
   $("wizardCancel").onclick = closeWizard;
@@ -176,7 +230,7 @@ function bindWizard() {
       )
     )
       return;
-    if (wizardPage === 4) commitWizard();
+    if (wizardPage === 3) commitWizard();
     else {
       wizardPage++;
       $("wizardBody").scrollTop = 0;

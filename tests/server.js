@@ -5,7 +5,7 @@ const { execFileSync } = require('node:child_process');
 
 const old = '50604d6a6bd5c4e0212770ca02215c0ae2d80392';
 const v40 = 'ec00d969fdc8a9caaa37185479577c58df80e64f';
-const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', svg: 'image/svg+xml',
+const types = { css:'text/css', html: 'text/html; charset=utf-8', js: 'text/javascript', svg: 'image/svg+xml',
   png: 'image/png', webmanifest: 'application/manifest+json', webp: 'image/webp' };
 
 // Unique origin per test. Upgrade only changes the files served, never the checkout.
@@ -16,7 +16,7 @@ const test = base.extend({
       const path = req.url.split('?')[0];
       const file = path === '/roomstudio/' ? 'index.html' : path.slice('/roomstudio/'.length);
       if (!path.startsWith('/roomstudio/') ||
-          !/^(wizard\.js|geometry\.js|project\.js|storage\.js|history-buttons\.js|index\.html|sw\.js|manifest\.webmanifest|icon\.svg|roomstudio-[\w-]+\.(png|webp))$/.test(file)) {
+          !/^(rooms\.webp|theme\.css|wizard\.js|geometry\.js|project\.js|storage\.js|history-buttons\.js|index\.html|sw\.js|manifest\.webmanifest|icon\.svg|roomstudio-[\w-]+\.(png|webp))$/.test(file)) {
         return res.writeHead(404).end();
       }
       if (fault === 'missing' && file === 'icon.svg') return res.writeHead(503).end();
@@ -45,8 +45,8 @@ const test = base.extend({
           expect(code).toBe('ECONNREFUSED');
         },
         previous(version = 39) {
-          const revision = version === 42 ? "f26f61545ac6c7da34842f19466b326e8c92db44" : version === 39 ? old : version === 41 ? "63fea1d0a2c1fcfdbe533fd64c73d91752b36184" : v40;
-          legacy = Object.fromEntries((version === 42 ? ["index.html","sw.js","geometry.js","history-buttons.js","storage.js","project.js"] : ["index.html","sw.js"]).map(file =>
+          const revision = version === 43 ? "17b35d0cf8320bedb64ca5f3e36ce0249dd6626d" : version === 42 ? "f26f61545ac6c7da34842f19466b326e8c92db44" : version === 39 ? old : version === 41 ? "63fea1d0a2c1fcfdbe533fd64c73d91752b36184" : v40;
+          legacy = Object.fromEntries((version === 43 ? ["index.html","sw.js","geometry.js","history-buttons.js","storage.js","project.js","wizard.js","manifest.webmanifest"] : version === 42 ? ["index.html","sw.js","geometry.js","history-buttons.js","storage.js","project.js","manifest.webmanifest"] : ["index.html","sw.js","manifest.webmanifest"]).map(file =>
             [file, execFileSync('git', ['show', revision + ':' + file])]));
         },
         current(simulate) { legacy = undefined; fault = simulate; },

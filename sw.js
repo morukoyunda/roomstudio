@@ -1,12 +1,14 @@
-const CACHE = 'roomstudio-v43';
+const CACHE = 'roomstudio-v43.1';
 const DIGESTS = {
-  "index.html": "b561e1b8b0bea372e66ce67fed9ef7ca6c38b4b8b6b445a07afb2bdc327f534b",
+  "index.html": "12a6ddf05d5da4a5617ea669b8e012797f21b44b54458787f156626e77a9e72a",
   "geometry.js": "6e05d151ff97fba6d3a2fa53d9a1a7c4c89bd54a935b4f0635da986176a56a3f",
-  "wizard.js": "fc49f3220f3276434b732d1cbce40aa0cc72018eb7384646385c5aeb6ef24ad0",
-  "project.js": "29ff57f3efddfd8872113c91c011ce09dbce7c7135d64ec312ef34d89917fc85",
-  "storage.js": "97a73c7effc0d8e863f36a2d553a90734ca329b066b2c57f866b7627563eb7f5",
+  "theme.css": "3e448af9ed13baf29e69880f53362d4283b57dd6b8b1f52b0c7173dafe6944f0",
+  "rooms.webp": "77c115d94c7fd63526b77951e1471542a0be0c98b8b5b28e020dcc4cfb4a43c8",
+  "wizard.js": "f5c6bfbd0bc3e7df8e85b172c9498a49a02229fb8268b19d19da469e59bcfbe5",
+  "project.js": "a58a9746f3eebd6b7574d129e2fbdb71680b649615fe878ed5c548781eeaf820",
+  "storage.js": "b8e4375a71633c59afe2d7063d11cacdf8c72eba1e635e18c55c46b475daa43f",
   "history-buttons.js": "6450f8ec40a5c3702aa58a70542abdddb4ddd15e8c732b1b9db30c543b59ab59",
-  "manifest.webmanifest": "327d156b8f175848447cb89452bf0f36581fdf9a16d7efc2614c5694d5eb490c",
+  "manifest.webmanifest": "b00a04bd64c5e9e9881e11d6183fa1042141cccd3e420801fe30aeffb45235b0",
   "icon.svg": "8ae7337081cf5583ef4de4157841909f2c564874ea9c84cf477fd3758c52103b",
   "roomstudio-hero-v36.webp": "dccaf19f6cf0d7d656038b11a575d102998af7fe62f39cbdf3ce62dde492e943",
   "roomstudio-icon-v6-180.png": "fdc3526b4d59aaa00cf58d1466972d88018a54f9843c73bcc69f9fbe1e75551c",
