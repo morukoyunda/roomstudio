@@ -69,3 +69,13 @@ New furniture families register builders in families.js. Never scale the entire
 model, infer placements from checkboxes, or discard a conflict on a room edit.
 Keep sketch, selections and the placed layer separate. Round drag results to
 0.5 cm. Validate all persisted geometry, parameters and history before import.
+
+## V0.45.0.1
+Read docs/V04501.md and docs/PERF4501.md. Preserve bbd11d5 and v45/.
+Keep camera, wall visibility, selection outlines, plan scale and annotation
+density out of schema 5, project history and roomSolids. Group all opening
+parts by their host when filtering faces and lines. Use inner-face cm
+coordinates for measurements and round only for display. No editing changes
+in step 3. Require all 77 mandatory cases in each browser (70 inherited,
+six view tests and V0.45 upgrade), retain the separate B16 historical control
+and negative release checks. Only stage v45-0-1/ in the preview repository.

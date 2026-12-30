@@ -9,17 +9,17 @@ function transform(file,fn) {
   fs.writeFileSync(path,fn(fs.readFileSync(path,'utf8')));
 }
 for (const file of ['storage.js','index.html']) {
-  transform(file, s => s.replace(/roomstudio\.(project|saves|intro|discover)/g,'rsPreview45.$1')
-    .replace('<title>RoomStudio</title>','<title>RoomStudio TEST 45</title>')
-    .replace('class="version">45','class="version">TEST 45')
-    .replaceAll('roomstudio.json','roomstudio-preview-45.json'));
+  transform(file, s => s.replace(/roomstudio\.(project|saves|intro|discover)/g,'rsPreview4501.$1')
+    .replace('<title>RoomStudio</title>','<title>RoomStudio TEST 45.0.1</title>')
+    .replace('class="version">45.0.1','class="version">TEST 45.0.1')
+    .replaceAll('roomstudio.json','roomstudio-preview-45.0.1.json'));
 }
 transform('manifest.webmanifest',s => JSON.stringify({...JSON.parse(s),
-  name:'RoomStudio TEST 45', short_name:'RS TEST 45', id:'./'},null,2)+'\n');
+  name:'RoomStudio TEST 45.0.1', short_name:'RS TEST 45.0.1', id:'./'},null,2)+'\n');
 transform('sw.js',s => {
-  const worker = s.replace('roomstudio-v45','rsPreview45-shell-v45')
+  const worker = s.replace('roomstudio-v45.0.1','rsPreview4501-shell-v45.0.1')
     .replace(/    \/\/ Retain the previous[\s\S]*?caches.delete\(name\)\)\);/, '');
-  if (worker.includes('caches.delete') || !worker.includes('rsPreview45-shell-v45'))
+  if (worker.includes('caches.delete') || !worker.includes('rsPreview4501-shell-v45.0.1'))
     throw Error('Unsafe preview worker');
   return worker;
 });

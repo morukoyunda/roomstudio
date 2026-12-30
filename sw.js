@@ -1,15 +1,17 @@
-const CACHE = 'roomstudio-v45';
+const CACHE = 'roomstudio-v45.0.1';
 const DIGESTS = {
-  "index.html": "e7c965ac06bf105df026be59afcc432e1e4c13709123c91ae9552d6139f4cc09",
+  "index.html": "96c2ea5dc0331343e689272f2da302e20b27b1d71b42be6b346fb1b92986a7ac",
   "geometry.js": "10d7ebf2bafc1b5e3b6f75d55dc7bf86875d74d53c84f9e00cbc084ad4fa4223",
   "furniture.js": "a3fcba7d193803a2c12bad6dcee1e3a1148730bf29a8f641442b25a97d4ee649",
   "families.js": "9be408db1e7da82f31620541175dad1c77fcff0a10b9b3420684a8826135b1c4",
   "furniture-view.js": "c69f8a4c9fd285d8088c16f6018280b3095863fdab727d074a226d6c2fa9738f",
   "layout.js": "06fc6e8610f00e631502f674cb7086b935c3a04cfcc4a76b108b8c9054b04ea6",
   "interior.js": "f51d3a3fcd88f905e2bd51abfe2fd14f0227f5e51fc6d776e71a82b2b9579f8e",
+  "visualization.js": "fcaab1a452ee81674674e732e11a9a2516a57afcfe31cb459dcd2b268161bc47",
+  "technical.js": "0c2dcdbd7557e0c7dc109195a3b681386811eb856b8c40effb556e51e6c28b87",
   "parametric.js": "0c8e2b9c2a835d9c8a6a2b7dbfd999077aba027db47456b65988c0b3be7ff5ff",
   "features.js": "6bf2d04c2239f2f25cb3d6d199702b70ef4e13ac099a6ed5d4a14108cd2e6569",
-  "theme.css": "02a39a7deec114d631565e6b723fc0a7836f513e34cb1e8dde7104ca98599fcd",
+  "theme.css": "b7f33cb053d4f804ff5289a09bf83bb87245299df3261c7653a84b929a205aa1",
   "rooms.webp": "77c115d94c7fd63526b77951e1471542a0be0c98b8b5b28e020dcc4cfb4a43c8",
   "wizard.js": "aa9e222dc9d17d534bff7ddd257ed7009b06e522e9d4f06d47bd6ef94a48d577",
   "project.js": "2f7b1849ef1be8087f1e5e4010f82295b13ddb7a421a1d2fafbf51bbe7156ee8",

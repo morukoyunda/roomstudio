@@ -95,7 +95,7 @@ async function installCandidate(page) {
   });
 }
 
-for (const version of [40,41,42,43,'43.1','43.2',44]) test(`RS-012 V0.${version} → V0.45 Sketch, geçmiş, model ve çevrimdışı güncelleme`, async ({ page, site, context }) => {
+for (const version of [40,41,42,43,'43.1','43.2',44,45]) test(`RS-012 V0.${version} → V0.45.0.1 Sketch, geçmiş, model ve çevrimdışı güncelleme`, async ({ page, site, context }) => {
   const model = await openPrevious(page, site, version);
   await page.tap('#welcomeNew');
   await page.tap('#wizardNext');
@@ -117,9 +117,9 @@ for (const version of [40,41,42,43,'43.1','43.2',44]) test(`RS-012 V0.${version}
   await expect(page.locator('#updateNotice')).toBeVisible();
   await offline(site, context);
   await page.tap('#updateApply');
-  await expect(page.locator('.version')).toHaveText("45");
+  await expect(page.locator('.version')).toHaveText("45.0.1");
   expect(await page.evaluate(() => state)).toEqual(model);
-  expect(await page.evaluate(() => caches.keys())).toContain('roomstudio-v45');
+  expect(await page.evaluate(() => caches.keys())).toContain('roomstudio-v45.0.1');
 });
 
 for (const fault of ['missing', 'mixed']) {
@@ -140,7 +140,7 @@ for (const fault of ['missing', 'mixed']) {
 test('RS-004 manifest ve ilgisiz gezinmeler HTML kaydını değiştirmez', async ({ app, site, context }) => {
   await controlled(app);
   const cachedHTML = () => app.evaluate(async () => {
-    const cache = await caches.open('roomstudio-v45');
+    const cache = await caches.open('roomstudio-v45.0.1');
     return (await cache.match('./index.html')).text();
   });
   const original = await cachedHTML();

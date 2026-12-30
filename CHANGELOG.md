@@ -138,3 +138,10 @@ Adım 4'te ortak plandan açıklıklar, kasa, cam, kanat ve semboller.
 - Model 01'de altı parametrik aile, 2D/3D seçim, sürükleme, konum, dönüş ve ölçüler.
 - Şema 5, bağımsız işlem geçmişi ve yükseklik duyarlı çakışma uyarıları.
 - [Kullanım ve veri modeli](docs/V045.md) · [Performans](docs/PERF45.md)
+
+## V0.45.0.1 · TEST
+- Model 01 duvar kontrolü, varsayılan tam görünüm, kesit ve şeffaflık.
+- Seçili mobilyanın alt düzleminde yönlü kontur. Teknik sınırlar korunur.
+- 2D planda Oda Bilgileri, üç ölçü seviyesi, yakınlaştırma ve kaydırma.
+- Proje şeması 5. PWA cache roomstudio-v45.0.1. Önizleme ayrı depolama kullanır.
+- Hesap kabulleri ve testler docs/V04501.md, ölçümler docs/PERF4501.md.

@@ -84,8 +84,17 @@ for (const [width,height] of [[320,568],[393,852],[768,1024]]) {
       if (step===3) {
         const original = await app.evaluate(() => editPoly);
         // Horizontal SVG paths have zero layout height despite a touchable stroke.
-        const edge = await app.locator('#wizardPreview [data-edge="0"]').boundingBox();
-        await app.touchscreen.tap(edge.x+edge.width/2,edge.y+edge.height/2);
+        // Rotation can replace all SVG children between remote element lookup
+        // and boundingBox(). Resolve the live node and measure in one JS task.
+        const edge = await app.evaluate(() => {
+          const el=document.querySelector('#wizardPreview [data-edge="0"]');
+          const r=el.getBoundingClientRect();
+          return {x:r.x+r.width/2,y:r.y+r.height/2,width:r.width,
+            hit:el===document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)};
+        });
+        expect(edge.width).toBeGreaterThan(0);
+        expect(edge.hit).toBe(true);
+        await app.touchscreen.tap(edge.x,edge.y);
         await app.tap('#pointInsert');
         const changed = await app.evaluate(() => editPoly);
         expect(changed).toHaveLength(5);

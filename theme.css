@@ -611,3 +611,26 @@ body #appWorkspace .workspace .viewport #iso {display:block;background:transpare
 }
 #placedList button {min-height:44px;margin:0 5px 8px 0;font-size:12px}
 #piece-variant{height:44px;width:100%;color:var(--deep);background:white;border-radius:9px;font-size:14px}
+
+/* Presentation controls belong to Model 01, never to the project. */
+#wallMode,#planTools,#roomInfo {position:absolute;left:10px;z-index:2;color:var(--deep)}
+#wallMode,#planTools {top:6px}
+#wallMode,#dimensionMode,#planZoom,#infoToggle {background:var(--paper);border:1px solid var(--sand);color:var(--deep);border-radius:12px;font-weight:600;font-size:13px;padding:6px 10px;min-height:44px}
+#planZoom {min-width:44px;margin-left:5px}
+#wallMode[hidden],#planTools[hidden],#roomInfo[hidden],#infoRows[hidden]{display:none!important}
+#appWorkspace #webglStatus {top:56px}
+#roomInfo {bottom:6px;max-width:calc(100% - 20px);width:365px;background:white;border-radius:12px;box-shadow:0 2px 12px #29484312}
+#infoToggle {width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;white-space:normal}
+#infoToggle span{font-weight:500}
+#infoToggle:after{content:'⌃'}
+#infoToggle[aria-expanded=true]:after{content:'⌄'}
+#infoRows {max-height:min(42dvh,340px);overflow:auto;touch-action:pan-y;padding:5px 12px 12px}
+#infoRows div {display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--sand);font-size:13px}
+#infoRows small{display:block;line-height:1.4;margin-top:8px}
+#appWorkspace #plan{overscroll-behavior:contain;scrollbar-width:none}
+.viewport:has(#planTools:not([hidden])) #pieceAlert:not(:empty){bottom:56px}
+@media(max-height:520px){
+ #infoRows {max-height:calc(100dvh - 178px)}
+ #roomInfo {width:300px}
+ #infoToggle,#wallMode,#dimensionMode {font-size:12px}
+}
