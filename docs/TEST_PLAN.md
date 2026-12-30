@@ -123,3 +123,7 @@ Güncel kapsam ve geri dönüş için [V0.42 teknik kabul](V042.md) belgesini iz
 ## V0.43.1
 
 [Model 01 akışı, görsel kimlik, v3 veri uyumluluğu ve test planı](V0431.md). Eski bağımsız eşya adımı kaldırıldı.
+
+## V0.44
+
+[Parametrik duvarlar, şema 4 ve kabul senaryosu](V044.md)

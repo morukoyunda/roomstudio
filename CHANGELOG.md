@@ -127,3 +127,8 @@ sınır ve düzenleme geçmişi. Cache roomstudio-v43.1.
 ## V0.43.2 · TEST
 Model 01 araçları tek satıra toplandı. Ana işlemler modelin altına alındı.
 WebGL görünümü sıcak palete geçti. [Test ve geri dönüş](docs/V0432.md)
+
+## V0.44 · TEST
+Kapı, pencere, dik bölme duvarı ve duvar ölçülerini Adım 3'te düzenleme.
+Adım 4'te ortak plandan açıklıklar, kasa, cam, kanat ve semboller.
+Şema 4, bağlantılı geçmiş ve çevrimdışı kayıt. [Kullanım ve sınırlar](docs/V044.md)

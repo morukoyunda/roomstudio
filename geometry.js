@@ -272,7 +272,7 @@ function editBoundary(poly, pick, mode, width, depth, offset) {
     q.filter((p, j) => len2(sub2(p, q[(j + q.length - 1) % q.length])) > 1e-7),
   );
 }
-function offsetRoom(poly, T) {
+function offsetRoom(poly, T, graph) {
   let out = [];
   for (let i = 0; i < poly.length; i++) {
     let a = poly[(i + poly.length - 1) % poly.length],
@@ -280,12 +280,17 @@ function offsetRoom(poly, T) {
       c = poly[(i + 1) % poly.length],
       u = norm2(sub2(b, a)),
       v = norm2(sub2(c, b)),
-      p = add2(b, [T * u[1], -T * u[0]]),
-      q = add2(b, [T * v[1], -T * v[0]]),
+      prev = graph?.walls[(i+poly.length-1)%poly.length].thickness ?? T,
+      next = graph?.walls[i].thickness ?? T,
+      p = add2(b, [prev * u[1], -prev * u[0]]),
+      q = add2(b, [next * v[1], -next * v[0]]),
       den = cross2(u, v);
-    if (Math.abs(den) < 1e-8) throw Error("Çok dar köşe.");
+    if (Math.abs(den) < 1e-8) {
+      if (graph && prev === next && dotRoom(u,v)>0) {out.push(p);continue}
+      throw Error("Düz devam eden duvarlarda aynı kalınlığı kullanın.");
+    }
     let o = add2(p, scale2(u, cross2(sub2(q, p), v) / den));
-    if (len2(sub2(o, b)) > 20 * T) throw Error("Köşe çok sivri; açıyı büyüt.");
+    if (len2(sub2(o, b)) > 20 * Math.max(prev,next)) throw Error("Köşe çok sivri; açıyı büyüt.");
     out.push(o);
   }
   validatePoly(out);
@@ -295,7 +300,7 @@ function editedRoomModel(spec) {
   let { poly, T, H } = spec,
     s = { YZ: [], XZ: [], XY: [] };
   validatePoly(poly);
-  let out = offsetRoom(poly, T);
+  let out = offsetRoom(poly, T, spec.graph);
   function prism(p, points, z, height, rotation = 0) {
     let ang = (rotation * Math.PI) / 180,
       c = Math.cos(ang),
@@ -345,7 +350,12 @@ function editedRoomModel(spec) {
       rotation = (Math.atan2(u[1], u[0]) * 180) / Math.PI,
       quad = [out[i], out[j], b, a];
     if (polyArea(quad) <= 1e-8) throw Error("Duvar kalınlığı köşeye sığmıyor.");
-    prism("XZ", quad, 0, H, rotation);
+    prism("XZ", quad, 0, spec.graph?.walls[i].height ?? H, rotation);
+  }
+  for(const e of spec.graph?.elements || []){
+    if(e.kind!=='partition')continue;
+    const f=featureFrame(poly,spec.graph,e);
+    prism("XZ",featureZone(f,e,T),0,e.height,Math.atan2(f.u[1],f.u[0])*180/Math.PI);
   }
   // Exact horizontal trapezoid decomposition; no stair-step approximation.
   let ys = [...new Set(poly.map((p) => p[1]))].sort((a, b) => a - b);

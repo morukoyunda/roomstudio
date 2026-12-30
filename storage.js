@@ -70,6 +70,7 @@ function saveChanged() {
             if (
               storedRaw !== null &&
               (JSON.stringify(JSON.parse(storedRaw)) !== savedModel ||
+                (JSON.parse(snapshot).schemaVersion===4 && JSON.parse(savedModel).schemaVersion!==4) ||
                 (JSON.parse(snapshot).sketch && !JSON.parse(savedModel).sketch))
             ) {
               localStorage.setItem(

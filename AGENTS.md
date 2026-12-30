@@ -43,3 +43,19 @@ model. Keep the 49 mandatory checks plus historical B16 per engine.
 Read docs/V0432.md. Keep Model 01 styles scoped to the workspace and use
 theme.css for display colors. Preserve the 52 mandatory cases and separate
 historical B16 per engine. B15 remains mandatory. Preserve v43-1/ and review431/.
+
+## Kalıcı UX kuralları — CAD hassasiyeti, mobil uygulama kolaylığı
+Teknik bilgisi ve CAD deneyimi olmayan ilk kullanıcıyı önceliklendir.
+Standart oda için 1–2 dakika bir tasarım hedefidir. Gerçek kullanıcılarla ölç.
+- Basitlik birinci önceliktir. Her özellik en az etkileşimle çalışsın.
+- Önce basit kontrolleri sun. Gelişmiş parametrik ayarları seçimle göster.
+- Gereksiz onay ve açılır pencere ekleme. Her işlemde ölçü isteme.
+- Akıllı, değiştirilebilir varsayılanlar kullan.
+- Dokunma, sürükleme ve bırakmayı öncele. Hassas sayısal giriş her zaman mümkün olsun.
+- Geometrik işlemlerde canlı önizlemeyi ve geri almayı destekle.
+- Araçlar arasında ortak, tutarlı etkileşim mantığı kullan.
+- Mobil performansı, dokunmatik kullanımı, 44 px hedefleri ve 0,5 cm hassasiyeti koru.
+
+## V0.44
+Read docs/V044.md. Preserve V0.43.2 as visual baseline. Keep production and
+previous previews intact. Only publish v44/ after both mandatory gates pass.

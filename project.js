@@ -54,10 +54,10 @@ function matchesModel(a, b) {
   };
   return P.every((p) => equal(a[p], b[p]));
 }
-function checkedSketchRecord(record, planes) {
+function checkedSketchRecord(record, planes, extended=false) {
   const { shape, dimensions, poly, undo, redo } = record;
   if (
-    Object.keys(record).length !== 5 ||
+    Object.keys(record).length !== (extended?6:5) || (extended && !Object.hasOwn(record,"graph")) ||
     !["rect", "l", "u"].includes(shape) ||
     !Array.isArray(dimensions) ||
     dimensions.length !== 6 ||
@@ -66,16 +66,20 @@ function checkedSketchRecord(record, planes) {
   )
     throw Error("Geçersiz oda geçmişi");
   const spec = roomSpec(shape, ...dimensions);
-  for (const boundary of [poly, ...undo, ...redo]) {
+  for (const entry of [poly, ...undo, ...redo]) {
+    const snapshot=extended && !Array.isArray(entry) && entry!==poly;
+    if(snapshot && (Object.keys(entry).length!==2 || !entry.graph)) throw Error("Geçersiz geçmiş");
+    const boundary=snapshot?entry.poly:entry;
     if (
       !Array.isArray(boundary) ||
       !boundary.every((p) => Array.isArray(p) && p.length === 2)
     )
       throw Error("Geçersiz oda sınırı");
     validatePoly(boundary);
+    if(snapshot)graphModel(spec,boundary,entry.graph);
   }
   const edited = !sameSketch(poly, spec.poly);
-  const generated = roomModel({
+  const generated = extended && record.graph!==null ? graphModel(spec,poly,record.graph) : roomModel({
     ...spec,
     edited,
     poly: edited ? simplifyPoly(poly) : poly,
@@ -143,9 +147,9 @@ function migrateProject(data) {
   const version = Object.hasOwn(data, "schemaVersion") ? data.schemaVersion : 0;
   const allowed = ["unit", "planes", "schemaVersion"];
   if (version >= 2) allowed.push("roomType", "items");
-  if (version === 3) allowed.push("sketch");
+  if (version >= 3) allowed.push("sketch");
   if (
-    ![0, 1, 2, 3].includes(version) ||
+    ![0, 1, 2, 3, 4].includes(version) ||
     data.unit !== "cm" ||
     Object.keys(data).some((k) => !allowed.includes(k))
   )
@@ -155,9 +159,9 @@ function migrateProject(data) {
   checkSelections(roomType, items);
   const planes = checkedPlanes(data.planes);
   const sketch =
-    version === 3 ? checkedSketchRecord(data.sketch, planes) : null;
+    version >= 3 ? checkedSketchRecord(data.sketch, planes,version===4) : null;
   return {
-    schemaVersion: sketch ? 3 : 2,
+    schemaVersion: sketch ? version : 2,
     unit: "cm",
     roomType,
     items: [...items],

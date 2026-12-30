@@ -84,12 +84,13 @@ function selectedProject(planes) {
     for (const i of [4, 5])
       if (!Number.isFinite(dimensions[i])) dimensions[i] = 150;
   return projectState({
-    schemaVersion: PROJECT_SCHEMA,
+    schemaVersion: extendedSketch()?4:PROJECT_SCHEMA,
     unit: "cm",
     roomType: draftType,
     items: editingExisting ? state.items || [] : [],
     planes,
     sketch: {
+      ...(extendedSketch()?{graph:editGraph}:{}),
       shape: wizardShape,
       dimensions,
       poly: editPoly,
@@ -116,8 +117,9 @@ function resumeRoom() {
   wizardPage = 3;
   prepareEditor();
   editPoly = cloneSketch(sketch.poly);
-  editHistory = sketch.undo.map((p) => cloneSketch(p));
-  editRedoStack = sketch.redo.map((p) => cloneSketch(p));
+  editGraph=structuredClone(sketch.graph??null);
+  editHistory = structuredClone(sketch.undo);
+  editRedoStack = structuredClone(sketch.redo);
   updateSketchChanged();
   renderWizard();
 }
@@ -160,6 +162,7 @@ function renderWizard() {
       if (wizardPage >= 3) prepareEditor();
       let spec = readRoomSpec();
       roomModel(spec);
+      if(wizardPage===3 && editGraph)graphModel(spec,editPoly,editGraph);
       if (wizardPage === 3) {
         renderEditor();
         if (editMode) $("wizardNext").disabled = true;
@@ -176,7 +179,7 @@ function renderWizard() {
 function commitWizard() {
   let next;
   try {
-    next = selectedProject(roomModel(readRoomSpec()));
+    next = selectedProject(editGraph?graphModel(readBaseSpec(),editPoly,editGraph):roomModel(readRoomSpec()));
   } catch (e) {
     $("wizardError").textContent = e.message;
     return false;
@@ -220,6 +223,14 @@ function bindWizard() {
   };
   $("wizardNext").onclick = () => {
     if (editDrag || repairChoices.length || $("wizardNext").disabled) return;
+    if(wizardPage===2 && extendedSketch()){
+      try{
+        const spec=readBaseSpec();
+        if(!sameSketch(spec.poly,editBase))throw Error("Bağlı planı korumak için ölçüleri geri alın. Duvarı 3. adımda düzenleyin.");
+        if(editGraph)graphModel(spec,editPoly,editGraph);
+        for(const h of [...editHistory,...editRedoStack])if(h.graph)graphModel(spec,h.poly,h.graph);
+      }catch(e){$("wizardError").textContent=e.message;return}
+    }
     if (
       wizardPage === 2 &&
       editPoly &&

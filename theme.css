@@ -545,3 +545,39 @@ body #appWorkspace .workspace .viewport #iso {display:block;background:transpare
   .modelBar {padding:2px 8px}
   #appWorkspace .workspace .model-tools {padding:5px 10px}
 }
+
+:root { --model-glass:#91cbd1 }
+#featureBar {display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4px;margin-top:4px}
+#featureBar button {display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;padding:2px;min-height:44px;background:var(--cream);color:var(--deep)}
+#featureBar svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round}
+#featureBar button[aria-pressed=true],#paramApply {color:white;background:var(--petrol)}
+#paramPanel {margin:10px 0}
+#paramInputs {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#paramInputs label {min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12px;justify-content:end}
+#paramInputs :is(input,select),#paramApply {min-height:44px;width:100%;font-size:16px;padding:6px}
+#paramInputs select {background:white;color:var(--deep);border-radius:8px}
+#paramError {color:#8c3720;font-size:13px}
+#sketchDrawer [hidden]{display:none!important}
+@media(max-width:360px){#featureBar button{font-size:11px;gap:2px}}
+@media(orientation:landscape) and (max-height:520px){
+  #wizard.sketch-full .wizard-card {grid-template-columns:min(42vw,310px) minmax(0,1fr)}
+  #wizard.sketch-full #sketchBar {grid-template-columns:repeat(5,minmax(44px,1fr))}
+  #wizard.sketch-full #sketchBar button {font-size:10px;padding:1px;white-space:normal}
+  #featureBar button {flex-direction:column;gap:0;font-size:11px}
+  #sketchDrawer {left:8px;width:min(42vw,310px)}
+}
+#wizard.sketch-full #sketchBar {grid-template-columns:repeat(6,minmax(44px,1fr))}
+#wizard.sketch-full #sketchBar button {padding:1px;font-size:11px;white-space:normal}
+#sketchBar #snapToggle[aria-pressed=true] {background:var(--leaf);color:var(--deep)}
+#wizardPreview [data-tip][r="22"]{fill:transparent;pointer-events:all}
+#wizardPreview [data-tip][r="6"]{fill:#ffbf69}
+#paramMini {display:block;width:100%;height:94px;border-radius:8px;background:white;margin:6px 0}
+#sketchDrawer:has(#paramPanel:not([hidden])) #editReset {display:none}
+@media(max-width:360px){#wizard.sketch-full #sketchBar button{font-size:10px}}
+@media(orientation:landscape) and (max-height:520px){
+  #wizard.sketch-full #sketchBar {grid-template-columns:repeat(3,minmax(44px,1fr))}
+  #wizard.sketch-full #roomEditor {overflow:auto;touch-action:pan-y}
+  #wizard.sketch-full #editSelection {height:auto;min-height:14px}
+  #wizard.sketch-full #wizardSummary {min-height:16px}
+  #paramMini {display:none}
+}
