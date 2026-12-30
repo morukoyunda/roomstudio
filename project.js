@@ -148,8 +148,9 @@ function migrateProject(data) {
   const allowed = ["unit", "planes", "schemaVersion"];
   if (version >= 2) allowed.push("roomType", "items");
   if (version >= 3) allowed.push("sketch");
+  if(version===5)allowed.push("interior");
   if (
-    ![0, 1, 2, 3, 4].includes(version) ||
+    ![0, 1, 2, 3, 4, 5].includes(version) ||
     data.unit !== "cm" ||
     Object.keys(data).some((k) => !allowed.includes(k))
   )
@@ -159,7 +160,7 @@ function migrateProject(data) {
   checkSelections(roomType, items);
   const planes = checkedPlanes(data.planes);
   const sketch =
-    version >= 3 ? checkedSketchRecord(data.sketch, planes,version===4) : null;
+    version >= 3 ? checkedSketchRecord(data.sketch, planes,version===4||(version===5&&Object.hasOwn(data.sketch,"graph"))) : null;
   return {
     schemaVersion: sketch ? version : 2,
     unit: "cm",
@@ -167,6 +168,7 @@ function migrateProject(data) {
     items: [...items],
     planes,
     ...(sketch ? { sketch } : {}),
+    ...(version===5?{interior:checkedInterior(data.interior)}:{}),
   };
 }
 function projectState(data) {
@@ -179,13 +181,14 @@ function readLocal(raw) {
   const data = JSON.parse(raw);
   if (Object.hasOwn(data, "planes")) return projectState(data);
   if (!Object.hasOwn(data, "schemaVersion")) return checkedPlanes(data);
-  const { schemaVersion, roomType, items, sketch, ...planes } = data;
+  const { schemaVersion, roomType, items, sketch, interior, ...planes } = data;
   return projectState({
     schemaVersion,
     unit: "cm",
     roomType,
     items,
     planes,
+    ...(Object.hasOwn(data,"interior")?{interior}:{}),
     ...(Object.hasOwn(data, "sketch") ? { sketch } : {}),
   });
 }
@@ -195,10 +198,11 @@ function projectFile(model) {
     roomType = null,
     items = [],
     sketch,
+    interior,
     ...planes
   } = model;
   return JSON.stringify(
-    { schemaVersion, unit: "cm", roomType, items, planes, sketch },
+    { schemaVersion, unit: "cm", roomType, items, planes, sketch, interior },
     null,
     2,
   );
@@ -323,4 +327,42 @@ function checkedPlanes(data) {
   }
   if (!preserved(data, checked)) throw Error("Desteklenmeyen kayıt");
   return checked;
+}
+
+// Schema 5 keeps the list and the placed scene independent. Reject malformed
+// history before exposing any part of an imported record to the renderer.
+function checkedInterior(layer){
+  function check(test){if(!test)throw Error('Mobilya verileri veya işlem geçmişi geçersiz.')}
+  function exact(obj,fields){
+    check(obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===fields.length&&fields.every(k=>Object.hasOwn(obj,k)));
+  }
+  function piece(p){
+    exact(p,['id','family','model','params','x','y','z','angle','anchor','links','materials','catalog']);
+    check(typeof p.id==='string'&&/^[-a-zA-Z0-9]{1,64}$/.test(p.id)&&typeof p.model==='string'&&typeof p.catalog==='string');
+    check([p.x,p.y,p.z,p.angle].every(v=>Number.isFinite(v)&&Math.abs(v)<=100000));
+    exact(p.anchor,['type','target']);
+    check(['floor','wall','piece'].includes(p.anchor.type)&&(p.anchor.target===null||typeof p.anchor.target==='string'));
+    check(Array.isArray(p.links)&&p.links.every(k=>typeof k==='string'));
+    exact(p.materials,['wood','oak','linen','fabric','clay','metal']);
+    check(Object.values(p.materials).every(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)));
+    Furniture.parts(p);
+  }
+  exact(layer,['pieces','undo','redo']);
+  check(Array.isArray(layer.pieces));
+  layer.pieces.forEach(piece);
+  check(new Set(layer.pieces.map(p=>p.id)).size===layer.pieces.length);
+  for(const key of ['undo','redo']){
+    const stack=layer[key],ids=new Map(layer.pieces.map(p=>[p.id,p]));
+    check(Array.isArray(stack)&&stack.length<=60);
+    for(const op of [...stack].reverse()){
+      exact(op,['before','after']);
+      if(op.before!==null)piece(op.before);
+      if(op.after!==null)piece(op.after);
+      check((op.before||op.after)&&(!op.before||!op.after||op.before.id===op.after.id));
+      const from=key==='undo'?op.after:op.before,to=key==='undo'?op.before:op.after;
+      if(from){check(JSON.stringify(ids.get(from.id))===JSON.stringify(from));ids.delete(from.id)}
+      if(to){check(!ids.has(to.id));ids.set(to.id,to)}
+    }
+  }
+  return structuredClone(layer);
 }

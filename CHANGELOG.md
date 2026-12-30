@@ -132,3 +132,9 @@ WebGL görünümü sıcak palete geçti. [Test ve geri dönüş](docs/V0432.md)
 Kapı, pencere, dik bölme duvarı ve duvar ölçülerini Adım 3'te düzenleme.
 Adım 4'te ortak plandan açıklıklar, kasa, cam, kanat ve semboller.
 Şema 4, bağlantılı geçmiş ve çevrimdışı kayıt. [Kullanım ve sınırlar](docs/V044.md)
+
+## V0.45 · TEST
+- Bölme duvarına kimlik üzerinden bağlı kapı ve pencere, yarım duvar denetimi.
+- Model 01'de altı parametrik aile, 2D/3D seçim, sürükleme, konum, dönüş ve ölçüler.
+- Şema 5, bağımsız işlem geçmişi ve yükseklik duyarlı çakışma uyarıları.
+- [Kullanım ve veri modeli](docs/V045.md) · [Performans](docs/PERF45.md)

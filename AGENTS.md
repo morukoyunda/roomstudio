@@ -59,3 +59,13 @@ Standart oda için 1–2 dakika bir tasarım hedefidir. Gerçek kullanıcılarla
 ## V0.44
 Read docs/V044.md. Preserve V0.43.2 as visual baseline. Keep production and
 previous previews intact. Only publish v44/ after both mandatory gates pass.
+
+## V0.45
+Read docs/V045.md and docs/PERF45.md. Keep feature/v0.44 (32b439e), earlier
+previews and production unchanged. Keep the 70 required cases per engine
+and the separate historical B16 signature. Run checks/engine.cjs,
+checks/families.cjs and checks/mesh.cjs with Node before both browser gates.
+New furniture families register builders in families.js. Never scale the entire
+model, infer placements from checkboxes, or discard a conflict on a room edit.
+Keep sketch, selections and the placed layer separate. Round drag results to
+0.5 cm. Validate all persisted geometry, parameters and history before import.

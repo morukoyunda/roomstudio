@@ -32,6 +32,7 @@ function setupSelections() {
   $("returnRoom").onclick = resumeRoom;
 }
 function renderItems(all) {
+  renderCatalog(all);
   const type = state.roomType || "free",
     selected = state.items || [];
   $("roomLabel").textContent = ROOM_TYPES[type];
@@ -100,6 +101,7 @@ function selectedProject(planes) {
   });
 }
 function resumeRoom() {
+  selectPiece(null);
   const sketch = state.sketch || legacySketch(state);
   if (!sketch) {
     alert(
@@ -180,6 +182,7 @@ function commitWizard() {
   let next;
   try {
     next = selectedProject(editGraph?graphModel(readBaseSpec(),editPoly,editGraph):roomModel(readRoomSpec()));
+    if(editingExisting && state.interior)next={...next,schemaVersion:5,interior:state.interior};
   } catch (e) {
     $("wizardError").textContent = e.message;
     return false;

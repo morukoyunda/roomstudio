@@ -1,0 +1,12 @@
+const F=require('../furniture.js'),assert=require('node:assert/strict');
+F.register('fixture','fixture',{width:60,depth:30,height:40},(p,add)=>add('piece','wood',0,0,0,p.width,p.depth,p.height));
+const a=F.create('fixture'),b=F.create('fixture');
+assert.notEqual(a.id,b.id);
+assert.equal(F.parts(a),F.parts(b));
+a.x=15.5;a.angle=90;a.z=3;
+assert.equal(F.bounds(a).top,43);
+assert.ok(Math.abs(F.bounds(a).outline[0][0]-30.5)<1e-7);
+a.params.width=60.5;assert.notEqual(F.parts(a),F.parts(b));
+a.params.width=NaN;assert.throws(()=>F.parts(a));
+F.release([]);assert.equal(F.cache.size,0);
+console.log('engine OK');

@@ -27,6 +27,9 @@ function applyGraph(g,poly,pick){
   renderWizard();
 }
 function removeFeature(){
+  if(editGraph.elements.some(e=>e.wall===editPick.id)){
+    $('wizardError').textContent='Önce bağlı kapı veya pencereyi taşıyın ya da silin.';return;
+  }
   const g=structuredClone(editGraph);
   g.elements=g.elements.filter(e=>e.id!==editPick.id);
   applyGraph(g,editPoly,null);
@@ -39,12 +42,12 @@ function featurePointerDown(ev){
   const screen=editScreen,p=sketchClient(ev,screen),g=structuredClone(editGraph)||wallGraph(editPoly);
   let e;
   if(kind){
-    const best=editPoly.map((_,i)=>{
-      const {a,u,n,L}=wallFrame(editPoly,i),v=sub2(p,a),x=dotRoom(v,u);
+    const best=hosts(g,kind).map((_,i)=>{
+      const {a,u,n,L}=hostFrame(editPoly,g,i),v=sub2(p,a),x=dotRoom(v,u);
       return {i,x,d:Math.hypot(dotRoom(v,n),Math.max(0,-x,x-L))};
     }).sort((a,b)=>a.d-b.d)[0];
     if(best.d*screen.k>23){$('wizardError').textContent='Bir duvar çizgisine dokunun.';return}
-    e=newFeature(kind,g.walls[best.i].id,Math.round(best.x*2)/2,readBaseSpec().H);
+    e=newFeature(kind,hosts(g,kind)[best.i].id,Math.round(best.x*2)/2,readBaseSpec().H);
     g.elements.push(e);
   }else e=g.elements.find(x=>x.id===hit.dataset.feature);
   if(!e)return;
@@ -152,7 +155,7 @@ function renderFeatures(){
     el.value=value;l.append(label,el);inputs.append(l);
   }
   if(feature){
-    field('wall','Referans duvar',e.wall,editGraph.walls.map((w,j)=>[w.id,'Duvar '+(j+1)]));
+    field('wall','Referans duvar',e.wall,hosts(editGraph,e.kind).map((w,j)=>[w.id,w.kind?'Bölme '+(j+1-editPoly.length):'Duvar '+(j+1)]));
     field('offset','Başlangıç → merkez',e.offset);
     if(e.kind==='partition'){
       field('length','Uzunluk',e.length);

@@ -10,10 +10,18 @@ function wallFrame(poly,i){
 function wallSizes(spec,w){
   return {T:w.thickness??spec.T,H:w.height??spec.H};
 }
+function hosts(g,kind){
+  return kind==='partition'?g.walls:[...g.walls,...g.elements.filter(x=>x.kind==='partition')];
+}
+function hostFrame(poly,g,i){
+  if(i<g.walls.length)return wallFrame(poly,i);
+  const part=hosts(g,'door')[i],f=featureFrame(poly,g,part);
+  return wallFrame([f.at(f.l),f.at(f.l,part.length)],0);
+}
 function featureFrame(poly,g,e){
-  const i=g.walls.findIndex(w=>w.id===e.wall);
+  const i=hosts(g,e.kind).findIndex(w=>w.id===e.wall);
   if(i<0) throw Error('Bağlı duvar bulunamadı.');
-  const f=wallFrame(poly,i), half=(e.width??e.thickness)/2;
+  const f=hostFrame(poly,g,i), half=(e.width??e.thickness)/2;
   return {...f,i,l:e.offset-half,r:e.offset+half};
 }
 function newFeature(kind,wall,offset,H){
@@ -59,7 +67,7 @@ function checkGraph(spec,poly,g){
     if(typeof e.kind!=='string'||!Object.hasOwn(featureNames,e.kind))fail('Bilinmeyen eleman.');
     const part=e.kind==='partition',door=e.kind==='door';
     unique(e,['kind','wall','id','offset','height',...(part?['length','thickness']:['width','sill']),...(door?['hinge','swing']:[])]);
-    const f=featureFrame(poly,g,e), {H,T}=wallSizes(spec,g.walls[f.i]);
+    const f=featureFrame(poly,g,e), {H,T}=wallSizes(spec,hosts(g,e.kind)[f.i]);
     if(!positive(e.height)||!Number.isFinite(e.offset)||(part?(!positive(e.length)||!positive(e.thickness)||e.height>spec.H):
       (!positive(e.width)||e.width<=6||e.height<=6||!Number.isFinite(e.sill)||e.sill<0||e.sill+e.height>H))||
       (door&&(e.sill!==0||!['left','right'].includes(e.hinge)||!['in','out'].includes(e.swing))))
@@ -69,11 +77,11 @@ function checkGraph(spec,poly,g){
     slots.push(f);
     const zone=featureZone(f,e,T);
     if(!zone.length)continue;
-    const outside=e.swing==='out';
+    const outside=e.swing==='out'&&f.i<poly.length;
     if(zone.slice(2).some(p=>insideRoom(...p,poly)===outside)||
       poly.some((p,i)=>i!==f.i&&zone.some((q,j)=>segmentsMeet(p,poly[(i+1)%poly.length],q,zone[(j+1)%zone.length])))||
-      zones.some(z=>touchesZone(z,zone)))fail('Sınır veya açılma alanı çakışıyor. Konumu, yönü ya da uzunluğu değiştirin.');
-    zones.push(zone);
+      zones.some(z=>z.e.id!==e.wall&&z.e.wall!==e.id&&touchesZone(z.zone,zone)))fail('Sınır veya açılma alanı çakışıyor. Konumu, yönü ya da uzunluğu değiştirin.');
+    zones.push({zone,e});
   }
 }
 function graphModel(spec,poly,g){
@@ -116,14 +124,14 @@ function roomSolids(shell,sketch){
   if(!sketch?.graph)return shell;
   const {poly,graph:g,dimensions}=sketch, solids=[];
   for(const box of shell){
-    const openings=box.p==='XZ'?g.elements.filter(e=>e.wall===g.walls[box.i]?.id&&e.kind!=='partition').sort((a,b)=>a.offset-b.offset):[];
+    const openings=box.p==='XZ'?g.elements.filter(e=>e.wall===hosts(g,'door')[box.i]?.id&&e.kind!=='partition').sort((a,b)=>a.offset-b.offset):[];
     if(!openings.length){solids.push(box);continue}
-    const {at,L}=wallFrame(poly,box.i),T=g.walls[box.i].thickness??dimensions[3],H=box.w.height;
+    const {at,L}=hostFrame(poly,g,box.i),T=hosts(g,'door')[box.i].thickness??dimensions[3],H=box.w.height;
     function piece(role,x,b,y,t,z,h){
       if(b-x<1e-8||h<1e-8)return;
       const pts=[at(x,y),at(b,y),at(b,t),at(x,t)];
-      if(role==='wall'&&x===0)pts[0]=box.v[0].slice(0,2);
-      if(role==='wall'&&b===L)pts[1]=box.v[1].slice(0,2);
+      if(role==='wall'&&x===0)pts[0]=box.v[box.i<poly.length?0:1].slice(0,2);
+      if(role==='wall'&&b===L)pts[1]=box.v[box.i<poly.length?1:2].slice(0,2);
       const v=[z,z+h].flatMap(level=>pts.map(p=>[...p,level]));
       solids.push({...box,v,role,lo:[0,1,2].map(i=>Math.min(...v.map(p=>p[i]))),hi:[0,1,2].map(i=>Math.max(...v.map(p=>p[i])))});
     }
@@ -152,8 +160,8 @@ function roomSolids(shell,sketch){
 function featureSymbols(poly,g,spec,X,Y,k,selected,plan=false){
   if(!g)return '';
   let svg='';
-  for(const e of g.elements){
-    const {i,at,l,r,u}=featureFrame(poly,g,e),T=wallSizes(spec,g.walls[i]).T;
+  for(const e of [...g.elements].sort((a,b)=>Number(b.kind==='partition')-Number(a.kind==='partition'))){
+    const {i,at,l,r,u}=featureFrame(poly,g,e),T=wallSizes(spec,hosts(g,e.kind)[i]).T;
     const [x,y]=at(e.offset),w=(r-l)*k,t=T*k,angle=-Math.atan2(u[1],u[0])*180/Math.PI;
     const color=selected===e.id?(plan?'#bb5420':'#ffbf69'):plan?'#294843':'#fff3d9';
     svg+='<g data-feature="'+e.id+'" transform="translate('+X(x)+' '+Y(y)+') rotate('+angle+')" stroke="'+color+'" stroke-width="2" fill="none">';

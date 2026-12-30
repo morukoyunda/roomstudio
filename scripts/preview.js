@@ -9,17 +9,17 @@ function transform(file,fn) {
   fs.writeFileSync(path,fn(fs.readFileSync(path,'utf8')));
 }
 for (const file of ['storage.js','index.html']) {
-  transform(file, s => s.replace(/roomstudio\.(project|saves|intro|discover)/g,'rsPreview44.$1')
-    .replace('<title>RoomStudio</title>','<title>RoomStudio TEST 44</title>')
-    .replace('class="version">44','class="version">TEST 44')
-    .replaceAll('roomstudio.json','roomstudio-preview-44.json'));
+  transform(file, s => s.replace(/roomstudio\.(project|saves|intro|discover)/g,'rsPreview45.$1')
+    .replace('<title>RoomStudio</title>','<title>RoomStudio TEST 45</title>')
+    .replace('class="version">45','class="version">TEST 45')
+    .replaceAll('roomstudio.json','roomstudio-preview-45.json'));
 }
 transform('manifest.webmanifest',s => JSON.stringify({...JSON.parse(s),
-  name:'RoomStudio TEST 44', short_name:'RS TEST 44', id:'./'},null,2)+'\n');
+  name:'RoomStudio TEST 45', short_name:'RS TEST 45', id:'./'},null,2)+'\n');
 transform('sw.js',s => {
-  const worker = s.replace('roomstudio-v44','rsPreview44-shell-v44')
+  const worker = s.replace('roomstudio-v45','rsPreview45-shell-v45')
     .replace(/    \/\/ Retain the previous[\s\S]*?caches.delete\(name\)\)\);/, '');
-  if (worker.includes('caches.delete') || !worker.includes('rsPreview44-shell-v44'))
+  if (worker.includes('caches.delete') || !worker.includes('rsPreview45-shell-v45'))
     throw Error('Unsafe preview worker');
   return worker;
 });

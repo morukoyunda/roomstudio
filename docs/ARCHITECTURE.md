@@ -159,3 +159,7 @@ Güncel kapsam ve geri dönüş için [V0.42 teknik kabul](V042.md) belgesini iz
 ## V0.44
 
 [Parametrik duvarlar, şema 4 ve kabul senaryosu](V044.md)
+
+## V0.45
+
+[Parametrik iç mekân ve şema 5](V045.md) · [Tarayıcı ölçümleri](PERF45.md)
