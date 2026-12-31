@@ -83,16 +83,33 @@ const Joinery=(()=>{
    if(i>=0&&a.z+Kitchen.body(a.family,a.params)>(s.graph?.walls[i].height??s.dimensions[2]))return 'Duvar yüksekliği yetersiz.';
    return '';
  }
- function* candidates(a,s,list,initial){
-   const options=[],near=(b,id=null)=>{
+ function* candidates(a,s,list,initial,{active,connect=true,radius=14}){
+   const options=[],near=(b,id,note)=>{
      const delta=Math.hypot(a.x-b.x,a.y-b.y);
-     if(initial||delta<=14)options.push({item:attach(b,s),id,delta});
+     if(initial||delta<=radius)options.push({item:attach(b,s),id,delta,note});
    };
-   for(const b of list)if(b.id!==a.id&&compatible(a,b)&&(!a.group||a.group!==b.group)){
-     for(const i of [1,0])near(align(b,a,i),b.id);
+   const map=new Map(list.map(b=>[b.id,b]));
+   const current=map.get(active);
+   const last=current&&compatible(a,current)?current:[...list].reverse().find(b=>compatible(a,b));
+   const priority=b=>last&&(last.group?b.group===last.group:b===last)?1:0;
+   const sorted=initial?[...list].sort((x,y)=>priority(y)-priority(x)):list;
+   if(connect)for(const b of sorted)if(b.id!==a.id&&compatible(a,b)&&(!a.group||a.group!==b.group)){
+     const used=b.links.map(id=>joint(b,map.get(id)));
+     for(const i of [1,0])if(!used.includes(i))
+       near(align(b,a,i),b.id,i?'Sağ uç →':'← Sol uç');
+
    }
    if(!initial)options.sort((a,b)=>a.delta-b.delta);
    yield* options;
+   if(initial&&a.family==='upperUnit'){
+     const bases=list.filter(x=>['baseUnit','sink','corner'].includes(x.family)&&wallAt(x,s)>=0);
+     const base=bases.find(x=>x.id===active)||bases.at(-1);
+     bases.sort((x,y)=>Number(y.group===base.group)-Number(x.group===base.group));
+     for(const b of bases){
+       const [x,y]=Furniture.pose(b)(0,(b.params.depth-a.params.depth)/2);
+       yield {item:attach({...a,x,y,angle:b.angle},s),id:null,note:'Alt dolabın üstü'};
+     }
+   }
    if(a.family==='island')return;
    for(let i=0;i<s.poly.length;i++){
      const f=wallFrame(s.poly,i),{width:w,depth:d,right:r,arm}=a.params;
@@ -105,14 +122,26 @@ const Joinery=(()=>{
      const start=arm?(r?w/2:f.L-w/2):initial?w/2:Math.max(w/2,Math.min(f.L-w/2,Furniture.half(offset)));
      for(let t=start;t<=f.L-w/2+1e-6;t+=Math.max(5,Math.ceil(f.L/100))){
        const [x,y]=f.at(t,d/2),delta=Math.hypot(a.x-x,a.y-y);
-       if(initial||delta<=14)yield {item:attach({...a,x,y,angle},s),id:null,delta};
+       if(initial||delta<=radius)yield {item:attach({...a,x,y,angle},s),id:null,delta,note:'Duvar '+(i+1)};
        if(arm||!initial)break;
      }
    }
  }
- function snap(a,s,list,initial=false){
+ function snap(a,s,list,initial=false,settings={}){
    const layout=floorLayout(s,list);
-   for(const opt of candidates(a,s,list,initial)){
+   for(const opt of candidates(a,s,list,initial,settings)){
+     // Extend a compatible run without overwriting a copied palette or
+     // changing an existing neighbour. Corner / sink builders own their cuts.
+     if(initial&&settings.extend&&opt.id&&opt.item.params.top&&opt.item.family!=='island'){
+       const host=list.find(x=>x.id===opt.id);
+       if(host.params.top&&!host.params.side&&host.family!=='island'){
+         const params={...opt.item.params};
+         for(const k of ['top','front','extra','rear'])params[k]=host.params[k];
+         const candidate={...opt.item,params,materials:{...opt.item.materials,oak:host.materials.oak}};
+         try{Furniture.parts(candidate)}catch{continue}
+         opt.item=candidate;
+       }
+     }
      if(!wallIssue(opt.item,s)&&!layout.issue(opt.item))return opt;
    }
    return null;
@@ -129,7 +158,9 @@ const Joinery=(()=>{
    }
  }
  function update(list,before,after,s,{unlink=false,join=null,group=false,unify=false}={}){
-   const next=list.map(i=>is(i)?structuredClone(i):i);
+   // Only topology changes can rewrite group membership outside the edited chain.
+   const topology=unlink||join||!after;
+   const next=list.map(i=>is(i)&&(topology||before?.group&&before.group===i.group)?structuredClone(i):i);
    const find=id=>next.find(i=>i.id===id);
    const old=before&&find(before.id);
    const a=after&&structuredClone(after);

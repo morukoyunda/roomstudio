@@ -1,5 +1,12 @@
 # RoomStudio — Sürüm geçmişi
 
+## V0.45.1.1 · TEST
+- Model 01'de isteğe bağlı seri ekleme, uygun uçtan devam, üst dolap önerisi ve ayarlanabilir bağlantı mesafesi.
+- Grup ölçüleri, toplu işlemler, dolap ve tezgâh renkleri. V6 dosyaları boşluksuz JSON ile yazılır.
+- Sabit çizim tamponları, değişen parçaların güncellenmesi ve yüksek piksel yoğunluğunda geçici kamera çözünürlüğü.
+- [Doğrulama](docs/V04511.md) · [Ölçümler](docs/PERF4511.md) · [Ankastre değerlendirmesi](docs/APPLIANCES452.md)
+
+
 **Doküman revizyonu:** 1.0 · 27 Aralık 2026  
 **Referans uygulama:** V0.23 · `568d6a589f1b3944dcadeaee32528607000b8986`  
 **Durum:** Başlangıç teknik kaydı. Koddan doğrulanan davranış, geçmiş test kaydı ve öneri birbirinden ayrılır.

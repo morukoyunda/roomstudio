@@ -204,7 +204,7 @@ function projectFile(model) {
   return JSON.stringify(
     { schemaVersion, unit: "cm", roomType, items, planes, sketch, interior },
     null,
-    2,
+    schemaVersion===6?0:2,
   );
 }
 function def(p, i) {

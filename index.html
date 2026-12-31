@@ -292,7 +292,7 @@ body.wizard-open #storageStatus,body.guide-lock #storageStatus,body.wizard-open 
 @media(min-width:600px){#roomTypes{grid-template-columns:repeat(4,minmax(0,1fr))}#roomTypes button{min-height:114px}#roomTypes svg{width:44px;height:44px}}
 @media(max-height:700px){#roomTypes{gap:7px;margin:10px 0}#roomTypes button{min-height:64px;padding:6px 2px;font-size:13px}#roomTypes svg{height:29px}.wizard-progress{margin:6px 0 12px}}
 @media(max-width:370px){#sketchHeading{font-size:12px}#itemChoices label{padding:8px;font-size:13px}}
-</style><link rel="stylesheet" href="./theme.css"><header id="appHeader"><div class="brand"><img src="./roomstudio-icon-v6-192.png" alt=""><div><h1>RoomStudio<span class="version">45.1</span></h1><small>SPATIAL DESIGN WORKSPACE</small></div></div><div class="head-actions"><button id="save" title="Projeyi kaydet">Kaydet</button><button id="load" title="Projeyi aç">Aç</button><input id="file" type="file" accept=".json" hidden></div></header>
+</style><link rel="stylesheet" href="./theme.css"><header id="appHeader"><div class="brand"><img src="./roomstudio-icon-v6-192.png" alt=""><div><h1>RoomStudio<span class="version">45.1.1</span></h1><small>SPATIAL DESIGN WORKSPACE</small></div></div><div class="head-actions"><button id="save" title="Projeyi kaydet">Kaydet</button><button id="load" title="Projeyi aç">Aç</button><input id="file" type="file" accept=".json" hidden></div></header>
 <section id="welcome" hidden aria-label="Başlangıç ekranı"><div class="eyebrow">ROOMSTUDIO · TASARIMINA BAŞLA</div><h2>Hayal et. Şekillendir. Yaşa.</h2><div class="welcome-grid"><button id="welcomeNew" class="welcome-choice primary"><strong>＋ Yeni oda oluştur</strong><small>Şekil ve ölçülerle adım adım başla.</small></button><button id="welcomeContinue" class="welcome-choice" hidden><strong>↗ Projeme devam et</strong><small>Cihazda kayıtlı tasarımını aç.</small></button><button id="welcomeLoad" class="welcome-choice"><strong>↑ Kayıtlı proje aç</strong><small>RoomStudio JSON dosyasını içe aktar.</small></button><button id="welcomeFree" class="welcome-choice"><strong>◇ Serbest tasarım</strong><small>Oda tipini serbest bırakarak başla.</small></button></div><div class="welcome-guide"><button id="welcomeDiscover" class="guide-trigger">✦ Discover</button><small id="welcomeGuideHint">Kısa gösterimlerle RoomStudio’yu keşfet.</small><button id="welcomeIntro" class="guide-trigger">Tanıtım</button></div></section>
 <main id="appWorkspace"><section class="workspace"><div class="modelBar" role="group" aria-label="Model görüntüleme">
 <button class="modelIcon" id="projectMenu" aria-expanded="false" aria-controls="projectMenuPanel" aria-label="Menü" title="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -310,10 +310,15 @@ body.wizard-open #storageStatus,body.guide-lock #storageStatus,body.wizard-open 
 <div id="pieceHistory" hidden><button id="pieceUndo" aria-label="Mobilya geri al">↶</button><button id="pieceRedo" aria-label="Mobilya yinele">↷</button></div><div id="pieceAlert" role="status"></div><div class="view-label" id="webglStatus">PERSPEKTİF</div><svg id="gizmo" class="orientation" viewBox="0 0 110 110" aria-label="Kamera yönüne bağlı XYZ koordinat sistemi"></svg></div><section id="piecePanel" hidden>
 <div class="pieceRow"><strong id="pieceName"></strong><button id="pieceRotate" aria-label="90 derece döndür">↻ 90°</button><button id="pieceCopy">Kopyala</button><button id="pieceRemove">Sil</button><button id="pieceClose" aria-label="Düzenlemeyi kapat">×</button></div>
 <div id="pieceBasic"></div><details id="pieceDetails"><summary>Konum ve gelişmiş ölçüler</summary><div id="unitControls" hidden>
-<button id="unitSnap" aria-pressed="true">Hizala</button>
+<select aria-label="Hizalama mesafesi" id="snapDistance"><option value="6">6 cm</option><option selected value="14">14 cm</option><option value="22">22 cm</option></select><button id="unitSnap" aria-pressed="true">Hizala</button>
+<button id="scopeGroup">Grubu seç</button><button id="deleteRun" hidden>Grubu sil</button>
 <button id="unitGroup" aria-pressed="true">Grubu taşı</button>
 <button id="unitDetach">Bağı ayır</button>
 <button id="unitTop">Tezgâhı birleştir</button>
+<details id="runInfo"><summary id="runTitle"></summary><p id="runStats"></p></details>
+<details id="paintUnit"><summary id="colorScope">Dolap rengi</summary>
+<select id="colorTarget" aria-label="Renklendirilecek bölüm"><option value="all">Gövde ve kapaklar</option><option value="front">Kapaklar</option><option value="top">Tezgâh</option><option value="body">Gövde</option></select>
+<div id="unitColors"></div></details>
 </div><div id="pieceMore"></div></details>
 </section><div class="status"><span id="gestureHint">Sürükle: döndür · İki parmak: yakınlaştır</span><span id="stats"></span></div><div class="model-tools" role="toolbar" aria-label="Oda ve eşya listesi"><button id="returnRoom">Odayı tekrar düzenle</button><button hidden id="selectTool" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 7 18 3-8 8-3Z"/></svg><span>Seç</span></button><button hidden id="createTool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>Oluştur</span></button><button id="propertiesTool" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>Mobilyalar ve eşyalar</span></button></div></section>
 <aside class="inspector" hidden aria-hidden="true"><section><div class="eyebrow">GEOMETRİ / CM</div><h2>Duvarlar ve yüzeyler</h2><p class="hint">Bir düzlem seç ve yüzey sayısını belirle.</p><button id="addAngled" class="angled-add">＋ Açılı duvar ekle</button><p class="hint angle-hint">A° ile açıyı değiştir; Snap ile mevcut duvarın ucuna bağla. Yeni duvar 45° ile başlar.</p><svg id="picker" viewBox="0 0 300 160"></svg><div id="controls"></div></section><section class="project-actions"><div class="eyebrow">PROJE</div><div class="tools"><button id="example">Örnek oda</button><button id="clear">Temizle</button></div><small>Değişiklikler cihazında otomatik saklanır.</small></section></aside></main>
@@ -327,7 +332,10 @@ body.wizard-open #storageStatus,body.guide-lock #storageStatus,body.wizard-open 
 <dialog id="itemsPanel" aria-labelledby="panelTitle">
 <div class="panelHead"><strong id="roomLabel"></strong><button id="closeItems" aria-label="Kapat">×</button></div>
 <h2 id="panelTitle">Mobilyalar ve eşyalar</h2>
-<p id="catalogNote"></p>
+<div id="quickRow"><button id="serialAdd" aria-pressed="false">Seri ekle</button>
+<button id="autoJoin" aria-pressed="true">Otomatik bağla</button></div>
+<p id="catalogNote" role="status"></p>
+<label id="seriesMount" hidden>Üst dolap · Montaj (cm) <input id="seriesZ" type="number" step="0.5" inputmode="decimal"></label>
 <div class="filters"><button id="suggestItems">Önerilenler</button><button id="allItems">Tüm mobilyalar ve eşyalar</button></div>
 <button id="kitchenFilter">Mutfak</button>
 <div id="furnishList"></div><div id="placedList"></div><strong>Alışveriş listesi</strong><p>İşaretledikleriniz yalnızca listeye eklenir.</p><div id="itemChoices" role="group" aria-label="Eşya listesi"></div>
@@ -356,6 +364,7 @@ body.wizard-open #storageStatus,body.guide-lock #storageStatus,body.wizard-open 
 <script src="./layout.js"></script>
 <script src="./visualization.js"></script>
 <script src="./technical.js"></script>
+<script src="./unit-tools.js"></script>
 <script src="./interior.js"></script>
 <script src="./storage.js"></script>
 <script src="./history-buttons.js"></script>
@@ -537,18 +546,33 @@ const sceneColors = (() => {
     x:rgb('clay'),y:rgb('petrol'),z:rgb('model-z'),selection:rgb('orange') };
 })();
 function initGL(){if(!gl){$('webglStatus').textContent='WebGL bu cihazda açılamadı. Plan görünümü kullanılabilir.';return}try{prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 c;attribute float opacity;varying float alpha;uniform vec3 eye,right,up,forward;uniform vec4 lens;varying vec3 color;void main(){vec3 q=p-eye;float z=dot(q,forward);gl_Position=vec4(dot(q,right)*lens.x,dot(q,up)*lens.y,z*lens.z+lens.w,z);color=c;alpha=opacity;}'));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;varying float alpha;void main(){gl_FragColor=vec4(color,alpha);}'));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);buf=gl.createBuffer();loc={p:gl.getAttribLocation(prog,'p'),c:gl.getAttribLocation(prog,'c'),alpha:gl.getAttribLocation(prog,'opacity')};gl.vertexAttrib1f(loc.alpha,1);for(let k of ['eye','right','up','forward','lens'])loc[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);$('webglStatus').textContent='MODEL 01 · 4/4'}catch(e){prog=null;$('webglStatus').textContent='3D motoru başlatılamadı';console.error(e)}}
-function renderScene(){if(!gl||!prog||iso.hidden||!iso.clientWidth)return;let rect=iso.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(iso.width!==w||iso.height!==h){iso.width=w;iso.height=h}let objs=roomSolids(boxes(),state.sketch),all=[[0,0,0],[100,100,0],...objs.flatMap(corners)],lo=[0,1,2].map(i=>Math.min(...all.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...all.map(p=>p[i]))),center=lo.map((v,i)=>(v+hi[i])/2),r=Math.max(70,Math.hypot(...sub(hi,lo))/2),aspect=w/h,tan=Math.tan(Math.PI/8),dist=r*1.22/Math.sin(Math.atan(tan*Math.min(1,aspect)))/zoom;
+// A short burst of slow high-DPI orbit events may use a smaller drawing
+// buffer. CSS coordinates, ray casting and the technical plan stay unchanged.
+let orbitTime=0,slowOrbit=0,orbitScale=1,restoreOrbit;
+function orbitFrame(){
+ if(devicePixelRatio>1.5){
+   const time=performance.now(),dt=time-orbitTime;
+   slowOrbit=dt>24&&dt<180?slowOrbit+1:0;orbitTime=time;
+   if(slowOrbit>=3)orbitScale=.85;
+   clearTimeout(restoreOrbit);
+   restoreOrbit=setTimeout(()=>{
+     slowOrbit=0;orbitTime=0;
+     if(orbitScale!==1){orbitScale=1;redraw()}
+   },190);
+ }
+ redraw();
+}
+function renderScene(){if(!gl||!prog||iso.hidden||!iso.clientWidth)return;let rect=iso.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1)*orbitScale,w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(iso.width!==w||iso.height!==h){iso.width=w;iso.height=h}let objs=roomSolids(boxes(),state.sketch),all=[[0,0,0],[100,100,0],...objs.flatMap(corners)],lo=[0,1,2].map(i=>Math.min(...all.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...all.map(p=>p[i]))),center=lo.map((v,i)=>(v+hi[i])/2),r=Math.max(70,Math.hypot(...sub(hi,lo))/2),aspect=w/h,tan=Math.tan(Math.PI/8),dist=r*1.22/Math.sin(Math.atan(tan*Math.min(1,aspect)))/zoom;
 let ca=Math.cos(angle),sa=Math.sin(angle),ce=Math.cos(elevation),se=Math.sin(elevation),out=[ce*ca,ce*sa,se],right=[-sa,ca,0],up=[-se*ca,-se*sa,ce],forward=mul(out,-1),target=add(center,add(mul(right,panX),mul(up,panY))),eye=add(target,mul(out,dist)),near=Math.max(.05,r*.0002),far=dist+r*30+Math.abs(panX)+Math.abs(panY);if(transformDrag){({eye,right,up,forward,tan,aspect,dist,near,far}=transformDrag.cam)}camera={eye,right,up,forward,tan,aspect,dist,rect,r,near,far};drawGizmo(right,up,forward);gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);for(let [k,v] of Object.entries({eye,right,up,forward}))gl.uniform3fv(loc[k],v);gl.uniform4fv(loc.lens,[1/(tan*aspect),1/tan,(far+near)/(far-near),-2*far*near/(far-near)]);
 let lines=[],tri=[],edges=[];function vertex(arr,p,c){arr.push(...p,...c)}function line(arr,a,b,c){vertex(arr,a,c);vertex(arr,b,c)}let extent=Math.max(r*2,150),step=Math.pow(10,Math.floor(Math.log10(extent/9))),grid=Math.ceil(extent/step)*step,cx=Math.round(center[0]/step)*step,cy=Math.round(center[1]/step)*step;const gridZ=lo[2]-.1;
 for(let i=-grid;i<=grid+.1;i+=step){
  line(lines,[cx+i,cy-grid,gridZ],[cx+i,cy+grid,gridZ],sceneColors.grid);
  line(lines,[cx-grid,cy+i,gridZ],[cx+grid,cy+i,gridZ],sceneColors.grid)
 }let al=Math.max(100,r*.65);line(lines,[0,0,.03],[al,0,.03],sceneColors.x);line(lines,[0,0,.04],[0,al,.04],sceneColors.y);line(lines,[0,0,0],[0,0,al],sceneColors.z);
-function batch(data,mode,alpha=false){
+function batch(data,mode,alpha=false,key=null){
  if(!data.length)return;
  const n=alpha?7:6;
- gl.bindBuffer(gl.ARRAY_BUFFER,buf);
- gl.bufferData(gl.ARRAY_BUFFER,data instanceof Float32Array?data:new Float32Array(data),gl.DYNAMIC_DRAW);
+ bindBatch(key,data,buf);
  gl.enableVertexAttribArray(loc.p);gl.enableVertexAttribArray(loc.c);
  gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,n*4,0);
  gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,n*4,12);
@@ -567,7 +591,7 @@ function pan(dx,dy){if(!camera)return;let k=2*camera.dist*camera.tan/camera.rect
 function zoomBy(f){zoom=clamp(zoom*f,.15,15)}
 function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;renderScene()})}
 iso.addEventListener('pointerdown',e=>{if(transformDrag)return;if(e.pointerType==='mouse'&&e.button>2)return;e.preventDefault();let p=local(e);if(!pointers.size){drag=false;down=p}pointers.set(e.pointerId,p);try{iso.setPointerCapture(e.pointerId)}catch(_){}if(pointers.size>1){drag=true;}});
-iso.addEventListener('pointermove',e=>{let old=pointers.get(e.pointerId);if(!old)return;e.preventDefault();let before=pair(),p=local(e),dx=p.x-old.x,dy=p.y-old.y;p.pan=old.pan;pointers.set(e.pointerId,p);let after=pair();if(before&&after){drag=true;if(before.d>2)zoomBy(after.d/before.d);pan(after.x-before.x,after.y-before.y)}else{if(down&&Math.hypot(p.x-down.x,p.y-down.y)>3){drag=true;}if(!drag)return;if(old.pan)pan(dx,dy);else{angle-=dx*.012;elevation=clamp(elevation+dy*.012,-1.48,1.48)}}redraw()});
+iso.addEventListener('pointermove',e=>{let old=pointers.get(e.pointerId);if(!old)return;e.preventDefault();let before=pair(),p=local(e),dx=p.x-old.x,dy=p.y-old.y;p.pan=old.pan;pointers.set(e.pointerId,p);let after=pair();if(before&&after){drag=true;if(before.d>2)zoomBy(after.d/before.d);pan(after.x-before.x,after.y-before.y)}else{if(down&&Math.hypot(p.x-down.x,p.y-down.y)>3){drag=true;}if(!drag)return;if(old.pan)pan(dx,dy);else{angle-=dx*.012;elevation=clamp(elevation+dy*.012,-1.48,1.48)}}orbitFrame()});
 function release(e,cancel=false){if(!pointers.has(e.pointerId))return;let p=local(e);pointers.delete(e.pointerId);if(!pointers.size&&!drag&&!cancel)pick(p.x,p.y)}
 iso.addEventListener('pointerup',e=>release(e));iso.addEventListener('pointercancel',e=>release(e,true));iso.addEventListener('lostpointercapture',e=>release(e,true));iso.addEventListener('wheel',e=>{e.preventDefault();if(transformDrag)return;zoomBy(Math.exp(-clamp(e.deltaY,-180,180)*.005));redraw()},{passive:false});iso.addEventListener('contextmenu',e=>e.preventDefault());
 function resetCamera(){angle=-.8;elevation=.58;zoom=1;panX=panY=0;redraw()}

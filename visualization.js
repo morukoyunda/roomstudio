@@ -47,13 +47,41 @@ function facing(quad,eye){
   const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
   return dot(normal,sub(eye,quad[0]))>0;
 }
+// Three bounded slots for static geometry. Selection and transparency
+// still use the streaming buffer. Compare values, not mutable state identity.
+const fixedBatches=new Map();
+function bindBatch(key,data,stream){
+  if(!key){
+    gl.bindBuffer(gl.ARRAY_BUFFER,stream);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);
+    return;
+  }
+  let slot=fixedBatches.get(key);
+  if(!slot){
+    slot={buffer:gl.createBuffer(),values:[]};
+    fixedBatches.set(key,slot);
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER,slot.buffer);
+  const last=slot.values;
+  if(last.length===data.length){
+    let i=0;while(i<data.length&&data[i]===last[i])i++;
+    if(i===data.length)return;
+  }
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+  slot.values=data;
+}
+function releaseBatches(){
+  for(const slot of fixedBatches.values())gl.deleteBuffer(slot.buffer);
+  fixedBatches.clear();
+}
+window.addEventListener('pagehide',releaseBatches);
 function renderShell(objs,out,camera,lines,tri,edges,batch){
   const {eye,forward}=camera;
   const faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
   const shades=[.64,1,.91,.78,.95,.85],indices=[0,1,2,0,2,3];
   const sides=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
   const map=presentation.walls==='cut'?wallIndexMap(roomSketch()):null;
-  const translucent=[],faintEdges=[],groups=[],strip=selectionStrip(currentPiece(),camera);
+  const translucent=[],faintEdges=[],groups=[],strip=UnitTools.selected(currentPiece()).flatMap(a=>selectionStrip(a,camera));
   for(const o of objs){
     const id=o.p+':'+o.i,opacity=wallOpacity(o,map?.get(id),eye);
     const entry={id,role:o.role||'body',opacity,faces:0,edges:0};
@@ -78,12 +106,12 @@ function renderShell(objs,out,camera,lines,tri,edges,batch){
       entry.edges++;
     }
   }
-  batch(lines,gl.LINES);
+  batch(lines,gl.LINES,false,'grid');
   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
-  batch(tri,gl.TRIANGLES);
+  batch(tri,gl.TRIANGLES,false,'shell');
   drawFurniture();
   gl.disable(gl.POLYGON_OFFSET_FILL);
-  batch(edges,gl.LINES);
+  batch(edges,gl.LINES,false,'edges');
   if(strip.length){
     const data=[];
     for(const point of strip)data.push(...point,...sceneColors.selection);

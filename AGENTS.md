@@ -90,3 +90,12 @@ Keep mounting in z, validate every joint and the entire proposed move before
 committing. Never mutate an existing pieces array. Version 6 uses reversible
 scene snapshots for kitchen operations and preserves previous version 5 history.
 Keep countertop meshes derived from dimensions. No kitchen controls in step 3.
+
+## V0.45.1.1
+Preserve 83 V0.45.1 cases, its upgrade case and nine stability scenarios.
+Require all 93 functional passes on each engine, historical B16 separately
+and negative controls before staging v45-1-1/. Never overwrite v45-1/.
+Use separate persistent processes with the origin stopped for cold recovery.
+Run benchmarks serially, alternating baseline and candidate. Separate device
+claims from automation. Keep geometry keys independent of palette changes.
+Serial insert is optional. Validate the whole group before any mutation.

@@ -640,3 +640,20 @@ body #appWorkspace .workspace .viewport #iso {display:block;background:transpare
 #unitControls button[aria-pressed=true],#kitchenFilter[aria-pressed=true]{color:white;background:var(--petrol)}
 #kitchenFilter{margin-top:8px;width:100%}
 #furnishList small{font-size:11px}
+
+#quickRow{display:flex;gap:6px;flex-wrap:wrap}
+#quickRow button,#seriesZ,#unitControls select,#unitControls summary,#unitControls button{min-height:44px;min-width:44px;padding:7px 10px;border-radius:10px;background:var(--cream);color:var(--deep);border:1px solid var(--sand)}
+#quickRow button[aria-pressed=true],#unitControls button[aria-pressed=true]{background:var(--petrol);color:white}
+#itemsPanel:has(#serialAdd[aria-pressed=true]) #closeItems{width:auto;padding:5px 12px;font-size:15px}
+#seriesMount:not([hidden]){display:flex;gap:8px;align-items:center;color:var(--deep)}
+#seriesZ{width:96px;font-size:16px}
+#pieceAlert.valid:not(:empty){background:var(--deep);color:white}
+#unitControls details{flex-basis:100%;min-width:0}
+#unitControls summary{display:list-item}
+#unitControls summary,#runStats{font-size:14px;color:var(--deep);line-height:1.6}
+#unitControls select{font-size:16px}
+#unitColors{display:flex;flex-wrap:wrap;gap:3px}
+#unitColors button{height:44px;width:44px;background:var(--tone);border:4px solid var(--paper);box-shadow:inset 0 0 0 1px #29484340;border-radius:50%}
+#unitControls #deleteRun{color:#92391a}
+#unitControls [hidden],#pieceRemove[hidden]{display:none!important}
+#pieceAlert.valid:not(:empty){color:white;background:#416f68}

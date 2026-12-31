@@ -7,20 +7,50 @@ const pieces=()=>state.interior?.pieces||[];
 const roomSketch=()=>state.sketch||legacySketch(state);
 const itemTitle=item=>Furniture.families.get(item.family).title;
 const icons=new Map();
-let kitchenSnapEnabled=true,moveCabinetGroup=true;
+let kitchenSnapEnabled=true,moveCabinetGroup=true,series=false,autoJoin=true;
+function serialMode(on){
+  series=on;
+  $('serialAdd').setAttribute('aria-pressed',String(on));
+  $('serialAdd').textContent=on?'Seri ekleme açık':'Seri ekle';
+  $('closeItems').textContent=on?'Bitti':'×';
+  $('seriesMount').hidden=true;
+  $('catalogNote').textContent=on?'Her dokunuş bir parça ekler. Bitirmek için Bitti’ye dokunun.':'Mobilyaya dokunarak odaya ekleyin.';
+}
+function placedButtons(){
+  $('placedList').replaceChildren();
+  pieces().forEach((item,i)=>{
+    const b=document.createElement('button');
+    b.textContent=itemTitle(item)+' '+(i+1)+' · Düzenle';
+    b.onclick=()=>{
+      const advanced=series&&Kitchen.is(item);
+      $('itemsPanel').close();selectPiece(item.id);
+      if(advanced)$('pieceDetails').open=true;
+    };
+    $('placedList').append(b);
+  });
+}
+function placementNotice(message){
+  $($('itemsPanel').open?'catalogNote':'pieceAlert').textContent=message;
+}
+function placed(item,note){
+  const multi=series&&$('itemsPanel').open;
+  if(!multi&&$('itemsPanel').open)$('itemsPanel').close();
+  selectPiece(item.id);
+  if(multi){
+    placedButtons();
+    $('seriesMount').hidden=item.family!=='upperUnit';
+    $('seriesZ').value=item.z;
+  }
+  placementNotice(itemTitle(item)+' · '+note+(multi?' · '+pieces().length+' parça':''));
+}
 function renderCatalog(all,onlyKitchen=false){
   $('kitchenFilter').onclick=()=>renderCatalog(false,true);
   const kitchen=onlyKitchen||(!all&&state.roomType==='kitchen');
   $('kitchenFilter').setAttribute('aria-pressed',String(kitchen));
   const list=$('furnishList');
   list.replaceChildren();
-  $("placedList").replaceChildren();
-  pieces().forEach((item,i)=>{
-    const b=document.createElement("button");
-    b.textContent=itemTitle(item)+" "+(i+1)+" · Düzenle";
-    b.onclick=()=>{$("itemsPanel").close();selectPiece(item.id)};
-    $("placedList").append(b);
-  });
+  $('autoJoin').hidden=!kitchen;
+  placedButtons();
   for(const key of kitchen?Kitchen.keys:(!all&&preferred[state.roomType])||[...Furniture.families.keys()].filter(k=>!Kitchen.keys.includes(k))){
     const item=Furniture.create(key);
     if(!icons.has(key))icons.set(key,FurnishView.icon(item));
@@ -31,42 +61,46 @@ function renderCatalog(all,onlyKitchen=false){
       const {width,depth,height}=item.params;
       b.innerHTML+='<small>'+width+' × '+depth+' × '+height+' cm</small>';
     }
-    b.onclick=()=>addPiece(item);
+    b.onclick=()=>addPiece(Furniture.create(key));
     list.append(b);
   }
   $('catalogNote').textContent=roomSketch()?'Mobilyaya dokunarak odaya ekleyin.':'Bu eski planın sınırı belirlenemedi. Liste kullanılabilir.';
 }
-function addPiece(item){
+function addPiece(item,copy=false){
   const sketch=roomSketch();
   if(!sketch){$('catalogNote').textContent='Oda sınırı belirlenemedi. Liste kullanılabilir.';return}
   if(Kitchen.is(item)){
     item={...item,links:[],group:null};
-    const opt=Joinery.snap(item,sketch,pieces(),true);
+    const opt=Joinery.snap(item,sketch,pieces(),true,{active:chosenPiece,connect:autoJoin,extend:!copy});
     const found=opt?.item||(!['corner','upperUnit'].includes(item.family)&&floorLayout(sketch,pieces()).locate(item));
     if(!found){
-      $('catalogNote').textContent=item.family==='corner'?'Boş bir 90° köşe gerekli.':'Uygun yer yok. Önce boşluk açın.';
+      placementNotice(item.family==='corner'?'Boş bir 90° köşe gerekli.':'Uygun yer yok. Önce boşluk açın.');
       return;
     }
     try{
       changeKitchen(null,found,{join:opt?.id});
-      if($('itemsPanel').open)$('itemsPanel').close();
-      selectPiece(item.id);
-    }catch(err){$('catalogNote').textContent=err.message}
+      placed(found,opt?.note||'Eklendi');
+    }catch(err){placementNotice(err.message)}
     return;
   }
   const layout=floorLayout(sketch,pieces()),found=layout.locate(item);
+  if(!found&&(series||copy)){placementNotice('Boş alan bulunamadı. Önce yer açın.');return}
   if(!found){
     item.x=Furniture.half(sketch.poly.reduce((a,p)=>a+p[0],0)/sketch.poly.length);
     item.y=Furniture.half(sketch.poly.reduce((a,p)=>a+p[1],0)/sketch.poly.length);
   }
-  if($('itemsPanel').open)$('itemsPanel').close();
   changePiece(null,found||item);
-  selectPiece(item.id);
+  placed(found||item,'Eklendi');
   if(!found)$('pieceAlert').textContent='Yer bulunamadı. Sürükleyin veya konum girin.';
 }
 function changeKitchen(before,after,options={}){
   const layer=state.interior||{pieces:[],undo:[],redo:[]};
   const next=Joinery.update(layer.pieces,before,after,roomSketch(),{group:moveCabinetGroup,...options});
+  commitUnits(next);
+}
+function commitUnits(next){
+  const layer=state.interior||{pieces:[],undo:[],redo:[]};
+  if(JSON.stringify(layer.pieces)===JSON.stringify(next))return;
   const op={before:layer.pieces,after:next};
   state={...state,sketch:roomSketch(),roomType:state.roomType??null,items:state.items||[],schemaVersion:6,
     interior:{pieces:next,undo:[...layer.undo,op].slice(-60),redo:[]}};
@@ -85,13 +119,20 @@ function changePiece(before,after,field=null){
     interior:{pieces:next,undo:[...history,{before,after}].slice(-60),redo:[]}};
   draw();
 }
-let cachedLayer=null,cachedMeshes;
+let cachedLayer=null,cachedMeshes,slotIds=[];
 function furnitureScene(){
   const items=pieces();
   // Editing replaces the array, cameras retain it.
   if(items===cachedLayer)return cachedMeshes;
   FurnishView.release(items);
-  const meshes=items.map(i=>FurnishView.triangles(i));
+  // Editing promotes the active item to the end of the project list. GPU
+  // slots must not follow that UI ordering or a single edit shifts every mesh.
+  const pending=new Map(items.map(i=>[i.id,i]));
+  const stable=[];
+  for(const id of slotIds)if(pending.has(id)){stable.push(pending.get(id));pending.delete(id)}
+  stable.push(...pending.values());
+  slotIds=stable.map(i=>i.id);
+  const meshes=stable.map(i=>FurnishView.triangles(i));
   cachedLayer=items;
   return cachedMeshes=meshes;
 }
@@ -103,6 +144,7 @@ function selectPiece(id){
   if(!id)$('pieceDetails').open=false;
   const item=currentPiece(),panel=$('piecePanel');
   panel.hidden=!item;
+  UnitTools.render(item);
   if(item){
     const unit=Kitchen.is(item);
     $('unitControls').hidden=!unit;
@@ -170,6 +212,7 @@ function refreshPieceTools(){
   $('pieceUndo').disabled=!layer?.undo.length;
   $('pieceRedo').disabled=!layer?.redo.length;
   if(!currentPiece())$('piecePanel').hidden=true;
+  else if(currentPiece().group&&$('runInfo').open)UnitTools.render(currentPiece());
   if(!pieces().length){$('pieceAlert').textContent='';releaseFurniture();return}
   const layout=floorLayout(roomSketch(),pieces());
   const conflict=pieces().find(p=>Joinery.wallIssue(p,roomSketch())||layout.issue(p));
@@ -180,14 +223,15 @@ function paintPieces(){
   if(currentView==='plan')drawTopPlan(boxes());else redraw();
 }
 function planPieces(X,Y,k){
+  const selectedIds=new Set(UnitTools.selected(currentPiece()).map(a=>a.id));
   let s='';
   for(const item of [...pieces()].sort((a,b)=>a.z-b.z)){
-    const selected=item.id===chosenPiece;
+    const selected=selectedIds.has(item.id);
     s+='<g data-piece="'+item.id+'" transform="translate('+X(item.x)+' '+Y(item.y)+') rotate('+(-item.angle)+') scale('+k+')">';
     const upper=item.family==='upperUnit';
     if(upper)s+='<g opacity=".4">';
     for(const p of [...Furniture.parts(item)].sort((a,b)=>a.z+a.h-b.z-b.h)){
-      s+='<rect x="'+p.x+'" y="'+(-p.y-p.d)+'" width="'+p.w+'" height="'+p.d+'" rx="'+p.r+'" fill="'+item.materials[p.material]+'" stroke="#735644" stroke-width=".7"/>';
+      s+='<rect x="'+p.x+'" y="'+(-p.y-p.d)+'" width="'+p.w+'" height="'+p.d+'" rx="'+p.r+'" fill="'+FurnishView.paint(item,p)+'" stroke="#735644" stroke-width=".7"/>';
     }
     if(upper)s+='</g><rect x="'+(-item.params.width/2)+'" y="'+(-item.params.depth/2)+'" width="'+item.params.width+'" height="'+item.params.depth+'" fill="none" stroke="#294843" stroke-width="2" stroke-dasharray="5 3"/>';
     if(selected)s+='<rect x="'+(-item.params.width/2)+'" y="'+(-item.params.depth/2)+'" width="'+item.params.width+'" height="'+item.params.depth+'" fill="none" stroke="#be5a12" stroke-width="4"/>';
@@ -234,6 +278,7 @@ function groundPoint(ev,d){
   return add(c.eye,mul(ray,(d.before.z-c.eye[2])/ray[2]));
 }
 function bindInterior(){
+  UnitTools.bind();
   const attempt=fn=>{try{fn()}catch(err){$('pieceAlert').textContent=err.message}};
   $('unitSnap').onclick=()=>{kitchenSnapEnabled=!kitchenSnapEnabled;$('unitSnap').setAttribute('aria-pressed',String(kitchenSnapEnabled))};
   $('unitGroup').onclick=()=>{moveCabinetGroup=!moveCabinetGroup;$('unitGroup').setAttribute('aria-pressed',String(moveCabinetGroup))};
@@ -243,7 +288,22 @@ function bindInterior(){
   $('pieceRotate').onclick=()=>attempt(()=>{
     const before=currentPiece();changePiece(before,{...before,angle:(before.angle+90)%360});selectPiece(before.id);
   });
-  $('pieceCopy').onclick=()=>addPiece({...structuredClone(currentPiece()),id:crypto.randomUUID()});
+  $('pieceCopy').onclick=()=>addPiece({...structuredClone(currentPiece()),id:crypto.randomUUID()},true);
+  $('serialAdd').onclick=()=>serialMode(!series);
+  $('autoJoin').onclick=()=>{
+    autoJoin=!autoJoin;
+    $('autoJoin').setAttribute('aria-pressed',String(autoJoin));
+    placementNotice(autoJoin?'Uygun uçlara bağlanır.':'Dolaplar bağımsız eklenir.');
+  };
+  $('itemsPanel').addEventListener('close',()=>serialMode(false));
+  $('seriesZ').onchange=()=>{
+    const a=currentPiece(),z=$('seriesZ').valueAsNumber;
+    if(a?.family!=='upperUnit')return;
+    try{
+      if(!Number.isFinite(z))throw Error('Montaj yüksekliği girin.');
+      changeKitchen(a,{...a,z});selectPiece(a.id);placementNotice('Montaj · '+z+' cm');
+    }catch(err){$('seriesZ').value=a.z;placementNotice(err.message)}
+  };
   $('pieceRemove').onclick=()=>{changePiece(currentPiece(),null);selectPiece(null)};
   $('pieceUndo').onclick=()=>pieceHistory(true);
   $('pieceRedo').onclick=()=>pieceHistory(false);
@@ -270,14 +330,15 @@ function bindInterior(){
       d.next={...a,x:Furniture.half(a.x+p[0]-d.origin[0]),y:Furniture.half(a.y+p[1]-d.origin[1])};
       chosenPiece=a.id;
       if(Kitchen.is(a)){
-        const opt=kitchenSnapEnabled&&!a.group&&Joinery.snap(d.next,roomSketch(),d.layer.pieces);
+        const opt=kitchenSnapEnabled&&!a.group&&Joinery.snap(d.next,roomSketch(),d.layer.pieces,false,{connect:autoJoin,radius:Number($('snapDistance').value)});
         if(opt)d.next=opt.item;
         d.opts={join:opt?.id,group:moveCabinetGroup};d.error=null;
         try{
           const next=Joinery.update(d.layer.pieces,a,d.next,roomSketch(),d.opts);
           state={...state,interior:{...d.layer,pieces:next}};paintPieces();
-          if(opt)$('pieceAlert').textContent=opt.id?'Bağlanacak · Bırakın':'Duvara hizalandı';
-        }catch(err){d.error=err.message;$('pieceAlert').textContent=d.error}
+          $('pieceAlert').classList.toggle('valid',!!opt);
+          if(opt)$('pieceAlert').textContent=opt.id?opt.note+' · Bağlamak için bırakın':'Duvara hizalandı';
+        }catch(err){$('pieceAlert').classList.remove('valid');d.error=err.message;$('pieceAlert').textContent=d.error}
         return;
       }
       state={...state,interior:{...d.layer,pieces:d.layer.pieces.map(i=>i.id===a.id?d.next:i)}};
@@ -289,6 +350,7 @@ function bindInterior(){
       if(!d||d.pointer!==e.pointerId)return;
       e.stopImmediatePropagation();
       if(type==='pointerup'){swallowFeatureClick=e.pointerType==='touch';move(e)}
+      $('pieceAlert').classList.remove('valid');
       activeMove=null;
       state={...state,interior:d.layer};
       if(type==='pointerup'&&d.next&&!d.error){
@@ -305,7 +367,7 @@ function bindInterior(){
 let sceneBuffer=null,uploaded=[];
 function releaseFurniture(){
   if(sceneBuffer){gl.deleteBuffer(sceneBuffer);sceneBuffer=null}
-  cachedLayer=cachedMeshes=null;uploaded=[];FurnishView.release([]);
+  slotIds=[];cachedLayer=cachedMeshes=null;uploaded=[];FurnishView.release([]);
 }
 function drawFurniture(){
   if(!pieces().length){if(sceneBuffer)releaseFurniture();return}
