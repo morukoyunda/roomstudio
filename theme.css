@@ -634,3 +634,9 @@ body #appWorkspace .workspace .viewport #iso {display:block;background:transpare
  #roomInfo {width:300px}
  #infoToggle,#wallMode,#dimensionMode {font-size:12px}
 }
+
+#unitControls:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin:5px auto}
+#unitControls button,#kitchenFilter{min-height:44px;min-width:44px;color:var(--deep);background:var(--cream);border:1px solid var(--sand);border-radius:10px}
+#unitControls button[aria-pressed=true],#kitchenFilter[aria-pressed=true]{color:white;background:var(--petrol)}
+#kitchenFilter{margin-top:8px;width:100%}
+#furnishList small{font-size:11px}

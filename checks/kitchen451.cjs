@@ -1,0 +1,20 @@
+const F=require('../furniture.js'),K=require('../kitchen.js'),assert=require('assert/strict'),V=require('../furniture-view.js');
+const dims=[[60,60,86],[60,35,70],[60,60,210],[90,90,86],[80,60,86],[120,80,90]];
+K.keys.forEach((key,i)=>{
+ const a=F.create(key),p=a.params;
+ assert.deepEqual([p.width,p.depth,p.height],dims[i]);
+ assert.equal(a.z,i===1?145:0);
+ assert(V.triangles(a).every(Number.isFinite));
+ assert(V.icon(a).includes('polygon'));
+ p.width+=.5;assert(F.parts(a).length);
+ p.panel=300;assert.throws(()=>F.parts(a));
+});
+const a=F.create('baseUnit');
+assert.equal(F.bounds(a).top,90);
+a.params.doors=0;a.params.drawers=3;
+assert.equal(F.parts(a).filter(p=>p.name==='Çekmece').length,3);
+a.params.drawers=0;assert.throws(()=>F.parts(a));
+const s=F.create('sink');
+assert.equal(F.parts(s).filter(x=>x.name==='Tezgâh').length,4);
+s.params.bowlX=4;assert.throws(()=>F.parts(s));
+console.log('Kitchen dimensions and defaults OK');

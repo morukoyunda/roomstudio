@@ -79,3 +79,14 @@ coordinates for measurements and round only for display. No editing changes
 in step 3. Require all 77 mandatory cases in each browser (70 inherited,
 six view tests and V0.45 upgrade), retain the separate B16 historical control
 and negative release checks. Only stage v45-0-1/ in the preview repository.
+
+## V0.45.1
+Use docs/V0451.md and docs/PERF451.md. Preserve feature/v0.45.0.1
+(b09602d), v45-0-1/ and production V0.40. No publishing before 83 required
+tests per browser and negative controls pass. Keep B16 separate and B15
+mandatory. Run checks/{engine,families,mesh,winding451,layout451,kitchen451,join451}.cjs.
+Kitchen builders register with Furniture. Local +Y points to the back.
+Keep mounting in z, validate every joint and the entire proposed move before
+committing. Never mutate an existing pieces array. Version 6 uses reversible
+scene snapshots for kitchen operations and preserves previous version 5 history.
+Keep countertop meshes derived from dimensions. No kitchen controls in step 3.

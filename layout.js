@@ -9,7 +9,14 @@ function footprintsOverlap(a,b){
 }
 function floorLayout(sketch,items){
   const poly=sketch.poly,g=sketch.graph;
-  const obstacles=items.map(item=>({...Furniture.bounds(item),id:item.id}));
+  const kitchen=a=>typeof Kitchen!=='undefined'&&Kitchen.is(a);
+  const volumes=a=>kitchen(a)?Kitchen.volumes(a):[Furniture.bounds(a)];
+  const obstacles=items.flatMap(item=>volumes(item).map(v=>({...v,id:item.id})));
+  if(g)for(const e of g.elements)if(e.kind!=='partition'){
+    const f=featureFrame(poly,g,e),depth=f.i<poly.length?.5:5;
+    obstacles.push({opening:true,bottom:e.sill,top:e.sill+e.height,
+      outline:[f.at(f.l,-depth),f.at(f.r,-depth),f.at(f.r,depth),f.at(f.l,depth)]});
+  }
   for(const e of g?.elements||[])if(e.kind==='partition')
     obstacles.push({outline:featureZone(featureFrame(poly,g,e),e),bottom:0,top:e.height,partition:true});
   // Cheap world-axis rejection before oriented separating axes.
@@ -28,9 +35,15 @@ function floorLayout(sketch,items){
     });
   }
   function issue(item){
-    const {outline:q,bottom,top}=Furniture.bounds(item);
+    for(const volume of volumes(item)){
+      const error=volumeIssue(item,volume);
+      if(error)return error;
+    }
+    return '';
+  }
+  function volumeIssue(item,{outline:q,bottom,top}){
     if(bottom<0||top>sketch.dimensions[2])return 'Zemin veya tavan sınırı aşıldı.';
-    if(!q.every(fits)||!fits([item.x,item.y])||poly.some((a,i)=>{
+    if(!q.every(fits)||!fits(q.reduce((s,p)=>add2(s,scale2(p,.25)),[0,0]))||poly.some((a,i)=>{
       const b=poly[(i+1)%poly.length];
       return q.some((p,j)=>{
         const r=q[(j+1)%q.length],u=sub2(b,a),v=sub2(r,p);
@@ -39,10 +52,10 @@ function floorLayout(sketch,items){
       });
     }))return 'Dış duvar sınırı aşıldı.';
     const box=limits(q);
-    for(const other of obstacles)if(other.id!==item.id&&other.bottom<top&&other.top>bottom&&
+    for(const other of obstacles)if((!other.opening||kitchen(item))&&other.id!==item.id&&other.bottom<top&&other.top>bottom&&
       box.left<other.right&&box.right>other.left&&box.low<other.high&&box.high>other.low&&
       footprintsOverlap(q,other.outline))
-      return other.partition?'Bölme duvarıyla çakışıyor.':'Başka bir mobilyayla çakışıyor.';
+      return other.opening?'Kapı veya pencereyi kapatıyor.':other.partition?'Bölme duvarıyla çakışıyor.':'Başka bir mobilyayla çakışıyor.';
     return '';
   }
   function locate(item){

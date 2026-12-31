@@ -193,7 +193,7 @@ test('V45 families and resources',async({app})=>{
     releaseFurniture();
     return [shapes,used,count,gl.isBuffer(buffer),Furniture.cache.size,FurnishView.world.size];
   });
-  expect(result).toEqual([Array(6).fill(true),true,100,false,0,0]);
+  expect(result).toEqual([Array(12).fill(true),true,100,false,0,0]);
 });
 test('V45 rotation and variants',async({app})=>{
   await room(app);await app.tap('#wizardNext');await addItem(app,'sofa');

@@ -148,9 +148,9 @@ function migrateProject(data) {
   const allowed = ["unit", "planes", "schemaVersion"];
   if (version >= 2) allowed.push("roomType", "items");
   if (version >= 3) allowed.push("sketch");
-  if(version===5)allowed.push("interior");
+  if(version>=5)allowed.push("interior");
   if (
-    ![0, 1, 2, 3, 4, 5].includes(version) ||
+    ![0, 1, 2, 3, 4, 5, 6].includes(version) ||
     data.unit !== "cm" ||
     Object.keys(data).some((k) => !allowed.includes(k))
   )
@@ -160,7 +160,7 @@ function migrateProject(data) {
   checkSelections(roomType, items);
   const planes = checkedPlanes(data.planes);
   const sketch =
-    version >= 3 ? checkedSketchRecord(data.sketch, planes,version===4||(version===5&&Object.hasOwn(data.sketch,"graph"))) : null;
+    version >= 3 ? checkedSketchRecord(data.sketch, planes,version===4||(version>=5&&Object.hasOwn(data.sketch,"graph"))) : null;
   return {
     schemaVersion: sketch ? version : 2,
     unit: "cm",
@@ -168,7 +168,7 @@ function migrateProject(data) {
     items: [...items],
     planes,
     ...(sketch ? { sketch } : {}),
-    ...(version===5?{interior:checkedInterior(data.interior)}:{}),
+    ...(version>=5?{interior:checkedInterior(data.interior,version)}:{}),
   };
 }
 function projectState(data) {
@@ -331,13 +331,14 @@ function checkedPlanes(data) {
 
 // Schema 5 keeps the list and the placed scene independent. Reject malformed
 // history before exposing any part of an imported record to the renderer.
-function checkedInterior(layer){
+function checkedInterior(layer,version=5){
   function check(test){if(!test)throw Error('Mobilya verileri veya işlem geçmişi geçersiz.')}
   function exact(obj,fields){
     check(obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===fields.length&&fields.every(k=>Object.hasOwn(obj,k)));
   }
   function piece(p){
-    exact(p,['id','family','model','params','x','y','z','angle','anchor','links','materials','catalog']);
+    if(Kitchen.is(p))check(version===6&&(p.group===null||typeof p.group==='string'&&/^[-a-zA-Z0-9]{1,64}$/.test(p.group)));
+    exact(p,[...(Kitchen.is(p)?['group']:[]),'id','family','model','params','x','y','z','angle','anchor','links','materials','catalog']);
     check(typeof p.id==='string'&&/^[-a-zA-Z0-9]{1,64}$/.test(p.id)&&typeof p.model==='string'&&typeof p.catalog==='string');
     check([p.x,p.y,p.z,p.angle].every(v=>Number.isFinite(v)&&Math.abs(v)<=100000));
     exact(p.anchor,['type','target']);
@@ -351,11 +352,23 @@ function checkedInterior(layer){
   check(Array.isArray(layer.pieces));
   layer.pieces.forEach(piece);
   check(new Set(layer.pieces.map(p=>p.id)).size===layer.pieces.length);
+  if(version===6)Joinery.validate(layer.pieces);
   for(const key of ['undo','redo']){
     const stack=layer[key],ids=new Map(layer.pieces.map(p=>[p.id,p]));
     check(Array.isArray(stack)&&stack.length<=60);
     for(const op of [...stack].reverse()){
       exact(op,['before','after']);
+      if(version===6&&Array.isArray(op.before)){
+        const from=key==='undo'?op.after:op.before,to=key==='undo'?op.before:op.after;
+        for(const list of [from,to]){
+          check(Array.isArray(list)&&new Set(list.map(p=>p.id)).size===list.length);
+          list.forEach(piece);Joinery.validate(list);
+        }
+        check(from.length===ids.size&&from.every(p=>JSON.stringify(ids.get(p.id))===JSON.stringify(p)));
+        ids.clear();for(const p of to)ids.set(p.id,p);
+        continue;
+      }
+      check(!Kitchen.is(op.before)&&!Kitchen.is(op.after));
       if(op.before!==null)piece(op.before);
       if(op.after!==null)piece(op.after);
       check((op.before||op.after)&&(!op.before||!op.after||op.before.id===op.after.id));

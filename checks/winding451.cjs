@@ -1,5 +1,6 @@
 const F=require('../furniture.js'),V=require('../furniture-view.js'),assert=require('node:assert/strict');
 require('../families.js');
+require('../kitchen.js');
 for(const key of F.families.keys()){
  const a=F.create(key),parts=F.parts(a),faces=V.surfaces(a);
  let j=0;

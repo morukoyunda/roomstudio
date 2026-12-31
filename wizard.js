@@ -182,7 +182,7 @@ function commitWizard() {
   let next;
   try {
     next = selectedProject(editGraph?graphModel(readBaseSpec(),editPoly,editGraph):roomModel(readRoomSpec()));
-    if(editingExisting && state.interior)next={...next,schemaVersion:5,interior:state.interior};
+    if(editingExisting && state.interior)next={...next,schemaVersion:state.schemaVersion,interior:state.interior};
   } catch (e) {
     $("wizardError").textContent = e.message;
     return false;

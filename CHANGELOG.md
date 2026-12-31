@@ -145,3 +145,12 @@ Adım 4'te ortak plandan açıklıklar, kasa, cam, kanat ve semboller.
 - 2D planda Oda Bilgileri, üç ölçü seviyesi, yakınlaştırma ve kaydırma.
 - Proje şeması 5. PWA cache roomstudio-v45.0.1. Önizleme ayrı depolama kullanır.
 - Hesap kabulleri ve testler docs/V04501.md, ölçümler docs/PERF4501.md.
+
+## V0.45.1 · TEST
+- Kamera dönüşünde mobilya mesh listesini yeniden kullanma, kapalı parçalar
+  için arka yüz elemesi ve çakışmada eksen sınırlarıyla ön kontrol.
+- Alt, üst, boy, L köşe, evye ve ada modülleri. Duvar referansları, ön yüz
+  bağlantıları, grup düzenleme ve parametrik tezgâh parçaları.
+- Şema 6 yalnız mutfak işlemiyle devreye girer. Eski kayıtlar ve geçmiş korunur.
+- PWA roomstudio-v45.1, ayrı TEST önbelleği rsPreview451-shell-v45.1.
+- Teknik kabuller docs/V0451.md, performans verileri docs/PERF451.md.

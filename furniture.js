@@ -5,26 +5,26 @@ const Furniture=(()=>{
   const assert=(ok,msg='Bu ölçüler birlikte kullanılamıyor.')=>{if(!ok)throw Error(msg)};
   const finite=Number.isFinite;
   const half=n=>Math.round(n*2)/2;
-  function register(key,title,defaults,build,variants={}){
+  function register(key,title,defaults,build,variants={},options={}){
     assert(!families.has(key));
-    families.set(key,{title,defaults,build,variants});
+    families.set(key,{title,defaults,build,variants,...options});
   }
   function create(family,model='standard'){
     const def=families.get(family);
     assert(def && (model==='standard'||Object.hasOwn(def.variants,model)));
     return {id:crypto.randomUUID(),family,model,params:{...def.defaults,...def.variants[model]},
-      x:0,y:0,z:0,angle:0,anchor:{type:'floor',target:null},links:[],materials:{...paint},catalog:'local/'+family};
+      x:0,y:0,z:def.mount??0,angle:0,anchor:{type:def.mount?'wall':'floor',target:null},links:[],materials:{...paint},catalog:'local/'+family,...(def.kitchen?{group:null}:{})};
   }
   function keyOf(item){return JSON.stringify([item.family,item.model,item.params])}
   function parts(item){
     const key=keyOf(item),def=families.get(item.family),p=item.params;
     assert(def&&(item.model==='standard'||Object.hasOwn(def.variants,item.model)),'Model desteklenmiyor.');
-    assert(Object.keys(p).length===Object.keys(def.defaults).length&&Object.keys(def.defaults).every(k=>finite(p[k])&&p[k]>=.5&&p[k]<=2000),'Ölçüler 0,5–2000 cm arasında olmalı.');
+    assert(Object.keys(p).length===Object.keys(def.defaults).length&&Object.keys(def.defaults).every(k=>finite(p[k])&&p[k]>=(def.zero?.includes(k)?0:.5)&&p[k]<=2000),'Ölçüler 0,5–2000 cm arasında olmalı.');
     if(cache.has(key))return cache.get(key);
     const list=[];
     function add(name,material,x,y,z,w,d,h,r=0){
-      assert([x,y,z,w,d,h,r].every(finite)&&Math.min(w,d,h)>0&&Math.min(x,y,z)>=-1e-7&&
-        x+w<=p.width+1e-7&&y+d<=p.depth+1e-7&&z+h<=p.height+1e-7);
+      assert([x,y,z,w,d,h,r].every(finite)&&Math.min(w,d,h)>0&&(def.kitchen||Math.min(x,y,z)>=-1e-7&&
+        x+w<=p.width+1e-7&&y+d<=p.depth+1e-7&&z+h<=p.height+1e-7));
       list.push({name,material,x:x-p.width/2,y:y-p.depth/2,z,w,d,h,r:Math.min(r,w/2,d/2,h/2)});
     }
     def.build(p,add,assert);
@@ -39,7 +39,7 @@ const Furniture=(()=>{
   }
   function bounds(item){
     const point=pose(item),{width:w,depth:d,height:h}=item.params;
-    return {outline:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>point(x*w/2,y*d/2).slice(0,2)),bottom:item.z,top:item.z+h};
+    return {outline:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>point(x*w/2,y*d/2).slice(0,2)),bottom:item.z,top:item.z+(families.get(item.family)?.extent?.(item.params)??h)};
   }
   function release(items){
     const live=new Set(items.map(keyOf));
