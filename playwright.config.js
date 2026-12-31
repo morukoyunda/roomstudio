@@ -4,7 +4,8 @@ module.exports = defineConfig({
   testDir: './tests',
   forbidOnly: true,
   retries: 0,
-  workers: 2,
+  // Avoid simultaneous software WebGL contexts starving mobile rotation tests.
+  workers: 1,
   reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/results.json' }]],
   use: {
     viewport: { width: 375, height: 667 },

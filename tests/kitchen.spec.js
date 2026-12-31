@@ -1,7 +1,7 @@
 const {test,expect}=require('./server');
 async function kitchen(app,openings=false){
   await app.tap('#welcomeNew');await app.tap('[data-room=kitchen]');await app.tap('#wizardNext');
-  await app.fill('#roomD','300');await app.tap('#wizardNext');
+  await app.fill('#roomD','300');if(openings)await app.fill('#roomH','260');await app.tap('#wizardNext');
   if(openings)for(const [tool,x,y] of [['door',0,150],['window',180,300]]){
     await app.tap('#'+tool+'Tool');
     const xy=await app.evaluate(([x,y])=>{
@@ -39,9 +39,9 @@ test('451 reference kitchen with connected L and offline reopen',async({app,site
       const m=roomMetrics(state.sketch,all.length);
       return [all.length,linked.length,new Set(linked.map(a=>a.group)).size,
         linked.some(a=>a.params.width===61),all.some(a=>a.z===146),
-        m.doors,m.windows,m.floor,linked.find(a=>a.family==='corner')?.y,all.map(a=>floorLayout(roomSketch(),all).issue(a)).filter(Boolean)];
+        m.doors,m.windows,m.floor,m.height,linked.find(a=>a.family==='corner')?.y,all.map(a=>floorLayout(roomSketch(),all).issue(a)).filter(Boolean)];
     });
-    expect(result).toEqual([8,5,1,true,true,1,1,12,55,[]]);
+    expect(result).toEqual([8,5,1,true,true,1,1,12,260,55,[]]);
   };
   await assertScene();
   await app.tap('#projectMenu');
