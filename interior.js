@@ -53,10 +53,15 @@ function changePiece(before,after,field=null){
     interior:{pieces:next,undo:[...history,{before,after}].slice(-60),redo:[]}};
   draw();
 }
+let cachedLayer=null,cachedMeshes;
 function furnitureScene(){
   const items=pieces();
+  // Editing replaces the array, cameras retain it.
+  if(items===cachedLayer)return cachedMeshes;
   FurnishView.release(items);
-  return items.map(i=>FurnishView.triangles(i));
+  const meshes=items.map(i=>FurnishView.triangles(i));
+  cachedLayer=items;
+  return cachedMeshes=meshes;
 }
 const labels={width:'Genişlik',depth:'Derinlik',height:'Yükseklik',top:'Tabla kalınlığı',leg:'Ayak kalınlığı',base:'Taban yüksekliği',head:'Başlık yüksekliği',headDepth:'Başlık kalınlığı',mattress:'Yatak kalınlığı',seat:'Oturma yüksekliği',seatDepth:'Oturma derinliği',arm:'Kolçak genişliği',back:'Sırt yüksekliği',seats:'Oturma sayısı',doors:'Kapak sayısı',panel:'Panel kalınlığı',plinth:'Baza yüksekliği',shelves:'Raf sayısı',shelf:'Raf kalınlığı',side:'Yan kalınlığı',x:'X',y:'Y',z:'Z',angle:'Açı (°)'};
 const currentPiece=()=>pieces().find(i=>i.id===chosenPiece);
@@ -233,7 +238,7 @@ function bindInterior(){
 let sceneBuffer=null,uploaded=[];
 function releaseFurniture(){
   if(sceneBuffer){gl.deleteBuffer(sceneBuffer);sceneBuffer=null}
-  uploaded=[];FurnishView.release([]);
+  cachedLayer=cachedMeshes=null;uploaded=[];FurnishView.release([]);
 }
 function drawFurniture(){
   if(!pieces().length){if(sceneBuffer)releaseFurniture();return}
@@ -252,5 +257,8 @@ function drawFurniture(){
   uploaded=meshes;
   gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,24,0);
   gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,24,12);
-  gl.drawArrays(gl.TRIANGLES,0,size/6);
+  // Only closed furniture solids have consistent outward winding.
+  gl.enable(gl.CULL_FACE);
+  try{gl.drawArrays(gl.TRIANGLES,0,size/6)}
+  finally{gl.disable(gl.CULL_FACE)}
 }

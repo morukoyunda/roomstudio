@@ -12,6 +12,15 @@ function floorLayout(sketch,items){
   const obstacles=items.map(item=>({...Furniture.bounds(item),id:item.id}));
   for(const e of g?.elements||[])if(e.kind==='partition')
     obstacles.push({outline:featureZone(featureFrame(poly,g,e),e),bottom:0,top:e.height,partition:true});
+  // Cheap world-axis rejection before oriented separating axes.
+  function limits(outline){
+    let left=Infinity,right=-Infinity,low=Infinity,high=-Infinity;
+    for(const [x,y] of outline){
+      left=Math.min(left,x);right=Math.max(right,x);low=Math.min(low,y);high=Math.max(high,y);
+    }
+    return {left,right,low,high};
+  }
+  for(const other of obstacles)Object.assign(other,limits(other.outline));
   function fits(p){
     return insideRoom(...p,poly)||poly.some((a,i)=>{
       const {u,L}=wallFrame(poly,i),d=sub2(p,a);
@@ -29,7 +38,10 @@ function floorLayout(sketch,items){
           cross2(v,sub2(a,p))*cross2(v,sub2(b,p)) < -1e-7;
       });
     }))return 'Dış duvar sınırı aşıldı.';
-    for(const other of obstacles)if(other.id!==item.id&&other.bottom<top&&other.top>bottom&&footprintsOverlap(q,other.outline))
+    const box=limits(q);
+    for(const other of obstacles)if(other.id!==item.id&&other.bottom<top&&other.top>bottom&&
+      box.left<other.right&&box.right>other.left&&box.low<other.high&&box.high>other.low&&
+      footprintsOverlap(q,other.outline))
       return other.partition?'Bölme duvarıyla çakışıyor.':'Başka bir mobilyayla çakışıyor.';
     return '';
   }

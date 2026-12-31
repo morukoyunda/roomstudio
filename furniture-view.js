@@ -8,13 +8,13 @@ const FurnishView=((F)=>{
     const faces=[];
     for(const {x,y,z,w,d,h,r,material} of parts){
       const ring=(inset,height)=>{
-        const a=x+inset,b=x+w-inset,c=y+inset,f=y+d-inset,t=Math.max(0,r-inset*.5);
+        const a=x+inset,b=x+w-inset,c=y+inset,f=y+d-inset,t=Math.max(0,Math.min(r-inset*.5,(b-a)/2,(f-c)/2));
         const points=r?[[a+t,c],[b-t,c],[b,c+t],[b,f-t],[b-t,f],[a+t,f],[a,f-t],[a,c+t]]:[[a,c],[b,c],[b,f],[a,f]];
         return points.map(([u,v])=>[u,v,z+height]);
       };
       const bevel=Math.min(r*.48,h*.24),base=ring(0,0),rim=ring(0,h-bevel),top=ring(bevel,h);
       const face=(points,shade)=>faces.push({points,shade,material});
-      face(base,.57);
+      face([...base].reverse(),.57);
       for(let i=0;i<base.length;i++){
         const j=(i+1)%base.length,dx=base[j][0]-base[i][0],dy=base[j][1]-base[i][1];
         const shade=.8+(.1*dx-.13*dy)/(Math.hypot(dx,dy)||1);
