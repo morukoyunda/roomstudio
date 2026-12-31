@@ -82,11 +82,7 @@ function saveChanged() {
             storedRaw = snapshot;
             savedModel = snapshot;
           }
-          if (saveProblem) {
-            saveProblem = "";
-            $("storageStatus").textContent = "Kurtarma kopyaları";
-            $("storageStatus").hidden = !backupKeys().length;
-          }
+          if (saveProblem) clearSaveWarning();
           return storedRaw;
         }),
       ),

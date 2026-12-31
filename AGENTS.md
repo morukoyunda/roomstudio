@@ -99,3 +99,8 @@ Use separate persistent processes with the origin stopped for cold recovery.
 Run benchmarks serially, alternating baseline and candidate. Separate device
 claims from automation. Keep geometry keys independent of palette changes.
 Serial insert is optional. Validate the whole group before any mutation.
+
+## V0.45.1.2
+Keep ordinary backups in the project menu. Only unresolved storage problems
+may show the fixed recovery alert. Preserve all 95 required cases per engine,
+the separate B16 control and negative checks. Stage only v45-1-2/.

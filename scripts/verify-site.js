@@ -19,7 +19,7 @@ const read = file => fs.readFileSync(dir+'/'+file);
 const html = read('index.html').toString();
 const worker = read('sw.js').toString();
 const version = html.match(/<span class="version">(\d+(?:\.\d+)*)<\/span>/)?.[1];
-assert.equal(version,'45.1.1','Unexpected release candidate');
+assert.equal(version,'45.1.2','Unexpected release candidate');
 assert.equal(worker.match(/const CACHE = 'roomstudio-v(\d+(?:\.\d+)*)'/)?.[1],version);
 const digests = JSON.parse(worker.match(/const DIGESTS = (\{[^}]*\});/)[1]);
 assert.deepEqual(Object.keys(digests).sort(), assets.sort());

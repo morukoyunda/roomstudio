@@ -1,5 +1,11 @@
 # RoomStudio — Sürüm geçmişi
 
+## V0.45.1.2 · Kurtarma arayüzü
+- Yedeklerin bulunması artık sabit kayıt uyarısını açmıyor. Model 01 üst menüsündeki Kurtarma kopyaları mevcut kurtarma penceresini açar.
+- Başarılı kayıt ve kurtarma sonrasında çözülmüş uyarılar temizlenir. Bozuk kayıt, kota ve çakışma uyarıları korunur. Yedek biçimi, veri anahtarları ve proje şeması değişmedi.
+- Telefon ve tablet dönüşlerinde menü erişimi, uyarıların yaşam döngüsü ve V0.45.1.1 üzerinden güncelleme regresyonlarına yer verildi.
+
+
 ## V0.45.1.1 · TEST
 - Model 01'de isteğe bağlı seri ekleme, uygun uçtan devam, üst dolap önerisi ve ayarlanabilir bağlantı mesafesi.
 - Grup ölçüleri, toplu işlemler, dolap ve tezgâh renkleri. V6 dosyaları boşluksuz JSON ile yazılır.

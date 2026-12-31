@@ -292,13 +292,14 @@ body.wizard-open #storageStatus,body.guide-lock #storageStatus,body.wizard-open 
 @media(min-width:600px){#roomTypes{grid-template-columns:repeat(4,minmax(0,1fr))}#roomTypes button{min-height:114px}#roomTypes svg{width:44px;height:44px}}
 @media(max-height:700px){#roomTypes{gap:7px;margin:10px 0}#roomTypes button{min-height:64px;padding:6px 2px;font-size:13px}#roomTypes svg{height:29px}.wizard-progress{margin:6px 0 12px}}
 @media(max-width:370px){#sketchHeading{font-size:12px}#itemChoices label{padding:8px;font-size:13px}}
-</style><link rel="stylesheet" href="./theme.css"><header id="appHeader"><div class="brand"><img src="./roomstudio-icon-v6-192.png" alt=""><div><h1>RoomStudio<span class="version">45.1.1</span></h1><small>SPATIAL DESIGN WORKSPACE</small></div></div><div class="head-actions"><button id="save" title="Projeyi kaydet">Kaydet</button><button id="load" title="Projeyi aç">Aç</button><input id="file" type="file" accept=".json" hidden></div></header>
+</style><link rel="stylesheet" href="./theme.css"><header id="appHeader"><div class="brand"><img src="./roomstudio-icon-v6-192.png" alt=""><div><h1>RoomStudio<span class="version">45.1.2</span></h1><small>SPATIAL DESIGN WORKSPACE</small></div></div><div class="head-actions"><button id="save" title="Projeyi kaydet">Kaydet</button><button id="load" title="Projeyi aç">Aç</button><input id="file" type="file" accept=".json" hidden></div></header>
 <section id="welcome" hidden aria-label="Başlangıç ekranı"><div class="eyebrow">ROOMSTUDIO · TASARIMINA BAŞLA</div><h2>Hayal et. Şekillendir. Yaşa.</h2><div class="welcome-grid"><button id="welcomeNew" class="welcome-choice primary"><strong>＋ Yeni oda oluştur</strong><small>Şekil ve ölçülerle adım adım başla.</small></button><button id="welcomeContinue" class="welcome-choice" hidden><strong>↗ Projeme devam et</strong><small>Cihazda kayıtlı tasarımını aç.</small></button><button id="welcomeLoad" class="welcome-choice"><strong>↑ Kayıtlı proje aç</strong><small>RoomStudio JSON dosyasını içe aktar.</small></button><button id="welcomeFree" class="welcome-choice"><strong>◇ Serbest tasarım</strong><small>Oda tipini serbest bırakarak başla.</small></button></div><div class="welcome-guide"><button id="welcomeDiscover" class="guide-trigger">✦ Discover</button><small id="welcomeGuideHint">Kısa gösterimlerle RoomStudio’yu keşfet.</small><button id="welcomeIntro" class="guide-trigger">Tanıtım</button></div></section>
 <main id="appWorkspace"><section class="workspace"><div class="modelBar" role="group" aria-label="Model görüntüleme">
 <button class="modelIcon" id="projectMenu" aria-expanded="false" aria-controls="projectMenuPanel" aria-label="Menü" title="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <nav id="projectMenuPanel" hidden aria-label="Üst navigasyon">
 <button id="workspaceDiscover" class="guide-trigger">✦ Discover</button><button id="workspaceHome">Başlangıç</button>
 <button id="menuSave">Kaydet</button><button id="menuLoad">Aç</button>
+<button id="menuBackups" aria-haspopup="dialog" aria-controls="storageDialog">Kurtarma kopyaları</button>
 </nav>
 <div class="modelName">Model 01 <small>4 / 4</small></div>
 <div class="view-tabs" role="group" aria-label="Görünüm"><button id="view3d" class="active" aria-pressed="true">3D Görünüm</button><button id="viewPlan" aria-pressed="false">2D Plan</button></div>
@@ -397,10 +398,6 @@ try{
       warnSave('Kayıt açılamadı. Özgün veri korunuyor.');
     }
   }
-  if(!saveProblem && backupKeys().length){
-    $('storageStatus').hidden=false;
-    $('storageStatus').textContent='Kurtarma kopyaları';
-  }
 }catch(error){protectedRecord=true;storageError(error)}
 let lastDrawn=JSON.stringify(state), savedModel=lastDrawn;
 // A renderer can still have an old localStorage snapshot after lock handoff.
@@ -411,13 +408,22 @@ window.addEventListener('beforeunload',event=>{
     event.returnValue=true;
   }
 });
-$('storageStatus').onclick=()=>{
+function clearSaveWarning(){
+  saveProblem='';
+  $('storageStatus').hidden=true;
+  $('storageStatus').textContent='';
+  $('storageMessage').textContent='';
+}
+$('menuBackups').onclick=$('storageStatus').onclick=()=>{
+  closeProjectMenu();
   $('originalDownload').hidden=!protectedRecord || storedRaw===null;
   $('recoverModel').hidden=$('originalDownload').hidden || !navigator.locks;
   const list=$('backupList');
   list.replaceChildren();
   try{
-    for(const key of backupKeys()){
+    const keys=backupKeys();
+    if(!saveProblem) $('storageMessage').textContent=keys.length?'':'Henüz kurtarma kopyası yok.';
+    for(const key of keys){
       const button=document.createElement('button');
       button.textContent='Kopyayı indir · '+key.slice(-8);
       button.onclick=()=>{
@@ -450,9 +456,7 @@ $('recoverModel').onclick=async()=>{
       localStorage.setItem(PROJECT_KEY,next);
       storedRaw=savedModel=lastDrawn=next;
       protectedRecord=false;
-      saveProblem='';
-      $('storageStatus').textContent='Kurtarma kopyaları';
-      $('storageMessage').textContent='Özgün kayıt yedeklendi.';
+      clearSaveWarning();
       $('storageDialog').close();
       return next;
     }));
